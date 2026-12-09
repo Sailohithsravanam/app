@@ -9,7 +9,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.data.*
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
@@ -144,8 +147,49 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 advisorOnboarded = true,
                 sessionToken = "token_" + System.currentTimeMillis()
             )
-            repository.saveUser(user)
-            repository.saveUser(user) // Ensure written
+            repository.saveUser(user, rawPin = pin)
+        }
+    }
+
+    suspend fun runRealtimeSyncLoop(intervalMs: Long = 2000L) {
+        repository.syncAllData(force = true)
+        while (currentCoroutineContext().isActive) {
+            delay(intervalMs)
+            repository.syncIfChanged()
+        }
+    }
+
+    fun loginWithVault(
+        email: String,
+        pin: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            val trimmedEmail = email.trim()
+            val localUser = repository.getUserSync()
+            if (localUser != null &&
+                trimmedEmail.equals(localUser.email.trim(), ignoreCase = true) &&
+                com.example.security.SecurityUtils.hashPin(pin) == localUser.pinHash
+            ) {
+                repository.loginAndSync()
+                onSuccess()
+                return@launch
+            }
+
+            val remoteResult = repository.loginRemote(trimmedEmail, pin)
+            if (remoteResult.isSuccess) {
+                loadChatHistory()
+                loadChatSuggestions()
+                onSuccess()
+            } else {
+                val msg = if (localUser == null) {
+                    "Unable to sign in. Check your email, PIN, or network connection."
+                } else {
+                    "Incorrect email or PIN."
+                }
+                onError(msg)
+            }
         }
     }
 
@@ -159,7 +203,7 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
         viewModelScope.launch {
             val currentUser = repository.getUserSync()
             if (currentUser != null) {
-                repository.saveUser(currentUser.copy(sessionToken = null))
+                repository.clearLocalSession(currentUser)
             }
         }
     }

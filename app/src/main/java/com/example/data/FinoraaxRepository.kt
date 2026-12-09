@@ -1,6 +1,7 @@
 package com.example.data
 
 import android.util.Log
+import com.example.security.SecurityUtils
 import com.example.service.BackendClient
 import com.example.service.GeminiClient
 import com.example.service.LoginRequest
@@ -9,12 +10,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class FinoraaxRepository(private val dao: FinoraaxDao) {
 
     private val backendApi = BackendClient.apiService
     private val scope = CoroutineScope(Dispatchers.IO)
+    private val syncMutex = Mutex()
+
+    @Volatile
+    private var lastSyncVersion: Long = -1L
 
     private suspend fun getAuthHeader(): String? {
         val user = dao.getUserSync()
@@ -23,6 +30,39 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     }
 
     // --- SYNCHRONIZATION SERVICE ---
+    suspend fun loginRemote(email: String, pin: String): Result<UserEntity> = withContext(Dispatchers.IO) {
+        try {
+            val loginReq = LoginRequest(
+                email = email.trim(),
+                pinHash = SecurityUtils.hashPin(pin),
+                altPinHashes = listOf(SecurityUtils.hashPinUniversal(pin), pin)
+            )
+            val resp = backendApi.login(loginReq)
+            val localUser = UserEntity(
+                id = "local_user",
+                name = resp.name,
+                email = resp.email,
+                pinHash = SecurityUtils.hashPin(pin),
+                biometricEnabled = true,
+                privacyOnboarded = true,
+                leakDetectorOnboarded = true,
+                advisorOnboarded = true,
+                sessionToken = resp.sessionToken,
+                lastLoginTimestamp = System.currentTimeMillis()
+            )
+            syncMutex.withLock {
+                dao.clearAllUsers()
+                dao.clearUserScopedData()
+                dao.insertUser(localUser)
+                lastSyncVersion = -1L
+            }
+            syncAllData(force = true)
+            Result.success(localUser)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     suspend fun loginAndSync() {
         val user = dao.getUserSync() ?: return
         scope.launch {
@@ -34,68 +74,112 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
                 dao.insertUser(user.copy(sessionToken = resp.sessionToken))
                 
                 // Pull all records from server
-                syncAllData()
+                syncAllData(force = true)
             } catch (e: Exception) {
                 Log.e("FinoraaxRepository", "Error logging in to backend: ${e.localizedMessage}")
                 // Fallback: Attempt sync with existing token
-                syncAllData()
+                syncAllData(force = true)
             }
         }
     }
 
-    suspend fun syncAllData() {
+    suspend fun syncIfChanged() {
+        syncAllData(force = false)
+    }
+
+    suspend fun syncAllData(force: Boolean = true) {
         val header = getAuthHeader() ?: return
         withContext(Dispatchers.IO) {
-            try {
-                // 1. Sync User Profile
-                val serverUser = backendApi.getProfile(header)
-                dao.insertUser(serverUser)
+            syncMutex.withLock {
+                try {
+                    if (!force) {
+                        val versionResp = try {
+                            backendApi.getSyncVersion(header)
+                        } catch (_: Exception) {
+                            null
+                        }
+                        if (versionResp != null && versionResp.version == lastSyncVersion) {
+                            return@withLock
+                        }
+                    }
 
-                // 2. Sync Transactions
-                val serverTxs = backendApi.getTransactions(header)
-                for (tx in serverTxs) {
-                    dao.insertTransaction(tx)
-                }
+                    val bundle = try {
+                        backendApi.getSyncAll(header)
+                    } catch (_: Exception) {
+                        null
+                    }
 
-                // 3. Sync Budgets
-                val serverBudgets = backendApi.getBudgets(header, "2026-06")
-                for (b in serverBudgets) {
-                    dao.insertBudget(b)
-                }
+                    if (bundle != null) {
+                        val localUser = dao.getUserSync()
+                        val serverUser = bundle.profile
+                        if (serverUser != null) {
+                            val mergedUser = if (localUser != null) {
+                                localUser.copy(
+                                    name = serverUser.name,
+                                    email = serverUser.email,
+                                    biometricEnabled = serverUser.biometricEnabled,
+                                    privacyOnboarded = serverUser.privacyOnboarded,
+                                    leakDetectorOnboarded = serverUser.leakDetectorOnboarded,
+                                    advisorOnboarded = serverUser.advisorOnboarded,
+                                    sessionToken = localUser.sessionToken ?: serverUser.sessionToken
+                                )
+                            } else {
+                                serverUser.copy(id = "local_user")
+                            }
+                            dao.insertUser(mergedUser)
+                        }
+                        dao.replaceAllSyncedData(
+                            transactions = bundle.transactions,
+                            budgets = bundle.budgets,
+                            goals = bundle.savingsGoals,
+                            bills = bundle.bills,
+                            subscriptions = bundle.subscriptions,
+                            investments = bundle.investments,
+                            notifications = bundle.notifications
+                        )
+                        lastSyncVersion = bundle.syncVersion
+                    } else {
+                        // Fallback for servers without /api/sync/all
+                        val serverUser = backendApi.getProfile(header)
+                        val localUser = dao.getUserSync()
+                        val mergedUser = if (localUser != null) {
+                            localUser.copy(
+                                name = serverUser.name,
+                                email = serverUser.email,
+                                biometricEnabled = serverUser.biometricEnabled,
+                                privacyOnboarded = serverUser.privacyOnboarded,
+                                leakDetectorOnboarded = serverUser.leakDetectorOnboarded,
+                                advisorOnboarded = serverUser.advisorOnboarded,
+                                sessionToken = localUser.sessionToken ?: serverUser.sessionToken
+                            )
+                        } else {
+                            serverUser.copy(id = "local_user")
+                        }
+                        dao.insertUser(mergedUser)
 
-                // 4. Sync Savings Goals
-                val serverGoals = backendApi.getSavingsGoals(header)
-                for (g in serverGoals) {
-                    dao.insertSavingsGoal(g)
-                }
+                        val serverTxs = backendApi.getTransactions(header)
+                        val serverBudgets = backendApi.getBudgets(header, "all")
+                        val serverGoals = backendApi.getSavingsGoals(header)
+                        val serverBills = backendApi.getBills(header)
+                        val serverSubs = backendApi.getSubscriptions(header)
+                        val serverInvestments = backendApi.getInvestments(header)
+                        val serverNotifications = backendApi.getNotifications(header)
 
-                // 5. Sync Bills
-                val serverBills = backendApi.getBills(header)
-                for (b in serverBills) {
-                    dao.insertBill(b)
-                }
+                        dao.replaceAllSyncedData(
+                            transactions = serverTxs,
+                            budgets = serverBudgets,
+                            goals = serverGoals,
+                            bills = serverBills,
+                            subscriptions = serverSubs,
+                            investments = serverInvestments,
+                            notifications = serverNotifications
+                        )
+                    }
 
-                // 6. Sync Subscriptions
-                val serverSubs = backendApi.getSubscriptions(header)
-                for (s in serverSubs) {
-                    dao.insertSubscription(s)
+                    Log.d("FinoraaxRepository", "Bi-directional sync successfully completed with server!")
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Background data sync failed: ${e.localizedMessage}")
                 }
-
-                // 7. Sync Investments
-                val serverInvestments = backendApi.getInvestments(header)
-                for (i in serverInvestments) {
-                    dao.insertInvestment(i)
-                }
-
-                // 8. Sync Notifications
-                val serverNotifications = backendApi.getNotifications(header)
-                for (n in serverNotifications) {
-                    dao.insertNotification(n)
-                }
-                
-                Log.d("FinoraaxRepository", "Bi-directional sync successfully completed with server!")
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Background data sync failed: ${e.localizedMessage}")
             }
         }
     }
@@ -107,14 +191,29 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
         return dao.getUserSync()
     }
 
-    suspend fun saveUser(user: UserEntity) {
+    suspend fun clearLocalSession(user: UserEntity) {
+        val token = user.sessionToken
+        dao.insertUser(user.copy(sessionToken = null))
+        lastSyncVersion = -1L
+        if (token != null) {
+            scope.launch {
+                try {
+                    backendApi.logout("Bearer $token")
+                } catch (_: Exception) {}
+            }
+        }
+    }
+
+    suspend fun saveUser(user: UserEntity, rawPin: String? = null) {
         dao.insertUser(user)
         scope.launch {
             try {
+                val altHashes = if (rawPin != null) listOf(SecurityUtils.hashPinUniversal(rawPin), rawPin) else null
                 val registerReq = RegisterRequest(
                     name = user.name,
                     email = user.email,
-                    pinHash = user.pinHash
+                    pinHash = user.pinHash,
+                    altPinHashes = altHashes
                 )
                 val resp = backendApi.register(registerReq)
                 
@@ -124,7 +223,7 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
                 }
                 
                 // Immediately trigger background data synchronization
-                syncAllData()
+                syncAllData(force = true)
             } catch (e: Exception) {
                 Log.e("FinoraaxRepository", "Error registering user to server: ${e.localizedMessage}")
             }
@@ -138,12 +237,17 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addTransaction(transaction: TransactionEntity): Long {
         val id = dao.insertTransaction(transaction)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addTransaction(header, transaction.copy(id = id))
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing added transaction: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addTransaction(header, transaction.copy(id = id))
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing added transaction: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
         return id
     }
@@ -151,12 +255,17 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun deleteTransaction(id: Long) {
         dao.deleteTransactionById(id)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.deleteTransaction(header, id)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing deleted transaction: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.deleteTransaction(header, id)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing deleted transaction: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -171,24 +280,34 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addBudget(budget: BudgetEntity) {
         dao.insertBudget(budget)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addBudget(header, budget)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing budget addition: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addBudget(header, budget)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing budget addition: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun updateBudgetSpent(id: Int, spent: Double) {
         dao.updateBudgetSpent(id, spent)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.updateBudget(header, id, mapOf("spentAmount" to spent))
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing updated budget spent: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.updateBudget(header, id, mapOf("spentAmount" to spent))
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing updated budget spent: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -198,36 +317,51 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addSavingsGoal(goal: SavingsGoalEntity) {
         dao.insertSavingsGoal(goal)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addSavingsGoal(header, goal)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing savings goal addition: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addSavingsGoal(header, goal)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing savings goal addition: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun updateSavingsGoalProgress(id: Int, currentAmount: Double) {
         dao.updateSavingsGoalProgress(id, currentAmount)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.updateSavingsGoal(header, id, mapOf("currentAmount" to currentAmount))
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing savings goal progress: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.updateSavingsGoal(header, id, mapOf("currentAmount" to currentAmount))
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing savings goal progress: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun deleteSavingsGoal(id: Int) {
         dao.deleteSavingsGoalById(id)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.deleteSavingsGoal(header, id)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing deleted savings goal: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.deleteSavingsGoal(header, id)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing deleted savings goal: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -237,36 +371,51 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addBill(bill: BillEntity) {
         dao.insertBill(bill)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addBill(header, bill)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing bill addition: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addBill(header, bill)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing bill addition: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun updateBillPaidStatus(id: Int, isPaid: Boolean) {
         dao.updateBillPaidStatus(id, isPaid)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.updateBill(header, id, mapOf("isPaid" to isPaid))
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing bill paid status: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.updateBill(header, id, mapOf("isPaid" to isPaid))
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing bill paid status: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun deleteBill(id: Int) {
         dao.deleteBillById(id)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.deleteBill(header, id)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing deleted bill: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.deleteBill(header, id)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing deleted bill: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -276,40 +425,55 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addSubscription(subscription: SubscriptionEntity) {
         dao.insertSubscription(subscription)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addSubscription(header, subscription)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing subscription addition: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addSubscription(header, subscription)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing subscription addition: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun updateSubscriptionStatus(id: Int, isForgotten: Boolean, status: String) {
         dao.updateSubscriptionStatus(id, isForgotten, status)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.updateSubscription(
-                    header, 
-                    id, 
-                    mapOf("isForgotten" to isForgotten.toString(), "status" to status)
-                )
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing subscription status update: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.updateSubscription(
+                        header, 
+                        id, 
+                        mapOf("isForgotten" to isForgotten.toString(), "status" to status)
+                    )
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing subscription status update: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun deleteSubscription(id: Int) {
         dao.deleteSubscriptionById(id)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.deleteSubscription(header, id)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing deleted subscription: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.deleteSubscription(header, id)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing deleted subscription: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -321,36 +485,51 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addInvestment(investment: InvestmentEntity) {
         dao.insertInvestment(investment)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addInvestment(header, investment)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing investment addition: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addInvestment(header, investment)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing investment addition: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun updateInvestmentValue(id: Int, currentAmount: Double) {
         dao.updateInvestmentCurrentValue(id, currentAmount)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.updateInvestment(header, id, mapOf("currentAmount" to currentAmount))
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing investment value update: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.updateInvestment(header, id, mapOf("currentAmount" to currentAmount))
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing investment value update: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
     suspend fun deleteInvestment(id: Int) {
         dao.deleteInvestmentById(id)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.deleteInvestment(header, id)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing deleted investment: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.deleteInvestment(header, id)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing deleted investment: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -360,12 +539,17 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun addNotification(notification: NotificationEntity) {
         dao.insertNotification(notification)
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.addNotification(header, notification)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing notification: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.addNotification(header, notification)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing notification: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 
@@ -376,12 +560,17 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     suspend fun clearNotifications() {
         dao.clearAllNotifications()
         scope.launch {
-            try {
-                val header = getAuthHeader() ?: return@launch
-                backendApi.clearNotifications(header)
-            } catch (e: Exception) {
-                Log.e("FinoraaxRepository", "Error syncing cleared notifications: ${e.localizedMessage}")
+            var synced = false
+            syncMutex.withLock {
+                try {
+                    val header = getAuthHeader() ?: return@withLock
+                    backendApi.clearNotifications(header)
+                    synced = true
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Error syncing cleared notifications: ${e.localizedMessage}")
+                }
             }
+            if (synced) syncAllData(force = true)
         }
     }
 

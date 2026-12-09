@@ -3178,12 +3178,20 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     <!-- Load App Scripts -->
     <script>
 // --- SECURITY & HASHING HELPER ---
-async function hashPin(pin) {
+async function hashPinWithSalt(pin, salt) {
     const encoder = new TextEncoder();
-    const data = encoder.encode(pin + "finoraax-salt-premium");
+    const data = encoder.encode(pin + salt);
     const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function hashPin(pin) {
+    return hashPinWithSalt(pin, "finoraax-salt-premium");
+}
+
+async function hashPinAndroid(pin) {
+    return hashPinWithSalt(pin, "FinoraaxStaticSaltKey#2026");
 }
 
 // --- SECURE LOCAL DATABASE (LOCALSTORAGE ENGINE) ---
@@ -3255,9 +3263,14 @@ class FinoraaxApplication {
         this.lockoutTimer = null;
         
         this.apiKey = "";
-        this.apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+        this.lastSyncVersion = -1;
+        this.isSyncing = false;
+        const savedServer = localStorage.getItem("finoraax_backend_url");
+        this.apiBase = savedServer || (
+            (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
             ? 'http://' + (window.location.hostname || 'localhost') + ':5000'
-            : 'https://backend-h2ns.onrender.com';
+            : 'https://backend-h2ns.onrender.com'
+        );
     }
 
     async init() {
@@ -3265,11 +3278,13 @@ class FinoraaxApplication {
         this.bindEvents();
         this.renderAll();
         
-        // Real-Time Data Sync Polling Loop (Syncs live with Render backend every 1.5 seconds)
+        // Real-Time Data Sync Polling Loop (checks backend version every 1.5s and syncs on changes)
         setInterval(async () => {
             try {
-                await this.syncFromBackend();
-                this.renderAll();
+                const changed = await this.syncFromBackend(false);
+                if (changed) {
+                    this.renderAll();
+                }
             } catch (err) {
                 // Background sync silent handle
             }
@@ -3288,7 +3303,19 @@ class FinoraaxApplication {
             if (body) {
                 options.body = JSON.stringify(body);
             }
-            const response = await fetch(`${this.apiBase}${endpoint}`, options);
+            let response;
+            try {
+                response = await fetch(`${this.apiBase}${endpoint}`, options);
+            } catch (netErr) {
+                // If local backend is unreachable, automatically fall back to live Cloud backend!
+                if (this.apiBase.includes("localhost") || this.apiBase.includes("127.0.0.1")) {
+                    console.warn("Local server unreachable, seamlessly failing over to Finoraax Cloud Backend...");
+                    this.apiBase = "https://backend-h2ns.onrender.com";
+                    response = await fetch(`${this.apiBase}${endpoint}`, options);
+                } else {
+                    throw netErr;
+                }
+            }
             if (response.status === 401) {
                 this.logout();
                 throw new Error("Unauthorized");
@@ -3304,33 +3331,75 @@ class FinoraaxApplication {
         }
     }
 
-    async syncFromBackend() {
-        if (!this.user || !this.user.sessionToken) return;
+    async syncFromBackend(force = true) {
+        if (!this.user || !this.user.sessionToken || this.isSyncing) return false;
+        this.isSyncing = true;
         try {
-            // Get profile to verify and refresh
-            const profile = await this.apiCall("/api/user/profile");
-            this.user = { ...this.user, ...profile };
-            db.set("user", this.user);
-            
-            // Get all other models
-            this.transactions = await this.apiCall("/api/transactions");
-            this.budgets = await this.apiCall("/api/budgets?monthYear=2026-06");
-            this.savingsGoals = await this.apiCall("/api/savings-goals");
-            this.bills = await this.apiCall("/api/bills");
-            this.subscriptions = await this.apiCall("/api/subscriptions");
-            this.investments = await this.apiCall("/api/investments");
-            this.notifications = await this.apiCall("/api/notifications");
-            
-            try {
-                const chatHist = await this.apiCall("/api/chat/history");
-                if (chatHist.length > 0) {
-                    this.chatHistory = chatHist.map(item => ({
-                        message: item.content,
-                        isAdvisor: item.role === "assistant"
-                    }));
+            if (!force) {
+                try {
+                    const ver = await this.apiCall("/api/sync/version");
+                    if (ver && typeof ver.version === "number" && ver.version === this.lastSyncVersion) {
+                        return false;
+                    }
+                } catch (_) {
+                    // Older backend without /api/sync/version -> proceed with full sync
                 }
-            } catch (chatErr) {
-                console.warn("Failed to fetch chat history from server", chatErr);
+            }
+
+            let synced = false;
+            try {
+                const bundle = await this.apiCall("/api/sync/all");
+                if (bundle && Array.isArray(bundle.transactions)) {
+                    if (bundle.profile) {
+                        this.user = { ...this.user, ...bundle.profile };
+                        db.set("user", this.user);
+                    }
+                    this.transactions = bundle.transactions;
+                    this.budgets = bundle.budgets || [];
+                    this.savingsGoals = bundle.savingsGoals || [];
+                    this.bills = bundle.bills || [];
+                    this.subscriptions = bundle.subscriptions || [];
+                    this.investments = bundle.investments || [];
+                    this.notifications = bundle.notifications || [];
+                    if (Array.isArray(bundle.chatHistory) && bundle.chatHistory.length > 0) {
+                        this.chatHistory = bundle.chatHistory.map(item => ({
+                            message: item.content,
+                            isAdvisor: item.role === "assistant"
+                        }));
+                    }
+                    if (typeof bundle.syncVersion === "number") {
+                        this.lastSyncVersion = bundle.syncVersion;
+                    }
+                    synced = true;
+                }
+            } catch (_) {
+                // Fallback to individual endpoints
+            }
+
+            if (!synced) {
+                const profile = await this.apiCall("/api/user/profile");
+                this.user = { ...this.user, ...profile };
+                db.set("user", this.user);
+
+                this.transactions = await this.apiCall("/api/transactions");
+                this.budgets = await this.apiCall("/api/budgets?monthYear=all");
+                this.savingsGoals = await this.apiCall("/api/savings-goals");
+                this.bills = await this.apiCall("/api/bills");
+                this.subscriptions = await this.apiCall("/api/subscriptions");
+                this.investments = await this.apiCall("/api/investments");
+                this.notifications = await this.apiCall("/api/notifications");
+
+                try {
+                    const chatHist = await this.apiCall("/api/chat/history");
+                    if (chatHist.length > 0) {
+                        this.chatHistory = chatHist.map(item => ({
+                            message: item.content,
+                            isAdvisor: item.role === "assistant"
+                        }));
+                    }
+                } catch (chatErr) {
+                    console.warn("Failed to fetch chat history from server", chatErr);
+                }
             }
             
             // Update local fallback cache
@@ -3341,8 +3410,12 @@ class FinoraaxApplication {
             db.set("subscriptions", this.subscriptions);
             db.set("investments", this.investments);
             db.set("notifications", this.notifications);
+            return true;
         } catch (e) {
             console.warn("Backend offline or error syncing. Falling back to cached local storage data.", e);
+            return false;
+        } finally {
+            this.isSyncing = false;
         }
     }
 
@@ -3937,10 +4010,12 @@ class FinoraaxApplication {
     async registerProfile(name, email, pin) {
         try {
             const hash = await hashPin(pin);
+            const androidHash = await hashPinAndroid(pin);
             const resp = await this.apiCall("/api/auth/register", "POST", {
                 name,
                 email,
-                pinHash: hash
+                pinHash: hash,
+                altPinHashes: [androidHash, pin]
             });
             this.user = {
                 id: resp.id,
@@ -3968,10 +4043,12 @@ class FinoraaxApplication {
 
     async loginVault(email, pin) {
         const hash = await hashPin(pin);
+        const androidHash = await hashPinAndroid(pin);
         try {
             const resp = await this.apiCall("/api/auth/login", "POST", {
                 email,
-                pinHash: hash
+                pinHash: hash,
+                altPinHashes: [androidHash, pin]
             });
             this.failedAttempts = 0;
             this.user = {
@@ -4505,7 +4582,7 @@ class FinoraaxApplication {
                         }
                     ]
                 };
-                const resp = await this.apiCall("/v1beta/models/gemini-3.5-flash:generateContent", "POST", requestPayload);
+                const resp = await this.apiCall("/v1beta/models/gemini-2.0-flash:generateContent", "POST", requestPayload);
                 return resp.candidates?.[0]?.content?.parts?.[0]?.text || "I was unable to analyze this data.";
             }
         } catch (proxyErr) {
@@ -4516,7 +4593,7 @@ class FinoraaxApplication {
             return this.getOfflineFallbackResponse(prompt);
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${this.apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${this.apiKey}`;
         const requestPayload = {
             contents: [
                 {

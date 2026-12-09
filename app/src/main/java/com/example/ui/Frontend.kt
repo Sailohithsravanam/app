@@ -289,6 +289,7 @@ fun FinoraaxOnboardingContainer(
     user: UserEntity?,
     onOnboardCompleted: (name: String, email: String, pin: String) -> Unit,
     onLoginSuccess: () -> Unit,
+    onRemoteLogin: ((email: String, pin: String, onSuccess: () -> Unit, onError: (String) -> Unit) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var step by remember { mutableStateOf(0) } // Step 0: Splash, 1: Privacy Onboarding, 2: Leak Detector, 3: AI Advisor, 4: Login Screen, 5: Create Account (Register)
@@ -313,7 +314,8 @@ fun FinoraaxOnboardingContainer(
             4 -> VaultLoginScreen(
                 user = user,
                 onLoginSuccess = onLoginSuccess,
-                onCreateAccountClick = { step = 5 }
+                onCreateAccountClick = { step = 5 },
+                onRemoteLogin = onRemoteLogin
             )
             5 -> RegisterScreen(onOnboardCompleted = { name, email, pin ->
                 onOnboardCompleted(name, email, pin)
@@ -646,13 +648,15 @@ fun RegisterScreen(onOnboardCompleted: (name: String, email: String, pin: String
 fun VaultLoginScreen(
     user: UserEntity?,
     onLoginSuccess: () -> Unit,
-    onCreateAccountClick: () -> Unit
+    onCreateAccountClick: () -> Unit,
+    onRemoteLogin: ((email: String, pin: String, onSuccess: () -> Unit, onError: (String) -> Unit) -> Unit)? = null
 ) {
     var email by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
     var errorMsg by remember { mutableStateOf("") }
     var failedAttempts by remember { mutableStateOf(0) }
     var lockoutTimeLeft by remember { mutableStateOf(0) }
+    var isSigningIn by remember { mutableStateOf(false) }
 
     LaunchedEffect(lockoutTimeLeft) {
         if (lockoutTimeLeft > 0) {
@@ -751,7 +755,32 @@ fun VaultLoginScreen(
 
         Button(
             onClick = {
-                if (user == null) {
+                if (onRemoteLogin != null) {
+                    if (email.isBlank() || pin.length < 4) {
+                        errorMsg = "Enter a valid email and 4-digit PIN."
+                    } else {
+                        isSigningIn = true
+                        errorMsg = ""
+                        onRemoteLogin(
+                            email.trim(),
+                            pin,
+                            {
+                                isSigningIn = false
+                                failedAttempts = 0
+                                onLoginSuccess()
+                            },
+                            { err ->
+                                isSigningIn = false
+                                failedAttempts++
+                                if (failedAttempts >= 5) {
+                                    lockoutTimeLeft = 30
+                                } else {
+                                    errorMsg = "$err (${5 - failedAttempts} attempts remaining)"
+                                }
+                            }
+                        )
+                    }
+                } else if (user == null) {
                     errorMsg = "No local vault exists. Please create an account first."
                 } else if (email.trim().lowercase() != user.email.trim().lowercase()) {
                     errorMsg = "Incorrect email address."
@@ -773,7 +802,7 @@ fun VaultLoginScreen(
                     onLoginSuccess()
                 }
             },
-            enabled = lockoutTimeLeft == 0,
+            enabled = lockoutTimeLeft == 0 && !isSigningIn,
             colors = ButtonDefaults.buttonColors(containerColor = SageGreen),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier

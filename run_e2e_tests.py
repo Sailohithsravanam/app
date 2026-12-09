@@ -8,7 +8,7 @@ from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 
 # --- SERVER CONSTANTS ---
-API_URL = "http://localhost:5000"
+API_URL = "http://127.0.0.1:5000"
 SERVER_PROCESS = None
 
 # --- HELPER TO START SERVER ---
@@ -17,9 +17,9 @@ def start_server():
     print("Starting Flask API Server (server.py)...")
     SERVER_PROCESS = subprocess.Popen([sys.executable, "server.py"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     # Wait for server to start
-    for _ in range(15):
+    for _ in range(30):
         try:
-            r = requests.get(f"{API_URL}/api/status", timeout=1)
+            r = requests.get(f"{API_URL}/api/status", timeout=2)
             if r.status_code == 200:
                 print("Flask Server is healthy and running on port 5000.")
                 return True

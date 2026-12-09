@@ -1,0 +1,316 @@
+{
+  "users": [
+    {
+      "id": "8686a3aa-680b-48a7-af0c-7ceb292e1ac2",
+      "name": "Test User",
+      "email": "test@example.com",
+      "pin_hash": "ce8c479b10ea0139fb70b30699997a1c4843e3d03844d978ab3da6b2216585f7",
+      "salt": "d5a84e939e81acafb54aeaa63525a481",
+      "biometric_enabled": 0,
+      "privacy_onboarded": 0,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "918ca3ec75014e6d9aff4ebec667c06f",
+      "last_login_timestamp": 1790859978
+    },
+    {
+      "id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "name": "Test User Updated",
+      "email": "test2@example.com",
+      "pin_hash": "158334a0da694dd7555718ae95fffcf2886f6f58400d0bee42ade79c0feddc77",
+      "salt": "b38cf3069481a7c5b98617410560cbc2",
+      "biometric_enabled": 0,
+      "privacy_onboarded": 1,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "109f729371dc460fb52ca65bf6f8e0a7",
+      "last_login_timestamp": 1790860004
+    },
+    {
+      "id": "469c6b1b-7be7-41c1-b1bc-bf64c7938716",
+      "name": "Root Test User",
+      "email": "root@example.com",
+      "pin_hash": "ebb57433a8e7f0c7bcd05f05e1f81ed101429156943d61240c56d175f33a9049",
+      "salt": "1cc2e259f0a1eb41a9444dc08b7ca1cb",
+      "biometric_enabled": 0,
+      "privacy_onboarded": 0,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "3514d07ee75344f28f9a9011b7a42e2c",
+      "last_login_timestamp": 1790860278
+    },
+    {
+      "id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "name": "Integration Tester",
+      "email": "test@finoraax.com",
+      "pin_hash": "b86e5eebf7ec9617bf5577127b8e4c3932ea3a93cdc0f7b06329c25636d8e1c3",
+      "salt": "4e0e3f9b1ba240002f890e3f24226a0c",
+      "biometric_enabled": 1,
+      "privacy_onboarded": 0,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "2964e6a11474456696748ed07f3dd74c",
+      "last_login_timestamp": 1792999816
+    },
+    {
+      "id": "2720344a-613d-4a31-8bc4-584d9932b482",
+      "name": "Tester",
+      "email": "test2@finoraax.com",
+      "pin_hash": "61befd71958f032b5da0baee295aae7acce261f848263df4a90e31c4685b2191",
+      "salt": "01fc86f0f4a72360badb9dd9eb349411",
+      "biometric_enabled": 0,
+      "privacy_onboarded": 0,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "e86e2a9c4f4e40a99b43cd5a18eca1a9",
+      "last_login_timestamp": 0
+    },
+    {
+      "id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "name": "sai",
+      "email": "sss@gmail.com",
+      "pin_hash": "8844a9f550c130be69dd07945bde2c36557ed52ee8e89e3f9d8b9104259e0b79",
+      "salt": "aa3630193e3f97ea857ede3d78efa40e",
+      "biometric_enabled": 0,
+      "privacy_onboarded": 0,
+      "leak_detector_onboarded": 0,
+      "advisor_onboarded": 0,
+      "session_token": "38c01c959e994164b3f73b01a3c78cc7",
+      "last_login_timestamp": 1793000839
+    }
+  ],
+  "transactions": [
+    {
+      "id": 2,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "type": "EXPENSE",
+      "category": "Dining",
+      "amount": 45.5,
+      "date": "2026-10-21",
+      "note": "Lunch",
+      "is_recurring": 0,
+      "is_smart_categorized": 1
+    },
+    {
+      "id": 3,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "type": "INCOME",
+      "category": "Salary",
+      "amount": 5000.0,
+      "date": "2026-10-01",
+      "note": "Monthly Pay",
+      "is_recurring": 1,
+      "is_smart_categorized": 0
+    },
+    {
+      "id": 4,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "type": "INCOME",
+      "category": "Salary",
+      "amount": 5000.0,
+      "date": "2026-06-18",
+      "note": "Initial Paycheck",
+      "is_recurring": 0,
+      "is_smart_categorized": 0
+    },
+    {
+      "id": 5,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "type": "EXPENSE",
+      "category": "Groceries",
+      "amount": 1200.0,
+      "date": "2026-06-18",
+      "note": "Store Grocery items",
+      "is_recurring": 0,
+      "is_smart_categorized": 0
+    },
+    {
+      "id": 7,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "type": "EXPENSE",
+      "category": "Groceries",
+      "amount": 400.0,
+      "date": "2026-06-18",
+      "note": "Extra groceries",
+      "is_recurring": 0,
+      "is_smart_categorized": 0
+    },
+    {
+      "id": 12,
+      "user_id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "type": "EXPENSE",
+      "category": "Groceries",
+      "amount": 300.0,
+      "date": "2026-10-26",
+      "note": "checkout",
+      "is_recurring": 0,
+      "is_smart_categorized": 1
+    }
+  ],
+  "budgets": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "category": "Food",
+      "limit_amount": 500.0,
+      "spent_amount": 100.0,
+      "month_year": "2026-10"
+    },
+    {
+      "id": 4,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "category": "Groceries",
+      "limit_amount": 1500.0,
+      "spent_amount": 1600.0,
+      "month_year": "2026-06"
+    },
+    {
+      "id": 5,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "category": "All",
+      "limit_amount": 5000.0,
+      "spent_amount": 1600.0,
+      "month_year": "2026-06"
+    }
+  ],
+  "savings_goals": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "name": "New Car",
+      "target_amount": 10000.0,
+      "current_amount": 1000.0,
+      "target_date": "2027-01-01",
+      "is_emergency_fund": 0
+    },
+    {
+      "id": 2,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "name": "Tesla Portfolio",
+      "target_amount": 30000.0,
+      "current_amount": 1200.0,
+      "target_date": "2026-12-31",
+      "is_emergency_fund": 0
+    }
+  ],
+  "bills": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "name": "Electricity",
+      "amount": 85.0,
+      "due_date": "2026-10-15",
+      "is_paid": 0,
+      "category": "Utilities"
+    },
+    {
+      "id": 2,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "name": "AWS Autopay",
+      "amount": 89.2,
+      "due_date": "2026-06-25",
+      "is_paid": 0,
+      "category": "Utilities"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "name": "Netflix",
+      "cost": 15.99,
+      "billing_cycle": "Monthly",
+      "next_renewal_date": "2026-10-20",
+      "is_forgotten": 0,
+      "status": "Active",
+      "leak_reason": "",
+      "optimization_suggestion": "",
+      "score_impact": 15
+    },
+    {
+      "id": 2,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "name": "Premium Fitness Pass",
+      "cost": 55.0,
+      "billing_cycle": "Monthly",
+      "next_renewal_date": "2026-07-01",
+      "is_forgotten": 1,
+      "status": "Active",
+      "leak_reason": "Gym Pass (0% Usage)",
+      "optimization_suggestion": "",
+      "score_impact": 20
+    }
+  ],
+  "investments": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "name": "Apple Stock",
+      "type": "Stock",
+      "initial_amount": 1000.0,
+      "current_amount": 1200.0,
+      "units": 5.0,
+      "purchase_date": "2026-01-01"
+    }
+  ],
+  "notifications": [],
+  "financial_insights": [],
+  "chat_history": [
+    {
+      "id": 1,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "role": "user",
+      "content": "What is my budget summary?",
+      "timestamp": 1790860004643
+    },
+    {
+      "id": 2,
+      "user_id": "51412e01-dba1-4617-89b8-7b107ac7094e",
+      "role": "assistant",
+      "content": "\ud83e\udd16 [FINORAAX BUDGET CO-PILOT]\nDining and entertainment categories are exceeding June benchmarks. I recommend cap settings of $200 for subsequent periods. Locking custom alerts at 85% capacity will preempt future budget strain.",
+      "timestamp": 1790860015306
+    },
+    {
+      "id": 3,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "role": "user",
+      "content": "How can I spend less on groceries?",
+      "timestamp": 1792998392025
+    },
+    {
+      "id": 4,
+      "user_id": "42bdc3ef-8d4a-4cb3-965d-52e0ca65608e",
+      "role": "assistant",
+      "content": "\ud83e\udd16 [FINORAAX INTELLIGENT ADVISOR]\nI am your Finoraax active financial advisor. I can analyze transactions, recommend category caps, highlight recurring subscription leaks, and coach you towards robust wealth goals. What financial query can I help you resolve today?",
+      "timestamp": 1792998408361
+    },
+    {
+      "id": 7,
+      "user_id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "role": "user",
+      "content": "hi",
+      "timestamp": 1793000540950
+    },
+    {
+      "id": 8,
+      "user_id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "role": "assistant",
+      "content": "\ud83e\udd16 [FINORAAX INTELLIGENT ADVISOR]\nI am your Finoraax active financial advisor. I can analyze transactions, recommend category caps, highlight recurring subscription leaks, and coach you towards robust wealth goals. What financial query can I help you resolve today?",
+      "timestamp": 1793000552988
+    },
+    {
+      "id": 9,
+      "user_id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "role": "user",
+      "content": "2+3",
+      "timestamp": 1793000677601
+    },
+    {
+      "id": 10,
+      "user_id": "ecb6bf4d-58d2-4038-b091-003fcea54bc1",
+      "role": "assistant",
+      "content": "\ud83e\udd16 [FINORAAX INTELLIGENT ADVISOR]\nI am your Finoraax active financial advisor. I can analyze transactions, recommend category caps, highlight recurring subscription leaks, and coach you towards robust wealth goals. What financial query can I help you resolve today?",
+      "timestamp": 1793000690910
+    }
+  ]
+}

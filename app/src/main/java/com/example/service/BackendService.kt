@@ -19,13 +19,35 @@ import java.util.concurrent.TimeUnit
 data class RegisterRequest(
     @Json(name = "name") val name: String,
     @Json(name = "email") val email: String,
-    @Json(name = "pinHash") val pinHash: String
+    @Json(name = "pinHash") val pinHash: String,
+    @Json(name = "altPinHashes") val altPinHashes: List<String>? = null
 )
 
 @JsonClass(generateAdapter = true)
 data class LoginRequest(
     @Json(name = "email") val email: String,
-    @Json(name = "pinHash") val pinHash: String
+    @Json(name = "pinHash") val pinHash: String,
+    @Json(name = "altPinHashes") val altPinHashes: List<String>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class SyncVersionResponse(
+    @Json(name = "version") val version: Long,
+    @Json(name = "updatedAt") val updatedAt: Long = 0L
+)
+
+@JsonClass(generateAdapter = true)
+data class SyncAllResponse(
+    @Json(name = "syncVersion") val syncVersion: Long = 1L,
+    @Json(name = "updatedAt") val updatedAt: Long = 0L,
+    @Json(name = "profile") val profile: UserEntity? = null,
+    @Json(name = "transactions") val transactions: List<TransactionEntity> = emptyList(),
+    @Json(name = "budgets") val budgets: List<BudgetEntity> = emptyList(),
+    @Json(name = "savingsGoals") val savingsGoals: List<SavingsGoalEntity> = emptyList(),
+    @Json(name = "bills") val bills: List<BillEntity> = emptyList(),
+    @Json(name = "subscriptions") val subscriptions: List<SubscriptionEntity> = emptyList(),
+    @Json(name = "investments") val investments: List<InvestmentEntity> = emptyList(),
+    @Json(name = "notifications") val notifications: List<NotificationEntity> = emptyList()
 )
 
 @JsonClass(generateAdapter = true)
@@ -59,6 +81,15 @@ interface BackendApiService {
 
     @POST("api/auth/login")
     suspend fun login(@Body request: LoginRequest): AuthResponse
+
+    @POST("api/auth/logout")
+    suspend fun logout(@Header("Authorization") authHeader: String): StatusResponse
+
+    @GET("api/sync/version")
+    suspend fun getSyncVersion(@Header("Authorization") authHeader: String): SyncVersionResponse
+
+    @GET("api/sync/all")
+    suspend fun getSyncAll(@Header("Authorization") authHeader: String): SyncAllResponse
 
     @GET("api/user/profile")
     suspend fun getProfile(@Header("Authorization") authHeader: String): UserEntity

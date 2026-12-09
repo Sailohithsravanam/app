@@ -3,7 +3,21 @@
   "builds": [
     {
       "src": "server.py",
-      "use": "@vercel/python"
+      "use": "@vercel/python",
+      "config": {
+        "excludeFiles": [
+          "app/**",
+          "gradle/**",
+          "assets/**",
+          "selenium_tests/**",
+          "mingit/**",
+          "tests/**",
+          "*.xlsx",
+          "*.db",
+          "*.gradle*",
+          "gradlew*"
+        ]
+      }
     }
   ],
   "routes": [
@@ -11,16 +25,5 @@
       "src": "/(.*)",
       "dest": "server.py"
     }
-  ],
-  "excludeFiles": [
-    "app/**",
-    "gradle/**",
-    "assets/**",
-    "selenium_tests/**",
-    "mingit/**",
-    "*.xlsx",
-    "*.db",
-    "*.gradle*",
-    "gradlew*"
   ]
 }

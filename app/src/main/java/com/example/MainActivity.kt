@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -35,6 +36,12 @@ class MainActivity : ComponentActivity() {
                     // Determine if session token verified
                     val isLoggedIn = user != null && user?.sessionToken != null
 
+                    LaunchedEffect(isLoggedIn) {
+                        if (isLoggedIn) {
+                            viewModel.runRealtimeSyncLoop()
+                        }
+                    }
+
                     if (isLoggedIn) {
                         MainAppScreen(
                             viewModel = viewModel,
@@ -52,6 +59,9 @@ class MainActivity : ComponentActivity() {
                                 viewModel.completeOnboardingStep("session_validated")
                                 // Force login status manually by setting session token
                                 viewModel.unlockVault()
+                            },
+                            onRemoteLogin = { email, pin, onSuccess, onError ->
+                                viewModel.loginWithVault(email, pin, onSuccess, onError)
                             },
                             modifier = Modifier.padding(innerPadding)
                         )

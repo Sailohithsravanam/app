@@ -16,6 +16,9 @@ interface FinoraaxDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUser(user: UserEntity)
 
+    @Query("DELETE FROM users")
+    suspend fun clearAllUsers()
+
     // --- TRANSACTIONS ---
     @Query("SELECT * FROM transactions ORDER BY date DESC, id DESC")
     fun getAllTransactionsFlow(): Flow<List<TransactionEntity>>
@@ -25,6 +28,9 @@ interface FinoraaxDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTransaction(transaction: TransactionEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTransactions(transactions: List<TransactionEntity>)
 
     @Query("DELETE FROM transactions WHERE id = :id")
     suspend fun deleteTransactionById(id: Long)
@@ -42,6 +48,12 @@ interface FinoraaxDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertBudget(budget: BudgetEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertBudgets(budgets: List<BudgetEntity>)
+
+    @Query("DELETE FROM budgets")
+    suspend fun clearAllBudgets()
+
     @Query("UPDATE budgets SET spentAmount = :spent WHERE id = :id")
     suspend fun updateBudgetSpent(id: Int, spent: Double)
 
@@ -54,6 +66,12 @@ interface FinoraaxDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSavingsGoal(goal: SavingsGoalEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSavingsGoals(goals: List<SavingsGoalEntity>)
+
+    @Query("DELETE FROM savings_goals")
+    suspend fun clearAllSavingsGoals()
 
     @Query("UPDATE savings_goals SET currentAmount = :currentAmount WHERE id = :id")
     suspend fun updateSavingsGoalProgress(id: Int, currentAmount: Double)
@@ -71,6 +89,12 @@ interface FinoraaxDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertBill(bill: BillEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertBills(bills: List<BillEntity>)
+
+    @Query("DELETE FROM bills")
+    suspend fun clearAllBills()
+
     @Query("UPDATE bills SET isPaid = :isPaid WHERE id = :id")
     suspend fun updateBillPaidStatus(id: Int, isPaid: Boolean)
 
@@ -86,6 +110,12 @@ interface FinoraaxDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSubscription(subscription: SubscriptionEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>)
+
+    @Query("DELETE FROM subscriptions")
+    suspend fun clearAllSubscriptions()
 
     @Query("UPDATE subscriptions SET isForgotten = :isForgotten, status = :status WHERE id = :id")
     suspend fun updateSubscriptionStatus(id: Int, isForgotten: Boolean, status: String)
@@ -103,6 +133,12 @@ interface FinoraaxDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInvestment(investment: InvestmentEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertInvestments(investments: List<InvestmentEntity>)
+
+    @Query("DELETE FROM investments")
+    suspend fun clearAllInvestments()
+
     @Query("UPDATE investments SET currentAmount = :currentAmount WHERE id = :id")
     suspend fun updateInvestmentCurrentValue(id: Int, currentAmount: Double)
 
@@ -115,6 +151,9 @@ interface FinoraaxDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNotification(notification: NotificationEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertNotifications(notifications: List<NotificationEntity>)
 
     @Query("UPDATE notifications SET isRead = 1 WHERE id = :id")
     suspend fun markNotificationAsRead(id: Long)
@@ -134,4 +173,35 @@ interface FinoraaxDao {
 
     @Query("DELETE FROM financial_insights")
     suspend fun clearAllInsights()
+
+    @Transaction
+    suspend fun clearUserScopedData() {
+        clearAllTransactionsByForce()
+        clearAllBudgets()
+        clearAllSavingsGoals()
+        clearAllBills()
+        clearAllSubscriptions()
+        clearAllInvestments()
+        clearAllNotifications()
+    }
+
+    @Transaction
+    suspend fun replaceAllSyncedData(
+        transactions: List<TransactionEntity>,
+        budgets: List<BudgetEntity>,
+        goals: List<SavingsGoalEntity>,
+        bills: List<BillEntity>,
+        subscriptions: List<SubscriptionEntity>,
+        investments: List<InvestmentEntity>,
+        notifications: List<NotificationEntity>
+    ) {
+        clearUserScopedData()
+        if (transactions.isNotEmpty()) insertTransactions(transactions)
+        if (budgets.isNotEmpty()) insertBudgets(budgets)
+        if (goals.isNotEmpty()) insertSavingsGoals(goals)
+        if (bills.isNotEmpty()) insertBills(bills)
+        if (subscriptions.isNotEmpty()) insertSubscriptions(subscriptions)
+        if (investments.isNotEmpty()) insertInvestments(investments)
+        if (notifications.isNotEmpty()) insertNotifications(notifications)
+    }
 }

@@ -76,6 +76,16 @@ def migrate():
         print(f"Migrated {count} rows into '{table}'.")
         total_migrated += count
 
+    # Sync PostgreSQL SERIAL sequences after migrating explicit IDs
+    for table in tables:
+        if table == "users":
+            continue
+        pg_cur.execute(
+            f"SELECT setval(pg_get_serial_sequence('public.{table}', 'id'), "
+            f"COALESCE((SELECT MAX(id) FROM public.{table}), 0) + 1, false)"
+        )
+    pg_conn.commit()
+
     sq_conn.close()
     pg_conn.close()
     print(f"\nMigration complete! Successfully transferred {total_migrated} records from local SQLite to Supabase PostgreSQL.")
