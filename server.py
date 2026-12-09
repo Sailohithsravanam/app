@@ -1665,7 +1665,7 @@ def call_ai_service(prompt, system_prompt=SYSTEM_PROMPT, passed_key=None, reques
     # 2. GROQ
     groq_key = raw_key if raw_key.startswith("gsk_") else load_api_key("GROQ_API_KEY")
     if groq_key and groq_key != "MY_GROQ_API_KEY":
-        groq_models = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+        groq_models = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
         if requested_model and any(k in requested_model.lower() for k in ["llama", "mixtral", "groq"]):
             groq_models.insert(0, requested_model)
         headers = {"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"}
@@ -1744,7 +1744,7 @@ def call_ai_service(prompt, system_prompt=SYSTEM_PROMPT, passed_key=None, reques
     # 6. GOOGLE GEMINI
     g_key = raw_key if (not raw_key.startswith("sk-") and not raw_key.startswith("gsk_") and not raw_key.startswith("mistral_")) else load_api_key("GEMINI_API_KEY")
     if g_key and g_key != "MY_GEMINI_API_KEY":
-        gemini_models = ["gemini-2.0-flash", "gemini-flash-latest", "gemini-2.0-flash-lite", "gemini-1.5-pro"]
+        gemini_models = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-pro-latest"]
         if requested_model and not any(requested_model.startswith(p) for p in ["gpt", "claude", "llama", "deepseek", "mistral"]) and requested_model not in gemini_models:
             gemini_models.insert(0, requested_model)
         for model in gemini_models:

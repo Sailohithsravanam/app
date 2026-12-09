@@ -4582,7 +4582,7 @@ class FinoraaxApplication {
                         }
                     ]
                 };
-                const resp = await this.apiCall("/v1beta/models/gemini-2.0-flash:generateContent", "POST", requestPayload);
+                const resp = await this.apiCall("/v1beta/models/gemini-flash-latest:generateContent", "POST", requestPayload);
                 return resp.candidates?.[0]?.content?.parts?.[0]?.text || "I was unable to analyze this data.";
             }
         } catch (proxyErr) {
@@ -4593,7 +4593,7 @@ class FinoraaxApplication {
             return this.getOfflineFallbackResponse(prompt);
         }
 
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${this.apiKey}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${this.apiKey}`;
         const requestPayload = {
             contents: [
                 {
