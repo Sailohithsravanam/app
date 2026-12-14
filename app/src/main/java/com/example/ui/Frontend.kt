@@ -1160,6 +1160,7 @@ fun MainAppScreen(
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = Color.Transparent,
+            contentWindowInsets = WindowInsets(0),
             topBar = {
             Column(modifier = Modifier.background(Color(0xEBFFFFFF))) {
                 TopAppBar(
@@ -1245,147 +1246,21 @@ fun MainAppScreen(
                 )
                 HorizontalDivider(color = GlassCardBorder)
             }
-        },
-        bottomBar = {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    .padding(horizontal = 12.dp, vertical = 10.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(62.dp)
-                        .shadow(
-                            elevation = 16.dp,
-                            shape = RoundedCornerShape(26.dp),
-                            ambientColor = Color(0x240F172A),
-                            spotColor = Color(0x22059669)
-                        )
-                        .clip(RoundedCornerShape(26.dp))
-                        .border(
-                            width = 1.dp,
-                            brush = Brush.verticalGradient(
-                                colors = listOf(Color(0xF5FFFFFF), Color(0x99CBD5E1))
-                            ),
-                            shape = RoundedCornerShape(26.dp)
-                        )
-                ) {
-                    // Blurred translucent frosted-glass layer behind crisp nav icons/labels
-                    Box(
-                        modifier = Modifier
-                            .matchParentSize()
-                            .background(
-                                Brush.horizontalGradient(
-                                    colors = listOf(
-                                        Color(0xD8FFFFFF),
-                                        Color(0xCCECFDF5),
-                                        Color(0xCCF0F9FF)
-                                    )
-                                )
-                            )
-                            .blur(18.dp)
-                    )
-
-                    val items = listOf(
-                        Triple("Overview", Icons.Default.Home, 0),
-                        Triple("Ledger", Icons.AutoMirrored.Filled.List, 1),
-                        Triple("Budgets", Icons.Default.Star, 2),
-                        Triple("Calendar", Icons.Default.DateRange, 3),
-                        Triple("Insights", Icons.Default.Info, 4),
-                        Triple("Advisor", Icons.Default.Face, 5),
-                        Triple("Vault", Icons.Default.Settings, 6)
-                    )
-
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 6.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        items.forEach { (label, icon, index) ->
-                            val isSelected = activeTab == index
-                            val shortLabel = label
-                            val itemWeight by animateFloatAsState(
-                                targetValue = if (isSelected) 1.85f else 1f,
-                                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                                label = "tabWeight_$index"
-                            )
-                            val pillColor by animateColorAsState(
-                                targetValue = if (isSelected) EmeraldAccent.copy(alpha = 0.14f) else Color.Transparent,
-                                label = "tabPill_$index"
-                            )
-                            val tintColor by animateColorAsState(
-                                targetValue = if (isSelected) EmeraldAccent else SlateMutedText,
-                                label = "tabTint_$index"
-                            )
-
-                            Box(
-                                modifier = Modifier
-                                    .weight(itemWeight)
-                                    .fillMaxHeight()
-                                    .clip(RoundedCornerShape(20.dp))
-                                    .background(pillColor)
-                                    .then(
-                                        if (isSelected) {
-                                            Modifier.border(
-                                                1.dp,
-                                                EmeraldAccent.copy(alpha = 0.28f),
-                                                RoundedCornerShape(20.dp)
-                                            )
-                                        } else {
-                                            Modifier
-                                        }
-                                    )
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null
-                                    ) { activeTab = index }
-                                    .testTag("tab_item_$label"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center,
-                                    modifier = Modifier.padding(horizontal = 6.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = icon,
-                                        contentDescription = label,
-                                        tint = tintColor,
-                                        modifier = Modifier.size(if (isSelected) 18.dp else 20.dp)
-                                    )
-                                    AnimatedVisibility(
-                                        visible = isSelected,
-                                        enter = fadeIn() + expandHorizontally(),
-                                        exit = fadeOut() + shrinkHorizontally()
-                                    ) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Spacer(modifier = Modifier.width(4.dp))
-                                            Text(
-                                                text = shortLabel,
-                                                color = EmeraldAccent,
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
         }
     ) { innerPadding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(top = innerPadding.calculateTopPadding())
+                .then(
+                    if (activeTab == 5) {
+                        Modifier
+                            .windowInsetsPadding(WindowInsets.navigationBars)
+                            .padding(bottom = 88.dp)
+                    } else {
+                        Modifier
+                    }
+                )
         ) {
             when (activeTab) {
                 0 -> OverviewTab(
@@ -1452,6 +1327,141 @@ fun MainAppScreen(
                 )
             }
         }
+        }
+
+        // True Floating Frosted-Glass Pill Navigation Bar hovering cleanly over scrollable content
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(58.dp)
+                    .shadow(
+                        elevation = 24.dp,
+                        shape = RoundedCornerShape(999.dp),
+                        ambientColor = Color(0x330F172A),
+                        spotColor = Color(0x332563EB)
+                    )
+                    .clip(RoundedCornerShape(999.dp))
+                    .border(
+                        width = 1.dp,
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color(0xFAFFFFFF), Color(0xAACBD5E1))
+                        ),
+                        shape = RoundedCornerShape(999.dp)
+                    )
+            ) {
+                // Translucent blurred glass layer so scrolling cards flow softly underneath
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.horizontalGradient(
+                                colors = listOf(
+                                    Color(0xDCFFFFFF),
+                                    Color(0xCCF0F9FF),
+                                    Color(0xCCECFDF5)
+                                )
+                            )
+                        )
+                        .blur(20.dp)
+                )
+
+                val items = listOf(
+                    Triple("Overview", Icons.Default.Home, 0),
+                    Triple("Ledger", Icons.AutoMirrored.Filled.List, 1),
+                    Triple("Budgets", Icons.Default.Star, 2),
+                    Triple("Calendar", Icons.Default.DateRange, 3),
+                    Triple("Insights", Icons.Default.Info, 4),
+                    Triple("Advisor", Icons.Default.Face, 5),
+                    Triple("Vault", Icons.Default.Settings, 6)
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 6.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    items.forEach { (label, icon, index) ->
+                        val isSelected = activeTab == index
+                        val itemWeight by animateFloatAsState(
+                            targetValue = if (isSelected) 1.85f else 1f,
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                            label = "tabWeight_$index"
+                        )
+                        val pillColor by animateColorAsState(
+                            targetValue = if (isSelected) CyanPrimary.copy(alpha = 0.12f) else Color.Transparent,
+                            label = "tabPill_$index"
+                        )
+                        val tintColor by animateColorAsState(
+                            targetValue = if (isSelected) Color(0xFF1D4ED8) else SlateMutedText,
+                            label = "tabTint_$index"
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .weight(itemWeight)
+                                .fillMaxHeight()
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(pillColor)
+                                .then(
+                                    if (isSelected) {
+                                        Modifier.border(
+                                            1.dp,
+                                            CyanPrimary.copy(alpha = 0.28f),
+                                            RoundedCornerShape(999.dp)
+                                        )
+                                    } else {
+                                        Modifier
+                                    }
+                                )
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null
+                                ) { activeTab = index }
+                                .testTag("tab_item_$label"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier.padding(horizontal = 6.dp)
+                            ) {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = label,
+                                    tint = tintColor,
+                                    modifier = Modifier.size(if (isSelected) 18.dp else 20.dp)
+                                )
+                                AnimatedVisibility(
+                                    visible = isSelected,
+                                    enter = fadeIn() + expandHorizontally(),
+                                    exit = fadeOut() + shrinkHorizontally()
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = label,
+                                            color = Color(0xFF1D4ED8),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -1957,7 +1967,7 @@ fun OverviewTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
     ) {
         // Clean Greeting Header
         Row(
@@ -2495,8 +2505,8 @@ fun LedgerTab(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
-            .imePadding()
+            .imePadding(),
+        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
     ) {
         item {
             Card(
@@ -2769,7 +2779,7 @@ fun BudgetsAndGoalsTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
     ) {
         // Budgeting section
         Text("June Budget Threshold Caps", fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 16.sp, modifier = Modifier.padding(bottom = 12.dp))
@@ -3074,7 +3084,7 @@ fun CashFlowCalendarTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
     ) {
         Text("Interactive Cash Flow Calendar", fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 16.sp)
         Text("Tap any date to inspect inflows, expenses, and upcoming bill dues", color = SageSecondaryText, fontSize = 11.sp, modifier = Modifier.padding(bottom = 12.dp))
@@ -3640,7 +3650,7 @@ fun TransactionInsightsTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
     ) {
         // Cash-Flow Efficiency Score Card
         Card(
@@ -4307,7 +4317,7 @@ fun InvestmentsAndSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 104.dp)
             .imePadding()
     ) {
         // Investment Profile Portfolio Panel
