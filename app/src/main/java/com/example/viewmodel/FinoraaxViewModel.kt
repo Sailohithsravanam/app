@@ -17,6 +17,29 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 
+fun inferLedgerCategory(rawText: String, existingCategory: String = ""): String {
+    val clean = existingCategory.trim()
+    if (clean.isNotEmpty() && !clean.lowercase().let { it == "uncategorized" || it == "other" || it == "all" || it == "general" }) {
+        return clean
+    }
+    val lower = rawText.lowercase()
+    return when {
+        listOf("salary", "paycheck", "payroll", "stipend", "bonus", "reimbursement", "refund").any { it in lower } -> "Salary"
+        listOf("dividend", "interest", "sip", "mutual fund", "zerodha", "groww", "upstox", "stock", "etf", "voo", "nifty", "crypto").any { it in lower } -> "Investment Returns"
+        listOf("grocery", "groceries", "supermarket", "wholefoods", "bigbasket", "blinkit", "zepto", "instamart", "dmart", "mart", "fresh", "food").any { it in lower } -> "Groceries"
+        listOf("dining", "restaurant", "cafe", "coffee", "starbucks", "swiggy", "zomato", "bistro", "pizza", "burger", "taco", "lunch", "dinner").any { it in lower } -> "Dining"
+        listOf("uber", "ola", "rapido", "lyft", "taxi", "cab", "metro", "fuel", "petrol", "diesel", "gas", "flight", "train", "irctc", "parking").any { it in lower } -> "Transport"
+        listOf("utility", "utilities", "electric", "electricity", "power", "water", "internet", "broadband", "wifi", "fiber", "airtel", "jio", "mobile", "recharge", "rent").any { it in lower } -> "Utilities"
+        listOf("netflix", "spotify", "prime", "hotstar", "disney", "youtube", "hulu", "movie", "cinema", "pvr", "inox", "bookmyshow", "gaming").any { it in lower } -> "Entertainment"
+        listOf("gym", "fitness", "cult", "pharmacy", "apollo", "medplus", "doctor", "hospital", "clinic", "health", "medicine").any { it in lower } -> "Health & Fitness"
+        listOf("amazon", "flipkart", "myntra", "ajio", "nykaa", "apple", "shopping", "mall", "store").any { it in lower } -> "Shopping"
+        listOf("subscription", "autopay", "membership", "saas", "plan", "leak").any { it in lower } -> "Leaky Subscription"
+        lower.contains("deposit") || lower.contains("credit") -> "Salary"
+        clean.equals("other", ignoreCase = true) -> "Other"
+        else -> "Uncategorized"
+    }
+}
+
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class FinoraaxViewModel(application: Application, private val repository: FinoraaxRepository) : AndroidViewModel(application) {
 
@@ -86,6 +109,63 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
     private val _advisorAdvice = MutableStateFlow("Click 'Generate Advisor Recommendation' below to launch security audits and custom cash flow suggestions based on your local data.")
     val advisorAdvice: StateFlow<String> = _advisorAdvice.asStateFlow()
 
+    private val appPrefs by lazy {
+        getApplication<Application>().getSharedPreferences("finoraax_prefs", Context.MODE_PRIVATE)
+    }
+
+    private val _alertsEnabled = MutableStateFlow(true)
+    val alertsEnabledState: StateFlow<Boolean> = _alertsEnabled.asStateFlow()
+
+    init {
+        try {
+            _alertsEnabled.value = appPrefs.getBoolean("alerts_enabled", true)
+        } catch (_: Exception) {}
+    }
+
+    fun setAlertsEnabled(enabled: Boolean) {
+        _alertsEnabled.value = enabled
+        try {
+            appPrefs.edit().putBoolean("alerts_enabled", enabled).apply()
+        } catch (_: Exception) {}
+    }
+
+    fun updateDisplayName(newName: String, onComplete: (String) -> Unit = {}) {
+        val trimmed = newName.trim()
+        if (trimmed.isEmpty()) {
+            onComplete("Display name cannot be empty.")
+            return
+        }
+        viewModelScope.launch {
+            val synced = repository.updateProfileSettings(name = trimmed)
+            onComplete(if (synced) "Profile name updated & synced" else "Updated locally (will sync when online)")
+        }
+    }
+
+    fun setBiometricLockEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.updateProfileSettings(biometricEnabled = enabled)
+        }
+    }
+
+    fun forceSyncNow(onComplete: (String) -> Unit) {
+        viewModelScope.launch {
+            repository.syncAllData(force = true)
+            onComplete("Vault synced with Finoraax Cloud")
+        }
+    }
+
+    fun buildLedgerCsvExport(): String {
+        val header = "Date,Type,Category,Amount,Note"
+        val rows = transactionsState.value
+            .sortedByDescending { it.date }
+            .joinToString("\n") { tx ->
+                val safeNote = tx.note.replace("\"", "\"\"")
+                val cat = inferLedgerCategory(tx.note, tx.category).let { if (it == "Uncategorized") "Other" else it }
+                "${tx.date},${tx.type},\"$cat\",${"%.2f".format(Locale.US, tx.amount)},\"$safeNote\""
+            }
+        return if (rows.isEmpty()) header else "$header\n$rows"
+    }
+
     fun loadChatHistory() {
         viewModelScope.launch {
             val history = repository.getChatHistory()
@@ -95,7 +175,7 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 }
             } else {
                 _chatHistory.value = listOf(
-                    Pair("Hi there! Welcome to Finoraax. I am your secure, privacy-first AI Advisor. I've analyzed your June transactions and flagged 3 continuous subscription leaks, including a $55.00/mo gym pass you haven't checked into once. How would you like me to optimize your cash flow today?", true)
+                    Pair("Hi! I am your Finoraax AI Financial Advisor. Ask me about subscription leaks, monthly budget caps, savings targets, or recent transactions.", true)
                 )
             }
         }
@@ -110,12 +190,11 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
 
     fun clearChatHistory() {
         viewModelScope.launch {
-            if (repository.clearChatHistory()) {
-                _chatHistory.value = listOf(
-                    Pair("Chat history cleared. How can I help you today?", true)
-                )
-                loadChatSuggestions()
-            }
+            repository.clearChatHistory()
+            _chatHistory.value = listOf(
+                Pair("Chat history cleared. What financial question can I help you with today?", true)
+            )
+            loadChatSuggestions()
         }
     }
 
@@ -235,7 +314,7 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 }
 
                 // Check for overspending and trigger notifications
-                if (matchingBudget != null && (matchingBudget.spentAmount + amount) > matchingBudget.limitAmount) {
+                if (_alertsEnabled.value && matchingBudget != null && (matchingBudget.spentAmount + amount) > matchingBudget.limitAmount) {
                     repository.addNotification(
                         NotificationEntity(
                             title = "Budget Overspend Limit!",
@@ -246,7 +325,7 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 }
             } else {
                 // If Income, check if surplus can be proposed for savings
-                if (amount > 1000) {
+                if (_alertsEnabled.value && amount > 1000) {
                     repository.addNotification(
                         NotificationEntity(
                             title = "High Cash Flow Peak!",
@@ -467,24 +546,18 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 val numbers = Regex("\\d+(\\.\\d+)?").findAll(cleanLine).toList()
                 if (numbers.isNotEmpty()) {
                     val amount = numbers.last().value.toDouble()
-                    // Determine category representation
-                    var category = "Uncategorized"
+                    val dateMatch = Regex("\\b\\d{4}-\\d{2}-\\d{2}\\b").find(line)
+                    val txDate = dateMatch?.value ?: today
+                    val category = inferLedgerCategory(line)
                     val lower = line.lowercase()
-                    when {
-                        lower.contains("grocery") || lower.contains("supermarket") || lower.contains("food") -> category = "Groceries"
-                        lower.contains("salary") || lower.contains("paycheck") || lower.contains("deposit") -> category = "Salary"
-                        lower.contains("dining") || lower.contains("restaurant") || lower.contains("cafe") -> category = "Dining"
-                        lower.contains("uber") || lower.contains("gas") || lower.contains("taxi") || lower.contains("flight") -> category = "Utilities"
-                        lower.contains("netflix") || lower.contains("spotify") || lower.contains("hulu") || lower.contains("gym") -> category = "Entertainment"
-                    }
-                    val type = if (category == "Salary" || lower.contains("credit") || lower.contains("income")) "INCOME" else "EXPENSE"
+                    val type = if (category == "Salary" || category == "Investment Returns" || lower.contains("credit") || lower.contains("income")) "INCOME" else "EXPENSE"
                     val noteStr = line.trim()
 
                     addTransaction(
                         type = type,
                         category = category,
                         amount = amount,
-                        date = today,
+                        date = txDate,
                         note = noteStr
                     )
                     importCount++
@@ -499,26 +572,46 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
     // --- AI ADVISOR CHAT & RECOMMENDATION ACTIONS ---
 
     fun sendMessageToAdvisor(message: String) {
-        if (message.isNotBlank()) {
-            _chatHistory.value = _chatHistory.value + Pair(message, false)
-            _isAnalyzing.value = true
+        val trimmed = message.trim()
+        if (trimmed.isEmpty() || _isAnalyzing.value) return
 
-            viewModelScope.launch {
-                val currentHistory = _chatHistory.value
-                _chatHistory.value = currentHistory + Pair("", true)
-                val responseIndex = _chatHistory.value.lastIndex
+        _chatHistory.value = _chatHistory.value + Pair(trimmed, false)
+        _isAnalyzing.value = true
 
-                _isAnalyzing.value = false
-                var accumulated = ""
-                repository.streamChatReply(message).collect { chunk ->
-                    accumulated += chunk
-                    val updatedList = _chatHistory.value.toMutableList()
-                    if (responseIndex in updatedList.indices) {
-                        updatedList[responseIndex] = Pair(accumulated, true)
-                        _chatHistory.value = updatedList
+        viewModelScope.launch {
+            var responseIndex = -1
+            var accumulated = ""
+            try {
+                repository.streamChatReply(trimmed).collect { chunk ->
+                    if (chunk.isNotEmpty()) {
+                        accumulated += chunk
+                        if (responseIndex == -1) {
+                            _isAnalyzing.value = false
+                            _chatHistory.value = _chatHistory.value + Pair(accumulated, true)
+                            responseIndex = _chatHistory.value.lastIndex
+                        } else {
+                            val updatedList = _chatHistory.value.toMutableList()
+                            if (responseIndex in updatedList.indices) {
+                                updatedList[responseIndex] = Pair(accumulated, true)
+                                _chatHistory.value = updatedList
+                            }
+                        }
                     }
                 }
+                if (responseIndex == -1) {
+                    _chatHistory.value = _chatHistory.value + Pair(
+                        "No reply was received from the advisor right now. Please try again.",
+                        true
+                    )
+                }
                 loadChatSuggestions()
+            } catch (e: Exception) {
+                _chatHistory.value = _chatHistory.value + Pair(
+                    "Unable to complete request: ${e.localizedMessage ?: "Network error"}",
+                    true
+                )
+            } finally {
+                _isAnalyzing.value = false
             }
         }
     }
@@ -566,11 +659,19 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
                 Keep response encouraging, professional, and visually elegant.
             """.trimIndent()
 
-            _isAnalyzing.value = false
             var accumulated = ""
-            repository.streamChatReply(prompt).collect { chunk ->
-                accumulated += chunk
-                _advisorAdvice.value = accumulated
+            try {
+                repository.streamChatReply(prompt).collect { chunk ->
+                    if (chunk.isNotEmpty()) {
+                        _isAnalyzing.value = false
+                        accumulated += chunk
+                        _advisorAdvice.value = accumulated
+                    }
+                }
+            } catch (e: Exception) {
+                _advisorAdvice.value = "Unable to generate audit report: ${e.localizedMessage ?: "Network error"}"
+            } finally {
+                _isAnalyzing.value = false
             }
         }
     }

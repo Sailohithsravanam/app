@@ -56,6 +56,7 @@ android {
 secrets {
   propertiesFileName = ".env"
   defaultPropertiesFileName = ".env.example"
+  ignoreList.addAll(listOf("DATABASE_URL", "SUPABASE_DB_URL", "OPENAI_API_KEY", "GROQ_API_KEY", "PORT", "FLASK_ENV"))
 }
 
 // Some unused dependencies are commented out below instead of being removed.
@@ -117,6 +118,7 @@ dependencies {
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
     compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
         freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }

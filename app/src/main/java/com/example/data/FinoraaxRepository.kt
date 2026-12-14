@@ -5,10 +5,13 @@ import com.example.security.SecurityUtils
 import com.example.service.BackendClient
 import com.example.service.GeminiClient
 import com.example.service.LoginRequest
+import com.example.service.ProfileUpdateRequest
 import com.example.service.RegisterRequest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -226,6 +229,33 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
                 syncAllData(force = true)
             } catch (e: Exception) {
                 Log.e("FinoraaxRepository", "Error registering user to server: ${e.localizedMessage}")
+            }
+        }
+    }
+
+    suspend fun updateProfileSettings(name: String? = null, biometricEnabled: Boolean? = null): Boolean {
+        val current = dao.getUserSync() ?: return false
+        val cleanName = name?.trim()?.takeIf { it.isNotEmpty() }
+        val updated = current.copy(
+            name = cleanName ?: current.name,
+            biometricEnabled = biometricEnabled ?: current.biometricEnabled
+        )
+        dao.insertUser(updated)
+        return withContext(Dispatchers.IO) {
+            try {
+                val header = getAuthHeader() ?: return@withContext false
+                backendApi.updateProfile(
+                    header,
+                    ProfileUpdateRequest(
+                        name = cleanName,
+                        biometricEnabled = biometricEnabled
+                    )
+                )
+                syncAllData(force = true)
+                true
+            } catch (e: Exception) {
+                Log.e("FinoraaxRepository", "Error updating profile settings: ${e.localizedMessage}")
+                false
             }
         }
     }
@@ -602,7 +632,7 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
     }
 
     suspend fun clearChatHistory(): Boolean {
-        val header = getAuthHeader() ?: return false
+        val header = getAuthHeader() ?: return true
         return try {
             backendApi.clearChatHistory(header).status == "success"
         } catch (e: Exception) {
@@ -621,27 +651,43 @@ class FinoraaxRepository(private val dao: FinoraaxDao) {
         }
     }
 
-    suspend fun streamChatReply(prompt: String): kotlinx.coroutines.flow.Flow<String> = kotlinx.coroutines.flow.flow {
-        val header = getAuthHeader() ?: "Bearer token_local"
-        try {
-            val responseBody = backendApi.streamMessage(header, ChatRequest(prompt))
-            responseBody.byteStream().bufferedReader().use { reader ->
-                val buffer = CharArray(1024)
-                var bytesRead: Int
-                while (reader.read(buffer).also { bytesRead = it } != -1) {
-                    val chunk = String(buffer, 0, bytesRead)
-                    emit(chunk)
+    fun streamChatReply(prompt: String): Flow<String> = flow {
+        val header = getAuthHeader()
+        if (header != null) {
+            var emittedAny = false
+            try {
+                val responseBody = backendApi.streamMessage(header, ChatRequest(prompt))
+                responseBody.byteStream().bufferedReader().use { reader ->
+                    val buffer = CharArray(512)
+                    var bytesRead: Int
+                    while (reader.read(buffer).also { bytesRead = it } != -1) {
+                        if (bytesRead > 0) {
+                            emittedAny = true
+                            emit(String(buffer, 0, bytesRead))
+                        }
+                    }
                 }
+            } catch (e: Exception) {
+                Log.e("FinoraaxRepository", "Error streaming chat: ${e.localizedMessage}")
             }
-        } catch (e: Exception) {
-            Log.e("FinoraaxRepository", "Error streaming chat: ${e.localizedMessage}")
-            // Fallback word by word locally
-            val fallback = GeminiClient.generateAdvice(prompt, null)
-            val words = fallback.split(" ")
-            for (word in words) {
-                kotlinx.coroutines.delay(50)
-                emit("$word ")
+
+            if (!emittedAny) {
+                try {
+                    val replyResp = backendApi.sendMessage(header, ChatRequest(prompt))
+                    if (replyResp.reply.isNotBlank()) {
+                        emit(replyResp.reply)
+                        return@flow
+                    }
+                } catch (e: Exception) {
+                    Log.e("FinoraaxRepository", "Fallback /api/chat failed: ${e.localizedMessage}")
+                }
+            } else {
+                return@flow
             }
         }
-    }
+
+        // Offline/unauthenticated local fallback
+        val fallback = GeminiClient.generateAdvice(prompt, null)
+        emit(fallback)
+    }.flowOn(Dispatchers.IO)
 }

@@ -1,17 +1,20 @@
 package com.example
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
+import com.example.ui.DeepNavyBackground
 import com.example.ui.FinoraaxOnboardingContainer
 import com.example.ui.MainAppScreen
 import com.example.ui.MyApplicationTheme
@@ -20,7 +23,16 @@ import com.example.viewmodel.FinoraaxViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            )
+        )
         
         // Initialize Finoraax VM via local Factory
         val viewModel = ViewModelProvider(
@@ -32,7 +44,10 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 val user by viewModel.userState.collectAsState()
 
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = DeepNavyBackground
+                ) {
                     // Determine if session token verified
                     val isLoggedIn = user != null && user?.sessionToken != null
 
@@ -46,7 +61,7 @@ class MainActivity : ComponentActivity() {
                         MainAppScreen(
                             viewModel = viewModel,
                             onLogout = { viewModel.logOut() },
-                            modifier = Modifier.padding(innerPadding)
+                            modifier = Modifier.fillMaxSize()
                         )
                     } else {
                         FinoraaxOnboardingContainer(
@@ -63,7 +78,7 @@ class MainActivity : ComponentActivity() {
                             onRemoteLogin = { email, pin, onSuccess, onError ->
                                 viewModel.loginWithVault(email, pin, onSuccess, onError)
                             },
-                            modifier = Modifier.padding(innerPadding)
+                            modifier = Modifier.fillMaxSize().systemBarsPadding()
                         )
                     }
                 }

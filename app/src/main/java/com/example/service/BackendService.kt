@@ -279,9 +279,9 @@ object BackendClient {
         .build()
 
     private val okHttpClient = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
-        .writeTimeout(15, TimeUnit.SECONDS)
+        .connectTimeout(45, TimeUnit.SECONDS)
+        .readTimeout(45, TimeUnit.SECONDS)
+        .writeTimeout(45, TimeUnit.SECONDS)
         .build()
 
     val apiService: BackendApiService by lazy {
@@ -431,20 +431,16 @@ object GeminiClient {
         val lower = prompt.lowercase()
         return when {
             lower.contains("leak") || lower.contains("subscription") -> {
-                "🤖 [FINORAAX INSIGHTS]\n" +
-                "Finoraax detected continuous leaks in OTT plans. 'Abandoned Premium Gym Pass' is classified as critical leak (Cost: $55.00/mo, Usage: 0%). Optimizing today preserves $660.00 in annual net liquidity."
+                "Finoraax Insights: Detected recurring subscription leaks across OTT and unused fitness plans. Canceling inactive plans can reclaim meaningful monthly cash flow."
             }
             lower.contains("budget") || lower.contains("overspend") -> {
-                "🤖 [FINORAAX BUDGET CO-PILOT]\n" +
-                "Dining and entertainment categories are exceeding June benchmarks. I recommend cap settings of $200 for subsequent periods. Locking custom alerts at 85% capacity will preempt future budget strain."
+                "Finoraax Budget Co-Pilot: Review categories exceeding 85% utilization and lock tighter monthly category caps to prevent month-end drift."
             }
             lower.contains("savings") || lower.contains("emergency") -> {
-                "🤖 [FINORAAX WEALTH STRATEGIST]\n" +
-                "Your emergency portfolio registers at $8,400 (56% of your $15,000 threshold). Automating a $125 weekly base allocation from incoming streams will secure 6-month resilience by September."
+                "Finoraax Wealth Strategist: Automate weekly transfers toward your Emergency Runway goal until you reach 6 months of core expense coverage."
             }
             else -> {
-                "🤖 [FINORAAX INTELLIGENT ADVISOR]\n" +
-                "I am your Finoraax active financial advisor. I can analyze transactions, recommend category caps, highlight recurring subscription leaks, and coach you towards robust wealth goals. What financial query can I help you resolve today?"
+                "Unable to reach Finoraax Cloud AI right now. Check your internet connection or Vault login, then try again."
             }
         }
     }
