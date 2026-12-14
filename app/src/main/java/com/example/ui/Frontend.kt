@@ -338,20 +338,89 @@ fun FinoraaxOnboardingContainer(
 }
 
 @Composable
+fun FinoraaxBrandLogo(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val sx = size.width / 40f
+        val sy = size.height / 40f
+
+        val crest = Path().apply {
+            moveTo(20f * sx, 2.5f * sy)
+            lineTo(35f * sx, 9.2f * sy)
+            lineTo(35f * sx, 21.2f * sy)
+            cubicTo(35f * sx, 29.4f * sy, 28.6f * sx, 35.4f * sy, 20f * sx, 38f * sy)
+            cubicTo(11.4f * sx, 35.4f * sy, 5f * sx, 29.4f * sy, 5f * sx, 21.2f * sy)
+            lineTo(5f * sx, 9.2f * sy)
+            close()
+        }
+        drawPath(
+            path = crest,
+            brush = Brush.linearGradient(
+                colors = listOf(WhiteText, Color(0xFFF1F5F9)),
+                start = Offset.Zero,
+                end = Offset(size.width, size.height)
+            )
+        )
+        drawPath(
+            path = crest,
+            color = CyanPrimary,
+            style = Stroke(width = (1.6f * sx).coerceAtLeast(1.4f))
+        )
+
+        val monogramF = Path().apply {
+            moveTo(11.6f * sx, 12.0f * sy)
+            lineTo(23.6f * sx, 12.0f * sy)
+            lineTo(21.6f * sx, 15.8f * sy)
+            lineTo(16.0f * sx, 15.8f * sy)
+            lineTo(16.0f * sx, 19.2f * sy)
+            lineTo(21.4f * sx, 19.2f * sy)
+            lineTo(19.6f * sx, 22.8f * sy)
+            lineTo(16.0f * sx, 22.8f * sy)
+            lineTo(16.0f * sx, 28.8f * sy)
+            lineTo(11.6f * sx, 28.8f * sy)
+            close()
+        }
+        drawPath(path = monogramF, color = Color(0xFF1D4ED8))
+
+        val barLow = Path().apply {
+            moveTo(18.8f * sx, 28.8f * sy)
+            lineTo(18.8f * sx, 25.4f * sy)
+            lineTo(22.0f * sx, 23.6f * sy)
+            lineTo(22.0f * sx, 28.8f * sy)
+            close()
+        }
+        drawPath(path = barLow, color = Color(0xFF60A5FA))
+
+        val barHigh = Path().apply {
+            moveTo(24.6f * sx, 28.8f * sy)
+            lineTo(24.6f * sx, 20.2f * sy)
+            lineTo(28.0f * sx, 17.6f * sy)
+            lineTo(28.0f * sx, 28.8f * sy)
+            close()
+        }
+        drawPath(path = barHigh, color = Color(0xFF2563EB))
+
+        val aiPrism = Path().apply {
+            moveTo(26.3f * sx, 11.4f * sy)
+            lineTo(28.5f * sx, 13.7f * sy)
+            lineTo(26.3f * sx, 16.0f * sy)
+            lineTo(24.1f * sx, 13.7f * sy)
+            close()
+        }
+        drawPath(path = aiPrism, color = Color(0xFF0284C7))
+    }
+}
+
+@Composable
 fun SplashScreen(onNext: () -> Unit) {
     LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(1800)
+        kotlinx.coroutines.delay(300)
         onNext()
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(SageGreen, ObsidianBackground)
-                )
-            ),
+            .background(WhiteText),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -362,28 +431,24 @@ fun SplashScreen(onNext: () -> Unit) {
                 modifier = Modifier
                     .size(96.dp)
                     .clip(RoundedCornerShape(24.dp))
-                    .background(SageWhiteCard),
+                    .background(WhiteText)
+                    .border(1.5.dp, Color(0xFFBFDBFE), RoundedCornerShape(24.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Default.Lock,
-                    contentDescription = "Finoraax Logo",
-                    tint = SageGreen,
-                    modifier = Modifier.size(54.dp)
-                )
+                FinoraaxBrandLogo(modifier = Modifier.size(66.dp))
             }
             Spacer(modifier = Modifier.height(24.dp))
             Text(
                 text = "Finoraax",
                 style = MaterialTheme.typography.headlineLarge,
-                color = WhiteText,
+                color = Color(0xFF1D4ED8),
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp
             )
             Text(
                 text = "Privacy-First Wealth Intelligence",
                 style = MaterialTheme.typography.bodyMedium,
-                color = SoftSage,
+                color = SlateMutedText,
                 textAlign = TextAlign.Center
             )
         }
@@ -540,118 +605,233 @@ fun AdvisorOnboarding(onNext: () -> Unit) {
     }
 }
 
+@Composable
+private fun AuthAmbientBackdrop(content: @Composable BoxScope.() -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(SageBackground)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(56.dp)
+        ) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(EmeraldAccent.copy(alpha = 0.18f), Color.Transparent),
+                        center = Offset(size.width * 0.16f, size.height * 0.14f),
+                        radius = size.width * 0.60f
+                    ),
+                    radius = size.width * 0.60f,
+                    center = Offset(size.width * 0.16f, size.height * 0.14f)
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(CyanPrimary.copy(alpha = 0.14f), Color.Transparent),
+                        center = Offset(size.width * 0.88f, size.height * 0.80f),
+                        radius = size.width * 0.55f
+                    ),
+                    radius = size.width * 0.55f,
+                    center = Offset(size.width * 0.88f, size.height * 0.80f)
+                )
+            }
+        }
+        content()
+    }
+}
+
+@Composable
+private fun AuthPinDotsIndicator(pinLength: Int) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        for (idx in 0 until 4) {
+            val filled = idx < pinLength
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(5.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (filled) EmeraldAccent else GlassCardBorder)
+            )
+        }
+    }
+}
+
+@Composable
+private fun AuthBrandHeader() {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 18.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            FinoraaxBrandLogo(modifier = Modifier.size(40.dp))
+            Spacer(modifier = Modifier.width(10.dp))
+            Text("Finoraax", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1D4ED8))
+        }
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(EmeraldAccent.copy(alpha = 0.12f))
+                .border(1.dp, EmeraldAccent.copy(alpha = 0.30f), RoundedCornerShape(999.dp))
+                .padding(horizontal = 10.dp, vertical = 4.dp)
+        ) {
+            Text("AES-256 VAULT", fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = EmeraldAccent)
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(onOnboardCompleted: (name: String, email: String, pin: String) -> Unit) {
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
+    var showPin by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf("") }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-            .verticalScroll(rememberScrollState())
-            .imePadding(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "Create Local Account",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = SagePrimaryText
-        )
-        Text(
-            text = "Your details are encrypted on-device",
-            style = MaterialTheme.typography.bodyMedium,
-            color = SageSecondaryText
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-            shape = RoundedCornerShape(20.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Display Name") },
-                    leadingIcon = { Icon(Icons.Default.Person, contentDescription = null) },
-                    modifier = Modifier.fillMaxWidth().testTag("name_input"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SageGreen,
-                        unfocusedBorderColor = SageSecondaryText.copy(alpha = 0.5f),
-                        unfocusedContainerColor = SageBackground,
-                        focusedContainerColor = SageWhiteCard
-                    )
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("Email Address") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    modifier = Modifier.fillMaxWidth().testTag("email_input"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SageGreen,
-                        unfocusedBorderColor = SageSecondaryText.copy(alpha = 0.5f),
-                        unfocusedContainerColor = SageBackground,
-                        focusedContainerColor = SageWhiteCard
-                    )
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { if (it.length <= 4) pin = it },
-                    label = { Text("Security PIN (4 digits)") },
-                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth().testTag("pin_input"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SageGreen,
-                        unfocusedBorderColor = SageSecondaryText.copy(alpha = 0.5f),
-                        unfocusedContainerColor = SageBackground,
-                        focusedContainerColor = SageWhiteCard
-                    )
-                )
-            }
-        }
-
-        if (errorMsg.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = errorMsg, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Button(
-            onClick = {
-                if (name.isBlank() || email.isBlank() || pin.length != 4) {
-                    errorMsg = "Please fill completely. PIN must be 4 digits."
-                } else {
-                    onOnboardCompleted(name, email, pin)
-                }
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = SageGreen),
-            shape = RoundedCornerShape(16.dp),
+    AuthAmbientBackdrop {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .testTag("register_btn")
+                .fillMaxSize()
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState())
+                .imePadding(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Register Secure Vault", color = WhiteText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            AuthBrandHeader()
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = GlassCardBackground),
+                shape = RoundedCornerShape(24.dp),
+                border = BorderStroke(1.dp, GlassCardBorder)
+            ) {
+                Column(modifier = Modifier.padding(22.dp)) {
+                    Text(
+                        text = "Create Vault Account",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = PrimaryInk
+                    )
+                    Text(
+                        text = "Initialize your encrypted profile & cloud sync key",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = LightGrayText
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Display Name") },
+                        leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = SlateMutedText) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth().testTag("name_input"),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldAccent,
+                            unfocusedBorderColor = GlassCardBorder,
+                            unfocusedContainerColor = ElevatedSurface,
+                            focusedContainerColor = Color(0xFFFFFFFF)
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        label = { Text("Email Address") },
+                        leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = SlateMutedText) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth().testTag("email_input"),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldAccent,
+                            unfocusedBorderColor = GlassCardBorder,
+                            unfocusedContainerColor = ElevatedSurface,
+                            focusedContainerColor = Color(0xFFFFFFFF)
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    OutlinedTextField(
+                        value = pin,
+                        onValueChange = { if (it.length <= 4) pin = it },
+                        label = { Text("Security PIN (4 digits)") },
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = SlateMutedText) },
+                        trailingIcon = {
+                            Text(
+                                text = if (showPin) "Hide" else "Show",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = EmeraldAccent,
+                                modifier = Modifier.clickable { showPin = !showPin }.padding(horizontal = 8.dp)
+                            )
+                        },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                        visualTransformation = if (showPin) androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth().testTag("pin_input"),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldAccent,
+                            unfocusedBorderColor = GlassCardBorder,
+                            unfocusedContainerColor = ElevatedSurface,
+                            focusedContainerColor = Color(0xFFFFFFFF)
+                        )
+                    )
+                    AuthPinDotsIndicator(pinLength = pin.length)
+
+                    if (errorMsg.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(RubyRed.copy(alpha = 0.08f))
+                                .border(1.dp, RubyRed.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(text = errorMsg, color = RubyRed, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(
+                        onClick = {
+                            if (name.isBlank() || email.isBlank() || pin.length != 4) {
+                                errorMsg = "Please fill completely. PIN must be 4 digits."
+                            } else {
+                                onOnboardCompleted(name, email, pin)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldAccent, contentColor = WhiteText),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .testTag("register_btn")
+                    ) {
+                        Text("Register Secure Vault", color = WhiteText, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "SHA-256 local PIN protection · Real-time encrypted sync",
+                fontSize = 11.sp,
+                color = SlateMutedText
+            )
         }
     }
 }
@@ -666,6 +846,7 @@ fun VaultLoginScreen(
 ) {
     var email by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
+    var showPin by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf("") }
     var failedAttempts by remember { mutableStateOf(0) }
     var lockoutTimeLeft by remember { mutableStateOf(0) }
@@ -684,155 +865,212 @@ fun VaultLoginScreen(
         errorMsg
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-            .verticalScroll(rememberScrollState())
-            .imePadding(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Icon(
-            imageVector = Icons.Default.Lock,
-            contentDescription = null,
-            tint = SageGreen,
-            modifier = Modifier.size(72.dp)
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = "Decrypt Vault",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = SagePrimaryText
-        )
-        Text(
-            text = if (user != null) "Unlock your encrypted local database" else "No active vault detected on this device",
-            style = MaterialTheme.typography.bodyMedium,
-            color = SageSecondaryText,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-            shape = RoundedCornerShape(20.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(modifier = Modifier.padding(20.dp)) {
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    enabled = lockoutTimeLeft == 0,
-                    label = { Text("Email Address") },
-                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    modifier = Modifier.fillMaxWidth().testTag("login_email_input"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SageGreen,
-                        unfocusedBorderColor = SageSecondaryText.copy(alpha = 0.5f),
-                        unfocusedContainerColor = SageBackground,
-                        focusedContainerColor = SageWhiteCard
-                    )
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { if (it.length <= 4) pin = it },
-                    enabled = lockoutTimeLeft == 0,
-                    label = { Text("Security PIN (4 digits)") },
-                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth().testTag("login_pin_input"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = SageGreen,
-                        unfocusedBorderColor = SageSecondaryText.copy(alpha = 0.5f),
-                        unfocusedContainerColor = SageBackground,
-                        focusedContainerColor = SageWhiteCard
-                    )
+    val submitLogin = {
+        if (onRemoteLogin != null) {
+            if (email.isBlank() || pin.length < 4) {
+                errorMsg = "Enter a valid email and 4-digit PIN."
+            } else {
+                isSigningIn = true
+                errorMsg = ""
+                onRemoteLogin(
+                    email.trim(),
+                    pin,
+                    {
+                        isSigningIn = false
+                        failedAttempts = 0
+                        onLoginSuccess()
+                    },
+                    { err ->
+                        isSigningIn = false
+                        failedAttempts++
+                        if (failedAttempts >= 5) {
+                            lockoutTimeLeft = 30
+                        } else {
+                            errorMsg = "$err (${5 - failedAttempts} attempts remaining)"
+                        }
+                    }
                 )
             }
+        } else if (user == null) {
+            errorMsg = "No local vault exists. Please create an account first."
+        } else if (email.trim().lowercase() != user.email.trim().lowercase()) {
+            errorMsg = "Incorrect email address."
+            failedAttempts++
+            if (failedAttempts >= 5) {
+                lockoutTimeLeft = 30
+            }
+        } else if (SecurityUtils.hashPin(pin) != user.pinHash) {
+            failedAttempts++
+            if (failedAttempts >= 5) {
+                lockoutTimeLeft = 30
+            } else {
+                val attemptsLeft = 5 - failedAttempts
+                errorMsg = "Incorrect PIN. $attemptsLeft attempts remaining."
+            }
+        } else {
+            errorMsg = ""
+            failedAttempts = 0
+            onLoginSuccess()
         }
+    }
 
-        if (displayedError.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = displayedError, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(
-            onClick = {
-                if (onRemoteLogin != null) {
-                    if (email.isBlank() || pin.length < 4) {
-                        errorMsg = "Enter a valid email and 4-digit PIN."
-                    } else {
-                        isSigningIn = true
-                        errorMsg = ""
-                        onRemoteLogin(
-                            email.trim(),
-                            pin,
-                            {
-                                isSigningIn = false
-                                failedAttempts = 0
-                                onLoginSuccess()
-                            },
-                            { err ->
-                                isSigningIn = false
-                                failedAttempts++
-                                if (failedAttempts >= 5) {
-                                    lockoutTimeLeft = 30
-                                } else {
-                                    errorMsg = "$err (${5 - failedAttempts} attempts remaining)"
-                                }
-                            }
-                        )
-                    }
-                } else if (user == null) {
-                    errorMsg = "No local vault exists. Please create an account first."
-                } else if (email.trim().lowercase() != user.email.trim().lowercase()) {
-                    errorMsg = "Incorrect email address."
-                    failedAttempts++
-                    if (failedAttempts >= 5) {
-                        lockoutTimeLeft = 30
-                    }
-                } else if (SecurityUtils.hashPin(pin) != user.pinHash) {
-                    failedAttempts++
-                    if (failedAttempts >= 5) {
-                        lockoutTimeLeft = 30
-                    } else {
-                        val attemptsLeft = 5 - failedAttempts
-                        errorMsg = "Incorrect PIN. $attemptsLeft attempts remaining."
-                    }
-                } else {
-                    errorMsg = ""
-                    failedAttempts = 0
-                    onLoginSuccess()
-                }
-            },
-            enabled = lockoutTimeLeft == 0 && !isSigningIn,
-            colors = ButtonDefaults.buttonColors(containerColor = SageGreen),
-            shape = RoundedCornerShape(16.dp),
+    AuthAmbientBackdrop {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .testTag("login_submit_btn")
+                .fillMaxSize()
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState())
+                .imePadding(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Decrypt Vault", color = WhiteText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-        }
+            AuthBrandHeader()
 
-        Spacer(modifier = Modifier.height(16.dp))
+            // Frosted Mode Switcher Pill
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 14.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(ElevatedSurface)
+                    .border(1.dp, GlassCardBorder, RoundedCornerShape(16.dp))
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xFFFFFFFF))
+                        .border(1.dp, EmeraldAccent.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Decrypt Vault", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = EmeraldAccent)
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { onCreateAccountClick() }
+                        .padding(vertical = 10.dp)
+                        .testTag("go_to_create_account_btn"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("Create Account", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LightGrayText)
+                }
+            }
 
-        TextButton(
-            onClick = onCreateAccountClick,
-            modifier = Modifier.testTag("go_to_create_account_btn")
-        ) {
-            Text("Don't have a vault? Create Account", color = SageGreen, fontWeight = FontWeight.Bold)
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = GlassCardBackground),
+                shape = RoundedCornerShape(24.dp),
+                border = BorderStroke(1.dp, GlassCardBorder)
+            ) {
+                Column(modifier = Modifier.padding(22.dp)) {
+                    Text(
+                        text = "Welcome Back",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = PrimaryInk
+                    )
+                    Text(
+                        text = if (user != null) "Unlock your encrypted vault workspace" else "Sign in with your Finoraax account to sync",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = LightGrayText
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        enabled = lockoutTimeLeft == 0,
+                        label = { Text("Email Address") },
+                        leadingIcon = { Icon(Icons.Default.Email, contentDescription = null, tint = SlateMutedText) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                        modifier = Modifier.fillMaxWidth().testTag("login_email_input"),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldAccent,
+                            unfocusedBorderColor = GlassCardBorder,
+                            unfocusedContainerColor = ElevatedSurface,
+                            focusedContainerColor = Color(0xFFFFFFFF)
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    OutlinedTextField(
+                        value = pin,
+                        onValueChange = { if (it.length <= 4) pin = it },
+                        enabled = lockoutTimeLeft == 0,
+                        label = { Text("Security PIN (4 digits)") },
+                        leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = SlateMutedText) },
+                        trailingIcon = {
+                            Text(
+                                text = if (showPin) "Hide" else "Show",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = EmeraldAccent,
+                                modifier = Modifier.clickable { showPin = !showPin }.padding(horizontal = 8.dp)
+                            )
+                        },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { if (lockoutTimeLeft == 0 && !isSigningIn) submitLogin() }),
+                        visualTransformation = if (showPin) androidx.compose.ui.text.input.VisualTransformation.None else PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth().testTag("login_pin_input"),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldAccent,
+                            unfocusedBorderColor = GlassCardBorder,
+                            unfocusedContainerColor = ElevatedSurface,
+                            focusedContainerColor = Color(0xFFFFFFFF)
+                        )
+                    )
+                    AuthPinDotsIndicator(pinLength = pin.length)
+
+                    if (displayedError.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(RubyRed.copy(alpha = 0.08f))
+                                .border(1.dp, RubyRed.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(text = displayedError, color = RubyRed, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(
+                        onClick = submitLogin,
+                        enabled = lockoutTimeLeft == 0 && !isSigningIn,
+                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldAccent, contentColor = WhiteText),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .testTag("login_submit_btn")
+                    ) {
+                        if (isSigningIn) {
+                            CircularProgressIndicator(color = WhiteText, modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                        } else {
+                            Text("Decrypt Vault", color = WhiteText, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "End-to-end encrypted vault · 4-digit PIN protected",
+                fontSize = 11.sp,
+                color = SlateMutedText
+            )
         }
     }
 }
@@ -927,9 +1165,9 @@ fun MainAppScreen(
                 TopAppBar(
                     title = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.Lock, contentDescription = null, tint = SageGreen, modifier = Modifier.size(22.dp))
+                            FinoraaxBrandLogo(modifier = Modifier.size(30.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Finoraax", fontWeight = FontWeight.Bold, color = SagePrimaryText, letterSpacing = (-0.3).sp)
+                            Text("Finoraax", fontWeight = FontWeight.Bold, color = Color(0xFF1D4ED8), letterSpacing = (-0.3).sp)
                         }
                     },
                     windowInsets = WindowInsets.statusBars,
@@ -1055,7 +1293,7 @@ fun MainAppScreen(
                         Triple("Ledger", Icons.AutoMirrored.Filled.List, 1),
                         Triple("Budgets", Icons.Default.Star, 2),
                         Triple("Calendar", Icons.Default.DateRange, 3),
-                        Triple("Leak Audit", Icons.Default.Warning, 4),
+                        Triple("Insights", Icons.Default.Info, 4),
                         Triple("Advisor", Icons.Default.Face, 5),
                         Triple("Vault", Icons.Default.Settings, 6)
                     )
@@ -1069,7 +1307,7 @@ fun MainAppScreen(
                     ) {
                         items.forEach { (label, icon, index) ->
                             val isSelected = activeTab == index
-                            val shortLabel = if (label == "Leak Audit") "Leaks" else label
+                            val shortLabel = label
                             val itemWeight by animateFloatAsState(
                                 targetValue = if (isSelected) 1.85f else 1f,
                                 animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
@@ -1174,10 +1412,9 @@ fun MainAppScreen(
                     transactions = transactions,
                     bills = bills
                 )
-                4 -> SubscriptionLeakDetectorTab(
-                    viewModel = viewModel,
-                    subscriptions = subscriptions,
-                    subHealthScore = subHealthScore
+                4 -> TransactionInsightsTab(
+                    transactions = transactions,
+                    budgets = budgets
                 )
                 5 -> SmartFinancialAdvisorTab(
                     viewModel = viewModel,
@@ -1510,8 +1747,15 @@ fun ExpenseCategoryDonutCard(transactions: List<TransactionEntity>) {
 
 @Composable
 fun BudgetUtilizationChartCard(budgets: List<BudgetEntity>) {
-    val totalLimit = budgets.sumOf { it.limitAmount }
-    val totalSpent = budgets.sumOf { it.spentAmount }
+    val allSummary = budgets.firstOrNull { it.category.equals("All", ignoreCase = true) }
+    val categoryBudgets = budgets.filterNot { it.category.equals("All", ignoreCase = true) }
+    val totalsSource = when {
+        allSummary != null && allSummary.limitAmount > 0 -> listOf(allSummary)
+        categoryBudgets.isNotEmpty() -> categoryBudgets
+        else -> budgets
+    }
+    val totalLimit = totalsSource.sumOf { it.limitAmount }
+    val totalSpent = totalsSource.sumOf { it.spentAmount }
     val overallPct = if (totalLimit > 0) ((totalSpent / totalLimit) * 100).toInt() else 0
 
     Card(
@@ -1523,54 +1767,81 @@ fun BudgetUtilizationChartCard(budgets: List<BudgetEntity>) {
         Column(modifier = Modifier.padding(16.dp)) {
             AnalyticsHeaderRow(
                 title = "Budget Utilization Analysis",
-                subtitle = "Spent vs limit comparison across categories",
+                subtitle = "True category utilization (% of cap used)",
                 badgeText = "$overallPct% Used",
                 isDanger = overallPct >= 100
             )
             if (budgets.isEmpty()) {
                 Text("No budget caps active yet.", fontSize = 12.sp, color = LightGrayText)
             } else {
-                val display = budgets.take(6)
-                val maxVal = display.maxOf { maxOf(it.limitAmount, it.spentAmount) }.coerceAtLeast(100.0)
-                Canvas(modifier = Modifier.fillMaxWidth().height(110.dp)) {
-                    val slotW = size.width / display.size
-                    val barW = (slotW * 0.28f).coerceIn(10.dp.toPx(), 20.dp.toPx())
-                    val maxH = size.height - 8.dp.toPx()
-                    display.forEachIndexed { idx, b ->
-                        val center = slotW * idx + slotW / 2f
-                        val limitH = (b.limitAmount / maxVal).toFloat() * maxH
-                        val spentH = (b.spentAmount / maxVal).toFloat() * maxH
-                        val spentColor = when {
-                            b.spentAmount > b.limitAmount -> RubyRed
-                            b.limitAmount > 0 && b.spentAmount / b.limitAmount >= 0.85 -> YellowAccent
+                val display = (if (categoryBudgets.isNotEmpty()) categoryBudgets else budgets)
+                    .sortedByDescending { if (it.limitAmount > 0) it.spentAmount / it.limitAmount else 0.0 }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    display.forEach { b ->
+                        val pct = if (b.limitAmount > 0) ((b.spentAmount / b.limitAmount) * 100).toInt() else 0
+                        val fillFraction = when {
+                            pct <= 0 -> 0f
+                            else -> (pct / 100f).coerceIn(0.03f, 1f)
+                        }
+                        val barColor = when {
+                            pct >= 100 -> RubyRed
+                            pct >= 85 -> YellowAccent
                             else -> EmeraldAccent
                         }
-                        drawRoundRect(
-                            color = SlateMutedText.copy(alpha = 0.24f),
-                            topLeft = Offset(center - barW - 2.dp.toPx(), size.height - limitH),
-                            size = Size(barW, limitH),
-                            cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
-                        )
-                        drawRoundRect(
-                            color = spentColor,
-                            topLeft = Offset(center + 2.dp.toPx(), size.height - spentH),
-                            size = Size(barW, spentH),
-                            cornerRadius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(6.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    display.forEach { b ->
-                        Text(
-                            text = b.category.take(7),
-                            fontSize = 9.5.sp,
-                            color = LightGrayText,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            modifier = Modifier.weight(1f),
-                            textAlign = TextAlign.Center
-                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = b.category,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = SagePrimaryText
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(
+                                        text = "₹${"%,.0f".format(b.spentAmount)} / ₹${"%,.0f".format(b.limitAmount)}",
+                                        fontSize = 11.sp,
+                                        color = LightGrayText
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .background(barColor.copy(alpha = 0.14f), RoundedCornerShape(999.dp))
+                                            .padding(horizontal = 7.dp, vertical = 2.dp)
+                                    ) {
+                                        Text(
+                                            text = "$pct%",
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = barColor
+                                        )
+                                    }
+                                }
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(10.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(Color(0xFFE2E8F0))
+                                    .border(1.dp, Color(0xFFCBD5E1), RoundedCornerShape(999.dp))
+                            ) {
+                                if (fillFraction > 0f) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxHeight()
+                                            .fillMaxWidth(fillFraction)
+                                            .clip(RoundedCornerShape(999.dp))
+                                            .background(barColor)
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1817,7 +2088,14 @@ fun OverviewTab(
             }
         }
 
-        // App Health and Leak Indicators
+        // Spend Efficiency Summary Card (driven by transaction cash flow)
+        val spendEfficiencyScore = remember(totalIncome, totalExpense) {
+            when {
+                totalIncome <= 0.0 && totalExpense <= 0.0 -> 100
+                totalIncome <= 0.0 -> 30
+                else -> (50 + ((totalIncome - totalExpense) / totalIncome) * 50).toInt().coerceIn(15, 100)
+            }
+        }
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1833,13 +2111,17 @@ fun OverviewTab(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Subscription Health Meter", fontWeight = FontWeight.Bold, color = WarmText, fontSize = 14.sp)
-                    Text("Forgotten recurring plans reduce your score.", color = MutedText, fontSize = 11.sp)
+                    Text("Spend Efficiency Meter", fontWeight = FontWeight.Bold, color = WarmText, fontSize = 14.sp)
+                    Text("Driven by savings rate & transaction discipline.", color = MutedText, fontSize = 11.sp)
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = if (subHealthScore >= 80) "Optimal Health" else "Leaky Channels Detected", 
-                        color = if (subHealthScore >= 80) JadeGreen else AlertRed, 
-                        fontWeight = FontWeight.Bold, 
+                        text = when {
+                            spendEfficiencyScore >= 75 -> "Healthy Cash Flow"
+                            spendEfficiencyScore >= 50 -> "Moderate Spend Pressure"
+                            else -> "High Outflow Alert"
+                        },
+                        color = if (spendEfficiencyScore >= 75) JadeGreen else if (spendEfficiencyScore >= 50) YellowAccent else AlertRed,
+                        fontWeight = FontWeight.Bold,
                         fontSize = 13.sp
                     )
                 }
@@ -1848,7 +2130,7 @@ fun OverviewTab(
                     modifier = Modifier.size(64.dp)
                 ) {
                     Canvas(modifier = Modifier.size(54.dp)) {
-                        val activeColor = if (subHealthScore >= 80) JadeGreen else GoldPrimary
+                        val activeColor = if (spendEfficiencyScore >= 75) JadeGreen else if (spendEfficiencyScore >= 50) YellowAccent else AlertRed
                         // Background track arc
                         drawArc(
                             color = GoldSecondary.copy(alpha = 0.1f),
@@ -1861,7 +2143,7 @@ fun OverviewTab(
                         drawArc(
                             color = activeColor.copy(alpha = 0.25f),
                             startAngle = -90f,
-                            sweepAngle = 3.6f * subHealthScore,
+                            sweepAngle = 3.6f * spendEfficiencyScore,
                             useCenter = false,
                             style = Stroke(10.dp.toPx(), cap = StrokeCap.Round)
                         )
@@ -1869,12 +2151,12 @@ fun OverviewTab(
                         drawArc(
                             color = activeColor,
                             startAngle = -90f,
-                            sweepAngle = 3.6f * subHealthScore,
+                            sweepAngle = 3.6f * spendEfficiencyScore,
                             useCenter = false,
                             style = Stroke(6.dp.toPx(), cap = StrokeCap.Round)
                         )
                     }
-                    Text("$subHealthScore%", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = WarmText)
+                    Text("$spendEfficiencyScore%", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = WarmText)
                 }
             }
         }
@@ -2496,10 +2778,23 @@ fun BudgetsAndGoalsTab(
         if (budgets.isEmpty()) {
             Text("No active budget configurations. Add transaction items to test triggers.", color = SageSecondaryText, fontSize = 12.sp)
         } else {
-            budgets.forEach { b ->
-                val progress = if (b.limitAmount > 0) (b.spentAmount / b.limitAmount).toFloat().coerceIn(0f, 1.2f) else 0f
-                val barProgress = progress.coerceAtMost(1f)
+            val orderedBudgets = budgets.sortedWith(
+                compareByDescending<BudgetEntity> { it.category.equals("All", ignoreCase = true) }
+                    .thenByDescending { if (it.limitAmount > 0) it.spentAmount / it.limitAmount else 0.0 }
+            )
+            orderedBudgets.forEach { b ->
+                val isOverall = b.category.equals("All", ignoreCase = true)
+                val pct = if (b.limitAmount > 0) ((b.spentAmount / b.limitAmount) * 100).toInt() else 0
+                val barFraction = when {
+                    pct <= 0 -> 0f
+                    else -> (pct / 100f).coerceIn(0.03f, 1f)
+                }
                 val overspent = b.spentAmount > b.limitAmount
+                val statusColor = when {
+                    pct >= 100 -> AlertRed
+                    pct >= 85 -> YellowAccent
+                    else -> SageGreen
+                }
 
                 Card(
                     modifier = Modifier
@@ -2514,30 +2809,66 @@ fun BudgetsAndGoalsTab(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(b.category, fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 14.sp)
                             Text(
-                                if(overspent) "Overspent!" else "₹${"%,.0f".format(b.spentAmount)} of ₹${"%,.0f".format(b.limitAmount)}",
-                                color = if (overspent) AlertRed else SageGreen,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold
+                                text = if (isOverall) "All (Monthly Cap)" else b.category,
+                                fontWeight = FontWeight.Bold,
+                                color = SagePrimaryText,
+                                fontSize = 14.sp
                             )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "₹${"%,.0f".format(b.spentAmount)} / ₹${"%,.0f".format(b.limitAmount)}",
+                                    color = SagePrimaryText,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Box(
+                                    modifier = Modifier
+                                        .background(statusColor.copy(alpha = 0.14f), RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = "$pct%",
+                                        color = statusColor,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
+                            }
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
-                        LinearProgressIndicator(
-                            progress = { barProgress },
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
-                            color = if (overspent) AlertRed else SageGreen,
-                            trackColor = SoftSage.copy(alpha = 0.2f)
-                        )
-                        if (overspent) {
+                                .height(10.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(Color(0xFFE2E8F0))
+                                .border(1.dp, Color(0xFFCBD5E1), RoundedCornerShape(999.dp))
+                        ) {
+                            if (barFraction > 0f) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .fillMaxWidth(barFraction)
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(statusColor)
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("$pct% utilized", fontSize = 11.sp, color = SageSecondaryText)
                             Text(
-                                text = "Exceeds threshold cap by ₹${"%,.2f".format(b.spentAmount - b.limitAmount)} - Leakage warnings sent",
-                                color = AlertRed,
-                                fontSize = 10.sp,
-                                modifier = Modifier.padding(top = 4.dp),
+                                text = if (overspent) "Over by ₹${"%,.0f".format(b.spentAmount - b.limitAmount)}" else "₹${"%,.0f".format(b.limitAmount - b.spentAmount)} left",
+                                color = if (overspent) AlertRed else SageGreen,
+                                fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -2564,7 +2895,11 @@ fun BudgetsAndGoalsTab(
             Text("No goals entered.", color = SageSecondaryText, fontSize = 12.sp)
         } else {
             goals.forEach { g ->
-                val progress = if (g.targetAmount > 0) (g.currentAmount / g.targetAmount).toFloat().coerceIn(0f, 1f) else 0f
+                val pct = if (g.targetAmount > 0) ((g.currentAmount / g.targetAmount) * 100).toInt() else 0
+                val barFraction = when {
+                    pct <= 0 -> 0f
+                    else -> (pct / 100f).coerceIn(0.03f, 1f)
+                }
                 var targetProgressVal by remember { mutableStateOf(g.currentAmount.toString()) }
 
                 Card(
@@ -2588,21 +2923,44 @@ fun BudgetsAndGoalsTab(
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(g.name, fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 14.sp)
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .background(SageGreen.copy(alpha = 0.14f), RoundedCornerShape(999.dp))
+                                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                                ) {
+                                    Text(
+                                        text = "$pct%",
+                                        color = SageGreen,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
                             }
                             IconButton(onClick = { viewModel.deleteSavingsGoal(g.id) }) {
                                 Icon(Icons.Default.Delete, contentDescription = "Delete", tint = AlertRed.copy(alpha = 0.5f), modifier = Modifier.size(16.dp))
                             }
                         }
-                        
-                        LinearProgressIndicator(
-                            progress = { progress },
+
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
-                            color = SageGreen,
-                            trackColor = SoftSage.copy(alpha = 0.2f)
-                        )
+                                .height(10.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(Color(0xFFE2E8F0))
+                                .border(1.dp, Color(0xFFCBD5E1), RoundedCornerShape(999.dp))
+                        ) {
+                            if (barFraction > 0f) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxHeight()
+                                        .fillMaxWidth(barFraction)
+                                        .clip(RoundedCornerShape(999.dp))
+                                        .background(SageGreen)
+                                )
+                            }
+                        }
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -2610,9 +2968,10 @@ fun BudgetsAndGoalsTab(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                "₹${"%,.0f".format(g.currentAmount)} of ₹${"%,.0f".format(g.targetAmount)} (${(progress * 100).toInt()}%)",
+                                "₹${"%,.0f".format(g.currentAmount)} of ₹${"%,.0f".format(g.targetAmount)} ($pct%)",
                                 color = SageSecondaryText,
-                                fontSize = 12.sp
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold
                             )
                             Text("Due ${g.targetDate}", fontSize = 11.sp, color = SageSecondaryText)
                         }
@@ -2662,24 +3021,53 @@ fun CashFlowCalendarTab(
     transactions: List<TransactionEntity>,
     bills: List<BillEntity>
 ) {
-    var selectedDay by remember { mutableStateOf(14) } // Default Day selected: June 14
-    
-    // Setup transactions associated to each day in June 2026
-    val daysInMonth = 30
-    
-    // Quick helper to determine color of date cell
-    fun getDayVisualType(day: Int): String {
-        // Pad date string e.g. "2026-06-02"
-        val dateStr = "2026-06-${day.toString().padStart(2, '0')}"
-        val daysTx = transactions.filter { it.date == dateStr }
-        val daysBills = bills.filter { it.dueDate == dateStr }
-        
-        return when {
-            daysTx.any { it.type == "INCOME" } -> "INCOME" // Green day
-            daysBills.isNotEmpty() -> "BILL" // Red day
-            daysTx.any { it.type == "EXPENSE" && it.amount >= 100 } -> "HIGH_EXPENSE" // Yellow Day
-            else -> "DEFAULT"
+    val todayCal = remember { java.util.Calendar.getInstance() }
+    val todayYear = todayCal.get(java.util.Calendar.YEAR)
+    val todayMonth = todayCal.get(java.util.Calendar.MONTH) // 0-based
+    val todayDay = todayCal.get(java.util.Calendar.DAY_OF_MONTH)
+    val todayStr = remember {
+        "%04d-%02d-%02d".format(Locale.US, todayYear, todayMonth + 1, todayDay)
+    }
+
+    var displayYear by remember { mutableStateOf(todayYear) }
+    var displayMonth by remember { mutableStateOf(todayMonth) } // 0-based
+    var selectedDay by remember { mutableStateOf(todayDay) }
+    var showDayDialog by remember { mutableStateOf(false) }
+
+    val monthPrefix = "%04d-%02d".format(Locale.US, displayYear, displayMonth + 1)
+    val monthCal = remember(displayYear, displayMonth) {
+        java.util.Calendar.getInstance().apply {
+            set(displayYear, displayMonth, 1, 0, 0, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
         }
+    }
+    val daysInMonth = monthCal.getActualMaximum(java.util.Calendar.DAY_OF_MONTH)
+    if (selectedDay > daysInMonth) selectedDay = daysInMonth
+    val leadingBlanks = (monthCal.get(java.util.Calendar.DAY_OF_WEEK) - java.util.Calendar.MONDAY + 7) % 7
+    val monthTitle = remember(displayYear, displayMonth) {
+        SimpleDateFormat("MMMM yyyy", Locale.US).format(monthCal.time)
+    }
+    val shortMonthTitle = remember(displayYear, displayMonth) {
+        SimpleDateFormat("MMM", Locale.US).format(monthCal.time)
+    }
+
+    val monthTransactions = remember(transactions, monthPrefix) {
+        transactions.filter { it.date.trim().take(10).startsWith(monthPrefix) }
+    }
+    val monthInflow = monthTransactions.filter { it.type == "INCOME" }.sumOf { it.amount }
+    val monthOutflow = monthTransactions.filter { it.type != "INCOME" }.sumOf { it.amount }
+    val monthNet = monthInflow - monthOutflow
+    val monthDueBills = bills.filter { !it.isPaid && it.dueDate.trim().take(10).startsWith(monthPrefix) }.sumOf { it.amount }
+
+    fun getDayFlags(day: Int): Triple<Boolean, Boolean, Boolean> {
+        val dateStr = "$monthPrefix-${day.toString().padStart(2, '0')}"
+        val daysTx = transactions.filter { it.date.trim().take(10) == dateStr }
+        val daysBills = bills.filter { it.dueDate.trim().take(10) == dateStr }
+        return Triple(
+            daysTx.any { it.type == "INCOME" },
+            daysTx.any { it.type != "INCOME" },
+            daysBills.isNotEmpty()
+        )
     }
 
     Column(
@@ -2688,66 +3076,176 @@ fun CashFlowCalendarTab(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text("Encrypted Cash Flow Calendar", fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 16.sp)
-        Text("Smart Heatmap: Green Inflow / Red Bills due / Yellow Spikes (>8,000 INR)", color = SageSecondaryText, fontSize = 11.sp, modifier = Modifier.padding(bottom = 12.dp))
-        
+        Text("Interactive Cash Flow Calendar", fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 16.sp)
+        Text("Tap any date to inspect inflows, expenses, and upcoming bill dues", color = SageSecondaryText, fontSize = 11.sp, modifier = Modifier.padding(bottom = 12.dp))
+
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-            shape = RoundedCornerShape(20.dp)
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, GlassCardBorder)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                // Month Header
+                // Month Navigation Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("June 2026", fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, color = SageGreen)
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(10.dp).background(SoftSage, CircleShape))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Inflow", fontSize = 10.sp, color = SageSecondaryText)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Surface(
+                            onClick = {
+                                if (displayMonth == 0) {
+                                    displayMonth = 11
+                                    displayYear -= 1
+                                } else {
+                                    displayMonth -= 1
+                                }
+                                selectedDay = 1
+                            },
+                            shape = CircleShape,
+                            color = ElevatedSurface,
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text("‹", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = SagePrimaryText)
+                            }
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(10.dp).background(AlertRed.copy(alpha = 0.3f), CircleShape))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Bill due", fontSize = 10.sp, color = SageSecondaryText)
+                        Text(monthTitle, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, color = SageGreen)
+                        Surface(
+                            onClick = {
+                                if (displayMonth == 11) {
+                                    displayMonth = 0
+                                    displayYear += 1
+                                } else {
+                                    displayMonth += 1
+                                }
+                                selectedDay = 1
+                            },
+                            shape = CircleShape,
+                            color = ElevatedSurface,
+                            modifier = Modifier.size(32.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text("›", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = SagePrimaryText)
+                            }
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(10.dp).background(YellowAccent.copy(alpha = 0.5f), CircleShape))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Spike", fontSize = 10.sp, color = SageSecondaryText)
+                    }
+
+                    Surface(
+                        onClick = {
+                            displayYear = todayYear
+                            displayMonth = todayMonth
+                            selectedDay = todayDay
+                        },
+                        shape = RoundedCornerShape(999.dp),
+                        color = SageGreen.copy(alpha = 0.12f),
+                        border = BorderStroke(1.dp, SageGreen.copy(alpha = 0.3f))
+                    ) {
+                        Text(
+                            "Today",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = SageGreen,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Monthly Cash-Flow Summary Ribbon
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        color = ElevatedSurface,
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text("INFLOW", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = SageSecondaryText)
+                            Text("+₹${"%,.0f".format(monthInflow)}", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = SageGreen, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        color = ElevatedSurface,
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text("OUTFLOW", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = SageSecondaryText)
+                            Text("-₹${"%,.0f".format(monthOutflow)}", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = AlertRed, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                    Surface(
+                        modifier = Modifier.weight(1f),
+                        color = ElevatedSurface,
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(8.dp)) {
+                            Text("NET / BILLS", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = SageSecondaryText)
+                            Text(
+                                text = if (monthDueBills > 0) "Due ₹${"%,.0f".format(monthDueBills)}" else "${if (monthNet >= 0) "+" else "-"}₹${"%,.0f".format(kotlin.math.abs(monthNet))}",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (monthDueBills > 0) YellowAccent else if (monthNet >= 0) SageGreen else AlertRed,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
                     }
                 }
-                
-                Spacer(modifier = Modifier.height(16.dp))
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Legend Row
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = Modifier.size(8.dp).background(SageGreen, CircleShape))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Income", fontSize = 10.sp, color = SageSecondaryText)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = Modifier.size(8.dp).background(AlertRed, CircleShape))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Expense", fontSize = 10.sp, color = SageSecondaryText)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = Modifier.size(8.dp).background(YellowAccent, CircleShape))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Bill Due", fontSize = 10.sp, color = SageSecondaryText)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Days of week banner
                 val dayHeaders = listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     dayHeaders.forEach {
-                        Text(it, fontWeight = FontWeight.Bold, color = SageSecondaryText, fontSize = 12.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                        Text(it, fontWeight = FontWeight.Bold, color = SageSecondaryText, fontSize = 11.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                     }
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
-                // Render Calendar blocks (June 2026 starts on Monday June 1)
-                val totalWeeks = 5 // 30 days fits nicely
-                var currentDayCount = 1
+                val totalCells = leadingBlanks + daysInMonth
+                val totalWeeks = (totalCells + 6) / 7
 
                 for (w in 0 until totalWeeks) {
-                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                         for (d in 0 until 7) {
-                            val activeDay = currentDayCount
-                            if (activeDay <= daysInMonth) {
-                                val type = getDayVisualType(activeDay)
-                                val cellBgColor = when (type) {
-                                    "INCOME" -> SoftSage.copy(alpha = 0.25f)
-                                    "BILL" -> AlertRed.copy(alpha = 0.25f)
-                                    "HIGH_EXPENSE" -> YellowAccent.copy(alpha = 0.4f)
+                            val cellIndex = w * 7 + d
+                            val activeDay = cellIndex - leadingBlanks + 1
+                            if (activeDay in 1..daysInMonth) {
+                                val dateStr = "$monthPrefix-${activeDay.toString().padStart(2, '0')}"
+                                val (hasInflow, hasOutflow, hasBill) = getDayFlags(activeDay)
+                                val cellBgColor = when {
+                                    hasInflow && !hasOutflow -> SoftSage.copy(alpha = 0.28f)
+                                    hasOutflow -> AlertRed.copy(alpha = 0.12f)
+                                    hasBill -> YellowAccent.copy(alpha = 0.22f)
+                                    dateStr == todayStr -> SageGreen.copy(alpha = 0.1f)
                                     else -> Color.Transparent
                                 }
                                 val isSelected = selectedDay == activeDay
@@ -2756,26 +3254,41 @@ fun CashFlowCalendarTab(
                                     modifier = Modifier
                                         .weight(1f)
                                         .aspectRatio(1f)
-                                        .padding(3.dp)
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .padding(2.dp)
+                                        .clip(RoundedCornerShape(10.dp))
                                         .background(cellBgColor)
                                         .border(
-                                            width = if (isSelected) 2.dp else 0.dp,
-                                            color = if (isSelected) SageGreen else Color.Transparent,
-                                            shape = RoundedCornerShape(8.dp)
+                                            width = if (isSelected) 2.dp else if (dateStr == todayStr) 1.dp else 0.dp,
+                                            color = if (isSelected) SageGreen else if (dateStr == todayStr) YellowAccent else Color.Transparent,
+                                            shape = RoundedCornerShape(10.dp)
                                         )
-                                        .clickable { selectedDay = activeDay }
+                                        .clickable {
+                                            selectedDay = activeDay
+                                            showDayDialog = true
+                                        }
                                         .testTag("calendar_day_$activeDay"),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = activeDay.toString(),
-                                        fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Normal,
-                                        fontSize = 12.sp,
-                                        color = SagePrimaryText
-                                    )
+                                    Column(
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                        verticalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(
+                                            text = activeDay.toString(),
+                                            fontWeight = if (isSelected || dateStr == todayStr) FontWeight.ExtraBold else FontWeight.Medium,
+                                            fontSize = 12.sp,
+                                            color = if (isSelected) SageGreen else SagePrimaryText
+                                        )
+                                        if (hasInflow || hasOutflow || hasBill) {
+                                            Spacer(modifier = Modifier.height(2.dp))
+                                            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                if (hasInflow) Box(modifier = Modifier.size(4.dp).background(SageGreen, CircleShape))
+                                                if (hasOutflow) Box(modifier = Modifier.size(4.dp).background(AlertRed, CircleShape))
+                                                if (hasBill) Box(modifier = Modifier.size(4.dp).background(YellowAccent, CircleShape))
+                                            }
+                                        }
+                                    }
                                 }
-                                currentDayCount++
                             } else {
                                 Box(modifier = Modifier.weight(1f))
                             }
@@ -2785,75 +3298,139 @@ fun CashFlowCalendarTab(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(14.dp))
 
-        // Selected Day Forecast / Events Panel
-        val targetDateStr = "2026-06-${selectedDay.toString().padStart(2, '0')}"
-        val dayTransactions = transactions.filter { it.date == targetDateStr }
-        val dayBills = bills.filter { it.dueDate == targetDateStr }
+        // Selected Day Drilldown Panel
+        val targetDateStr = "$monthPrefix-${selectedDay.toString().padStart(2, '0')}"
+        val dayTransactions = transactions.filter { it.date.trim().take(10) == targetDateStr }
+        val dayBills = bills.filter { it.dueDate.trim().take(10) == targetDateStr }
+        val dayInflow = dayTransactions.filter { it.type == "INCOME" }.sumOf { it.amount }
+        val dayOutflow = dayTransactions.filter { it.type != "INCOME" }.sumOf { it.amount }
 
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-            shape = RoundedCornerShape(16.dp)
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, GlassCardBorder)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "Events & Projections for Jun $selectedDay, 2026",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = SagePrimaryText
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Cash Flow • $shortMonthTitle $selectedDay, $displayYear",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        color = SagePrimaryText
+                    )
+                    Text(
+                        text = "+₹${"%,.0f".format(dayInflow)} / -₹${"%,.0f".format(dayOutflow)}",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (dayInflow >= dayOutflow) SageGreen else AlertRed
+                    )
+                }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                CalendarDayActivityList(
+                    dayTransactions = dayTransactions,
+                    dayBills = dayBills,
+                    onPayBill = { billId -> viewModel.payBill(billId) }
+                )
+            }
+        }
 
-                if (dayTransactions.isEmpty() && dayBills.isEmpty()) {
-                    Text("No visual records scheduled for this day. Secure cash flow stable.", fontSize = 12.sp, color = SageSecondaryText)
-                } else {
-                    dayTransactions.forEach { tx ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    imageVector = if(tx.type == "INCOME") Icons.Default.Add else Icons.Default.Close,
-                                    contentDescription = null,
-                                    tint = if(tx.type == "INCOME") SageGreen else AlertRed,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(tx.note, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = SagePrimaryText)
-                            }
-                            Text(
-                                text = (if(tx.type == "INCOME") "+" else "-") + "₹${"%.2f".format(tx.amount)}",
-                                color = if(tx.type == "INCOME") SageGreen else AlertRed,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+        if (showDayDialog) {
+            AlertDialog(
+                onDismissRequest = { showDayDialog = false },
+                containerColor = SageWhiteCard,
+                title = {
+                    Column {
+                        Text(
+                            text = "Transactions • $shortMonthTitle $selectedDay, $displayYear",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = SagePrimaryText
+                        )
+                        Text(
+                            text = "In: +₹${"%,.0f".format(dayInflow)} • Out: -₹${"%,.0f".format(dayOutflow)}",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (dayInflow >= dayOutflow) SageGreen else AlertRed
+                        )
                     }
+                },
+                text = {
+                    Column(modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
+                        CalendarDayActivityList(
+                            dayTransactions = dayTransactions,
+                            dayBills = dayBills,
+                            onPayBill = { billId -> viewModel.payBill(billId) }
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showDayDialog = false }) {
+                        Text("Close", color = SageGreen, fontWeight = FontWeight.Bold)
+                    }
+                }
+            )
+        }
 
-                    dayBills.forEach { b ->
+        // Upcoming Bills Across All Months (Tap to jump to due date)
+        if (bills.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(14.dp))
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, GlassCardBorder)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Upcoming Bills (${bills.count { !it.isPaid }} unpaid)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = SagePrimaryText)
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                    bills.sortedBy { it.dueDate }.forEach { bill ->
+                        val title = bill.name.takeIf { it.isNotBlank() && it != "null" } ?: bill.category.ifBlank { "Scheduled Bill" }
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    val parts = bill.dueDate.split("-")
+                                    if (parts.size == 3) {
+                                        val y = parts[0].toIntOrNull()
+                                        val m = parts[1].toIntOrNull()
+                                        val d = parts[2].toIntOrNull()
+                                        if (y != null && m != null && d != null && m in 1..12) {
+                                            displayYear = y
+                                            displayMonth = m - 1
+                                            selectedDay = d
+                                        }
+                                    }
+                                }
+                                .padding(vertical = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.DateRange, contentDescription = null, tint = AlertRed, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Upcoming Bill: ${b.name}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = AlertRed)
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = SagePrimaryText)
+                                Text("Due ${bill.dueDate} • Tap to view on calendar", fontSize = 10.sp, color = SageSecondaryText)
                             }
-                            Button(
-                                onClick = { viewModel.payBill(b.id) },
-                                colors = ButtonDefaults.buttonColors(containerColor = if(b.isPaid) SoftSage else AlertRed),
-                                modifier = Modifier.height(28.dp),
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
-                                shape = RoundedCornerShape(6.dp),
-                                enabled = !b.isPaid
-                            ) {
-                                Text(if(b.isPaid) "Paid" else "Pay ₹${b.amount}", color = if(b.isPaid) SageGreen else WhiteText, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("₹${"%,.0f".format(bill.amount)}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (bill.isPaid) SageGreen else AlertRed)
+                                if (!bill.isPaid) {
+                                    Button(
+                                        onClick = { viewModel.payBill(bill.id) },
+                                        colors = ButtonDefaults.buttonColors(containerColor = AlertRed),
+                                        modifier = Modifier.height(28.dp),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                                        shape = RoundedCornerShape(6.dp)
+                                    ) {
+                                        Text("Pay", color = WhiteText, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                } else {
+                                    Text("Paid", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = SageGreen)
+                                }
                             }
                         }
                     }
@@ -2863,18 +3440,201 @@ fun CashFlowCalendarTab(
     }
 }
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// TAB 4: SUBSCRIPTION LEAK DETECTOR Screen
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 @Composable
-fun SubscriptionLeakDetectorTab(
-    viewModel: FinoraaxViewModel,
-    subscriptions: List<SubscriptionEntity>,
-    subHealthScore: Int
+private fun CalendarDayActivityList(
+    dayTransactions: List<TransactionEntity>,
+    dayBills: List<BillEntity>,
+    onPayBill: (Int) -> Unit
 ) {
-    val activeLeaks = subscriptions.filter { it.status == "Active" && it.isForgotten }
-    val regularActive = subscriptions.filter { it.status == "Active" && !it.isForgotten }
-    val cancelledPlans = subscriptions.filter { it.status == "Cancelled" }
+    if (dayTransactions.isEmpty() && dayBills.isEmpty()) {
+        Text("No transactions or bills scheduled on this day.", fontSize = 12.sp, color = SageSecondaryText)
+        return
+    }
+
+    dayBills.forEach { b ->
+        val title = b.name.takeIf { it.isNotBlank() && it != "null" } ?: b.category.ifBlank { "Scheduled Bill" }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Icon(Icons.Default.DateRange, contentDescription = null, tint = YellowAccent, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Bill Due: $title", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = SagePrimaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Button(
+                onClick = { onPayBill(b.id) },
+                colors = ButtonDefaults.buttonColors(containerColor = if (b.isPaid) SoftSage else AlertRed),
+                modifier = Modifier.height(28.dp),
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                shape = RoundedCornerShape(6.dp),
+                enabled = !b.isPaid
+            ) {
+                Text(if (b.isPaid) "Paid" else "Pay ₹${"%,.0f".format(b.amount)}", color = if (b.isPaid) SageGreen else WhiteText, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    dayTransactions.forEach { tx ->
+        val cat = resolveLedgerCategory(tx.note, tx.category)
+        val isIncome = tx.type == "INCOME"
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Icon(
+                    imageVector = if (isIncome) Icons.Default.Add else Icons.Default.Close,
+                    contentDescription = null,
+                    tint = if (isIncome) SageGreen else AlertRed,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Column {
+                    Text(tx.note.ifBlank { cat }, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = SagePrimaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(cat, fontSize = 10.sp, color = SageSecondaryText)
+                }
+            }
+            Text(
+                text = (if (isIncome) "+" else "-") + "₹${"%,.2f".format(tx.amount)}",
+                color = if (isIncome) SageGreen else AlertRed,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// TAB 4: TRANSACTION ANALYSIS & RECOMMENDATIONS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+private data class TransactionRecommendation(
+    val title: String,
+    val tag: String,
+    val detail: String,
+    val impact: String,
+    val isWarning: Boolean
+)
+
+@Composable
+fun TransactionInsightsTab(
+    transactions: List<TransactionEntity>,
+    budgets: List<BudgetEntity>
+) {
+    val totalInflow = transactions.filter { it.type == "INCOME" }.sumOf { it.amount }
+    val expenses = transactions.filter { it.type == "EXPENSE" }
+    val totalOutflow = expenses.sumOf { it.amount }
+    val netSavings = totalInflow - totalOutflow
+    val savingsRate = if (totalInflow > 0.0) ((netSavings / totalInflow) * 100).toInt() else 0
+    val efficiencyScore = when {
+        totalInflow <= 0.0 && totalOutflow <= 0.0 -> 100
+        totalInflow <= 0.0 -> 30
+        else -> (50 + (netSavings / totalInflow) * 50).toInt().coerceIn(15, 100)
+    }
+    val avgExpense = if (expenses.isNotEmpty()) totalOutflow / expenses.size else 0.0
+
+    val rankedCategories = remember(expenses) {
+        expenses.groupBy { resolveLedgerCategory(it.note, it.category) }
+            .map { (cat, list) -> Triple(cat, list.size, list.sumOf { it.amount }) }
+            .sortedByDescending { it.third }
+    }
+
+    val recommendations = remember(transactions, budgets, rankedCategories) {
+        buildList {
+            if (transactions.isEmpty()) {
+                add(
+                    TransactionRecommendation(
+                        title = "Start Tracking Transactions",
+                        tag = "Getting Started",
+                        detail = "Log income or paste bank statement rows in Ledger so Finoraax can generate personalized recommendations.",
+                        impact = "Unlock Insights",
+                        isWarning = false
+                    )
+                )
+            } else {
+                if (totalInflow > 0.0 && savingsRate >= 25) {
+                    val surplusAlloc = (netSavings * 0.20).coerceAtLeast(500.0)
+                    add(
+                        TransactionRecommendation(
+                            title = "Healthy Surplus — Automate Goal Transfer",
+                            tag = "Opportunity",
+                            detail = "You saved $savingsRate% of income (₹${"%,.0f".format(netSavings)}). Moving ₹${"%,.0f".format(surplusAlloc)} into your Emergency Reserve accelerates long-term safety.",
+                            impact = "+₹${"%,.0f".format(surplusAlloc)}/mo",
+                            isWarning = false
+                        )
+                    )
+                } else if (totalInflow > 0.0 && savingsRate < 20) {
+                    val targetCut = (totalInflow * 0.20 - netSavings).coerceAtLeast(100.0)
+                    add(
+                        TransactionRecommendation(
+                            title = "Savings Rate Below 20% Benchmark",
+                            tag = "Priority",
+                            detail = "Current savings rate is $savingsRate%. Trimming ₹${"%,.0f".format(targetCut)} in non-essential outflows restores a 20% monthly cushion.",
+                            impact = "-₹${"%,.0f".format(targetCut)} target",
+                            isWarning = true
+                        )
+                    )
+                }
+
+                if (rankedCategories.isNotEmpty() && totalOutflow > 0.0) {
+                    val (topCat, _, topAmt) = rankedCategories.first()
+                    val topShare = ((topAmt / totalOutflow) * 100).toInt()
+                    if (topShare >= 30) {
+                        val trim15 = topAmt * 0.15
+                        add(
+                            TransactionRecommendation(
+                                title = "High Concentration in $topCat ($topShare%)",
+                                tag = "Optimization",
+                                detail = "$topCat accounts for ₹${"%,.0f".format(topAmt)} of outflow. Cutting $topCat by 15% unlocks ₹${"%,.0f".format(trim15)} per cycle (₹${"%,.0f".format(trim15 * 12)}/yr).",
+                                impact = "Save ₹${"%,.0f".format(trim15 * 12)}/yr",
+                                isWarning = true
+                            )
+                        )
+                    }
+                }
+
+                val frequent = rankedCategories.maxByOrNull { it.second }
+                if (frequent != null && frequent.second >= 3) {
+                    add(
+                        TransactionRecommendation(
+                            title = "Frequent ${frequent.first} Activity (${frequent.second}x)",
+                            tag = "Pattern",
+                            detail = "${frequent.second} transactions in ${frequent.first} totaled ₹${"%,.0f".format(frequent.third)}. A weekly micro-cap prevents creeping accumulation.",
+                            impact = "${frequent.second} entries",
+                            isWarning = false
+                        )
+                    )
+                }
+
+                budgets.filter { it.category != "All" && it.limitAmount > 0 && it.spentAmount / it.limitAmount >= 0.85 }.forEach { b ->
+                    val pct = ((b.spentAmount / b.limitAmount) * 100).toInt()
+                    add(
+                        TransactionRecommendation(
+                            title = "${b.category} Budget at $pct% Capacity",
+                            tag = if (b.spentAmount > b.limitAmount) "Overspent" else "Near Cap",
+                            detail = "Spent ₹${"%,.0f".format(b.spentAmount)} of ₹${"%,.0f".format(b.limitAmount)}. Hold discretionary ${b.category} spend until next cycle.",
+                            impact = "$pct% used",
+                            isWarning = true
+                        )
+                    )
+                }
+
+                if (isEmpty()) {
+                    add(
+                        TransactionRecommendation(
+                            title = "Balanced Cash-Flow Allocation",
+                            tag = "Healthy",
+                            detail = "Your transaction categories and budget caps look evenly balanced right now.",
+                            impact = "On Track",
+                            isWarning = false
+                        )
+                    )
+                }
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -2882,187 +3642,136 @@ fun SubscriptionLeakDetectorTab(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        // Health score panel
+        // Cash-Flow Efficiency Score Card
         Card(
             modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-            colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-            shape = RoundedCornerShape(20.dp)
+            colors = CardDefaults.cardColors(containerColor = GlassCardBackground),
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, GlassCardBorder)
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("Subscription Health Meter", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = SagePrimaryText)
-                Text("Proactively flags trials and gym passes with 0% checked usage.", color = SageSecondaryText, fontSize = 11.sp, textAlign = TextAlign.Center)
+                Text("Cash-Flow Efficiency Score", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PrimaryInk)
+                Text(
+                    text = if (totalInflow > 0) "Savings Rate: $savingsRate% · Avg Outflow: ₹${"%,.0f".format(avgExpense)}/tx"
+                    else "Based on tracked inflows, outflows & category balance",
+                    color = LightGrayText,
+                    fontSize = 11.sp,
+                    textAlign = TextAlign.Center
+                )
                 Spacer(modifier = Modifier.height(16.dp))
-                
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(100.dp)
-                ) {
+
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.size(100.dp)) {
+                    val ringColor = when {
+                        efficiencyScore >= 75 -> EmeraldAccent
+                        efficiencyScore >= 50 -> YellowAccent
+                        else -> RubyRed
+                    }
                     Canvas(modifier = Modifier.size(90.dp)) {
                         drawArc(
-                            color = SoftSage,
+                            color = ElevatedSurface,
                             startAngle = 0f,
                             sweepAngle = 360f,
                             useCenter = false,
-                            style = Stroke(8.dp.toPx(), cap = StrokeCap.Round)
+                            style = Stroke(9.dp.toPx(), cap = StrokeCap.Round)
                         )
                         drawArc(
-                            color = if (subHealthScore >= 80) SageGreen else AlertRed,
+                            color = ringColor,
                             startAngle = -90f,
-                            sweepAngle = 3.6f * subHealthScore,
+                            sweepAngle = 3.6f * efficiencyScore,
                             useCenter = false,
-                            style = Stroke(8.dp.toPx(), cap = StrokeCap.Round)
+                            style = Stroke(9.dp.toPx(), cap = StrokeCap.Round)
                         )
                     }
-                    Text("$subHealthScore", fontSize = 28.sp, fontWeight = FontWeight.Black, color = SagePrimaryText)
+                    Text("$efficiencyScore", fontSize = 28.sp, fontWeight = FontWeight.Black, color = PrimaryInk)
                 }
-                
-                Spacer(modifier = Modifier.height(16.dp))
+
+                Spacer(modifier = Modifier.height(14.dp))
                 Text(
-                    text = if(activeLeaks.isEmpty()) "Optimal Cash Flow Secured! Zero active leaks." else "Direct Leak Action Required!",
-                    color = if(activeLeaks.isEmpty()) SageGreen else AlertRed,
+                    text = when {
+                        efficiencyScore >= 75 -> "Strong Savings Trajectory"
+                        efficiencyScore >= 50 -> "Room to Trim Variable Spend"
+                        else -> "Outflow Exceeding Safe Cushion"
+                    },
+                    color = if (efficiencyScore >= 75) EmeraldAccent else if (efficiencyScore >= 50) YellowAccent else RubyRed,
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
                 )
             }
         }
 
-        SubscriptionBurnChartCard(subscriptions = subscriptions)
-
-        // Segment 1: Leaking forgotten subscription items
-        Text("Leaking Subscriptions Found (${activeLeaks.size})", fontWeight = FontWeight.Bold, color = AlertRed, fontSize = 15.sp, modifier = Modifier.padding(vertical = 8.dp))
-        
-        if (activeLeaks.isEmpty()) {
-            Card(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                colors = CardDefaults.cardColors(containerColor = SoftSage.copy(alpha = 0.2f)),
-                shape = RoundedCornerShape(12.dp)
-            ) {
-                Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.CheckCircle, contentDescription = null, tint = SageGreen)
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text("Superb job. Your recurrent autopays are fully utilized.", color = SagePrimaryText, fontSize = 12.sp)
-                }
-            }
-        } else {
-            activeLeaks.forEach { leak ->
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-                    shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, AlertRed.copy(alpha = 0.3f))
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column {
-                                Text(leak.name, fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 14.sp)
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.Warning, contentDescription = null, tint = YellowAccent, modifier = Modifier.size(10.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(leak.leakReason, fontSize = 11.sp, color = AlertRed, fontWeight = FontWeight.SemiBold)
-                                }
+        // Ranked Top Spend Categories Card
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+            colors = CardDefaults.cardColors(containerColor = GlassCardBackground),
+            shape = RoundedCornerShape(20.dp),
+            border = BorderStroke(1.dp, GlassCardBorder)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                AnalyticsHeaderRow(
+                    title = "Top Spend Categories",
+                    subtitle = "Ranked transaction outflow distribution",
+                    badgeText = "Avg ₹${"%,.0f".format(avgExpense)}/tx"
+                )
+                if (rankedCategories.isEmpty() || totalOutflow <= 0.0) {
+                    Text("Log expense transactions to view category rankings.", fontSize = 12.sp, color = LightGrayText)
+                } else {
+                    val topAmt = rankedCategories.first().third.coerceAtLeast(1.0)
+                    rankedCategories.take(5).forEach { (cat, count, amt) ->
+                        val ratio = (amt / topAmt).toFloat().coerceIn(0f, 1f)
+                        val sharePct = ((amt / totalOutflow) * 100).toInt()
+                        val catColor = ledgerCategoryColor(cat)
+                        Column(modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text("$cat ($count tx)", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = PrimaryInk)
+                                Text("₹${"%,.0f".format(amt)} ($sharePct%)", fontSize = 11.5.sp, fontWeight = FontWeight.Bold, color = LightGrayText)
                             }
-                            Text(
-                                text = "₹${leak.cost}/${if(leak.billingCycle == "Monthly") "mo" else "yr"}",
-                                fontWeight = FontWeight.ExtraBold,
-                                color = AlertRed,
-                                fontSize = 14.sp
+                            Spacer(modifier = Modifier.height(5.dp))
+                            LinearProgressIndicator(
+                                progress = { ratio },
+                                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(999.dp)),
+                                color = catColor,
+                                trackColor = ElevatedSurface
                             )
                         }
-                        
-                        Text(
-                            text = "Advisor Tip: " + leak.optimizationSuggestion, 
-                            color = SageSecondaryText, 
-                            fontSize = 11.sp, 
-                            modifier = Modifier.padding(vertical = 8.dp)
-                        )
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Button(
-                                onClick = { viewModel.cancelSubscription(leak.id) },
-                                colors = ButtonDefaults.buttonColors(containerColor = AlertRed),
-                                modifier = Modifier.weight(1f).height(38.dp),
-                                shape = RoundedCornerShape(8.dp)
-                            ) {
-                                Text("Cancel Autopay", color = WhiteText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            }
-                            Button(
-                                onClick = { viewModel.keepSubscription(leak.id) },
-                                colors = ButtonDefaults.buttonColors(containerColor = SageWhiteCard),
-                                border = BorderStroke(1.dp, SoftSage),
-                                modifier = Modifier.weight(1f).height(38.dp),
-                                shape = RoundedCornerShape(8.dp)
-                            ) {
-                                Text("Acknowledge Plan", color = SageGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            }
-                        }
                     }
                 }
             }
         }
 
-        // Segment 2: Normal active active recurring plans
-        Text("Active Managed Recurring Channels (${regularActive.size})", fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 14.sp, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-        
-        regularActive.forEach { sub ->
+        // Smart Transaction Recommendations Section
+        Text("Smart Recommendations (${recommendations.size})", fontWeight = FontWeight.Bold, color = PrimaryInk, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp))
+
+        recommendations.forEach { rec ->
+            val accent = if (rec.isWarning) RubyRed else EmeraldAccent
             Card(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                colors = CardDefaults.cardColors(containerColor = SageWhiteCard),
-                shape = RoundedCornerShape(12.dp)
+                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                colors = CardDefaults.cardColors(containerColor = GlassCardBackground),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, if (rec.isWarning) RubyRed.copy(alpha = 0.28f) else GlassCardBorder)
             ) {
-                Row(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(sub.name, fontWeight = FontWeight.Bold, color = SagePrimaryText, fontSize = 13.sp)
-                        Text("Next renewal: ${sub.nextRenewalDate}", fontSize = 11.sp, color = SageSecondaryText)
-                    }
-                    Text(
-                        text = "₹${sub.cost}/${if(sub.billingCycle == "Monthly") "mo" else "yr"}",
-                        fontWeight = FontWeight.Bold,
-                        color = SageGreen,
-                        fontSize = 13.sp
-                    )
-                }
-            }
-        }
-
-        // Segment 3: Cancelled / Clean plans
-        if (cancelledPlans.isNotEmpty()) {
-            Text("Decommissioned leaks (${cancelledPlans.size})", fontWeight = FontWeight.Bold, color = SageSecondaryText, fontSize = 14.sp, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-            cancelledPlans.forEach { sub ->
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    colors = CardDefaults.cardColors(containerColor = SageWhiteCard.copy(alpha = 0.6f)),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                Column(modifier = Modifier.padding(16.dp)) {
                     Row(
-                        modifier = Modifier.padding(14.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            Text(sub.name, fontWeight = FontWeight.Bold, color = SageSecondaryText, fontSize = 13.sp)
-                            Text("Autodebit cancelled fully.", fontSize = 11.sp, color = SageGreen, fontWeight = FontWeight.Bold)
+                        Text(rec.title, fontWeight = FontWeight.Bold, color = PrimaryInk, fontSize = 13.5.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(accent.copy(alpha = 0.12f))
+                                .padding(horizontal = 9.dp, vertical = 3.dp)
+                        ) {
+                            Text(rec.tag, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = accent)
                         }
-                        Text(
-                            text = "Saved ₹${sub.cost}",
-                            color = SageGreen,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
                     }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(rec.detail, fontSize = 11.5.sp, color = LightGrayText, lineHeight = 17.sp)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Estimated Impact: ${rec.impact}", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = accent)
                 }
             }
         }
@@ -3759,6 +4468,11 @@ fun InvestmentsAndSettingsTab(
         val alertsEnabled by viewModel.alertsEnabledState.collectAsState()
         var editableName by remember(user?.name) { mutableStateOf(user?.name ?: "") }
         var settingsFeedback by remember { mutableStateOf("") }
+        var currentPinInput by remember { mutableStateOf("") }
+        var newPinInput by remember { mutableStateOf("") }
+        var confirmPinInput by remember { mutableStateOf("") }
+        var pinFeedback by remember { mutableStateOf("") }
+        var pinFeedbackIsError by remember { mutableStateOf(false) }
 
         Text("Vault & App Settings", fontWeight = FontWeight.Bold, color = PrimaryInk, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp))
 
@@ -3821,6 +4535,74 @@ fun InvestmentsAndSettingsTab(
                     ) {
                         Text("Save", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
+                }
+
+                HorizontalDivider(color = GlassCardBorder, modifier = Modifier.padding(vertical = 14.dp))
+                Text("CHANGE 4-DIGIT VAULT PIN", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = SlateMutedText, letterSpacing = 0.8.sp)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = currentPinInput,
+                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) currentPinInput = it },
+                        label = { Text("Current", fontSize = 10.sp) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        textStyle = LocalTextStyle.current.copy(fontSize = 13.sp, color = PrimaryInk)
+                    )
+                    OutlinedTextField(
+                        value = newPinInput,
+                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) newPinInput = it },
+                        label = { Text("New PIN", fontSize = 10.sp) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        textStyle = LocalTextStyle.current.copy(fontSize = 13.sp, color = PrimaryInk)
+                    )
+                    OutlinedTextField(
+                        value = confirmPinInput,
+                        onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) confirmPinInput = it },
+                        label = { Text("Confirm", fontSize = 10.sp) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        textStyle = LocalTextStyle.current.copy(fontSize = 13.sp, color = PrimaryInk)
+                    )
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(
+                    onClick = {
+                        viewModel.changeVaultPin(currentPinInput, newPinInput, confirmPinInput) { ok, msg ->
+                            pinFeedback = msg
+                            pinFeedbackIsError = !ok
+                            if (ok) {
+                                currentPinInput = ""
+                                newPinInput = ""
+                                confirmPinInput = ""
+                                settingsFeedback = msg
+                            }
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = CyanPrimary, contentColor = WhiteText),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth().height(42.dp)
+                ) {
+                    Text("Update Vault PIN", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+                if (pinFeedback.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = pinFeedback,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (pinFeedbackIsError) AlertRed else EmeraldAccent
+                    )
                 }
             }
         }

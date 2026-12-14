@@ -68,6 +68,13 @@ data class ProfileUpdateRequest(
 )
 
 @JsonClass(generateAdapter = true)
+data class ChangePinRequest(
+    @Json(name = "currentPinHash") val currentPinHash: String,
+    @Json(name = "altCurrentPinHashes") val altCurrentPinHashes: List<String>? = null,
+    @Json(name = "newPinHash") val newPinHash: String
+)
+
+@JsonClass(generateAdapter = true)
 data class StatusResponse(
     @Json(name = "status") val status: String,
     @Json(name = "id") val id: Long? = null
@@ -98,6 +105,12 @@ interface BackendApiService {
     suspend fun updateProfile(
         @Header("Authorization") authHeader: String,
         @Body request: ProfileUpdateRequest
+    ): StatusResponse
+
+    @POST("api/auth/change-pin")
+    suspend fun changePin(
+        @Header("Authorization") authHeader: String,
+        @Body request: ChangePinRequest
     ): StatusResponse
 
     // --- TRANSACTIONS ---

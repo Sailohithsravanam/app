@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Finoraax - Privacy-First Wealth Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5 L35 9.2 V21.2 C35 29.4 28.6 35.4 20 38 C11.4 35.4 5 29.4 5 21.2 V9.2 Z' fill='%23FFFFFF' stroke='%232563EB' stroke-width='2'/%3E%3Cpath d='M11.6 12.0 L23.6 12.0 L21.6 15.8 L16.0 15.8 L16.0 19.2 L21.4 19.2 L19.6 22.8 L16.0 22.8 L16.0 28.8 L11.6 28.8 Z' fill='%231D4ED8'/%3E%3Cpath d='M18.8 28.8 L18.8 25.4 L22.0 23.6 L22.0 28.8 Z' fill='%2360A5FA'/%3E%3Cpath d='M24.6 28.8 L24.6 20.2 L28.0 17.6 L28.0 28.8 Z' fill='%232563EB'/%3E%3Cpath d='M26.3 11.4 L28.5 13.7 L26.3 16.0 L24.1 13.7 Z' fill='%230284C7'/%3E%3C/svg%3E">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,20 +146,20 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 .logo-box {
     width: 80px;
     height: 80px;
-    background-color: #ECFDF5;
-    border: 1px solid #A7F3D0;
+    background-color: #FFFFFF;
+    border: 1.5px solid #BFDBFE;
     border-radius: 22px;
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 0 auto 20px auto;
-    box-shadow: var(--shadow-premium);
+    box-shadow: 0 10px 26px rgba(37, 99, 235, 0.14);
 }
 
 .icon-logo {
-    width: 40px;
-    height: 40px;
-    color: var(--color-emerald-accent);
+    width: 52px;
+    height: 52px;
+    display: block;
 }
 
 .splash-title {
@@ -166,6 +167,7 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     font-weight: 800;
     letter-spacing: -0.02em;
     margin-bottom: 6px;
+    color: #1D4ED8;
 }
 
 .splash-subtitle {
@@ -391,27 +393,177 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     border-color: #FECDD3 !important;
 }
 
-/* Authentication Screen */
+/* Authentication Screen (Split Frosted Daylight Showcase + Vault Card) */
 #auth-screen {
     justify-content: center;
     align-items: center;
     padding: 24px;
-    background-color: var(--color-sage-bg);
+    background: transparent;
+    overflow-y: auto;
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    max-width: 940px;
+    width: 100%;
+    align-items: center;
+}
+
+.auth-showcase {
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    padding: 36px 32px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.auth-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.auth-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.auth-brand-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #DBEAFE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.18));
+}
+
+.auth-brand-badge svg {
+    width: 42px;
+    height: 42px;
+}
+
+.auth-showcase h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-warm-text);
+}
+
+.auth-showcase-lead {
+    color: var(--color-sage-secondary-text);
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.auth-feature-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.auth-feature-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(5, 150, 105, 0.12);
+    color: var(--color-emerald-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.auth-feature-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.auth-feature-item strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-warm-text);
+}
+
+.auth-feature-item span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-muted-text);
+}
+
+.auth-panel-wrap {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-mode-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.auth-mode-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-sage-secondary-text);
+    font-weight: 600;
+    font-size: 0.84rem;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.auth-mode-btn.active {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-emerald-accent);
+    border-color: rgba(167, 243, 208, 0.9);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
 .auth-card {
     display: none;
     flex-direction: column;
-    max-width: 420px;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-radius: 20px;
-    padding: 32px;
-    box-shadow: var(--shadow-premium);
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    animation: fadeIn 0.35s ease;
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    animation: fadeIn 0.28s ease;
 }
 
 .auth-card.active {
@@ -420,24 +572,91 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
 .auth-header {
     text-align: center;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .auth-header .small-icon {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 16px;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px auto;
+}
+
+.auth-header .small-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+    flex-shrink: 0;
 }
 
 .auth-header h2 {
-    font-size: 1.6rem;
-    font-weight: 700;
+    font-size: 1.48rem;
+    font-weight: 800;
     margin-bottom: 6px;
 }
 
 .auth-header p {
     color: var(--color-sage-secondary-text);
-    font-size: 0.95rem;
+    font-size: 0.88rem;
+}
+
+.btn-pin-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    background: rgba(241, 245, 249, 0.92);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-sage-secondary-text);
+    cursor: pointer;
+}
+
+.btn-pin-toggle:hover {
+    color: var(--color-warm-text);
+    border-color: #94A3B8;
+}
+
+.pin-dots-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pin-dot-slot {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.pin-dot-slot.filled {
+    background: var(--color-emerald-accent);
+}
+
+.auth-security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 0.74rem;
+    color: var(--color-muted-text);
+}
+
+@media (max-width: 860px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .auth-showcase {
+        display: none;
+    }
 }
 
 /* Forms */
@@ -472,13 +691,17 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
+    z-index: 3;
     width: 18px;
     height: 18px;
     color: var(--color-sage-secondary-text);
     pointer-events: none;
+    display: block;
 }
 
 .form-input {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 44px;
     background-color: rgba(255, 255, 255, 0.68);
@@ -673,17 +896,18 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 }
 
 .icon-brand {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
     margin-right: 10px;
-    color: var(--color-emerald-accent);
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 8px rgba(37, 99, 235, 0.18));
 }
 
 .brand-text {
     font-size: 1.25rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--color-white-text);
+    color: #1D4ED8;
 }
 
 .sidebar-nav {
@@ -1379,9 +1603,10 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
 .bar-compare-track {
     width: 100%;
-    height: 10px;
+    height: 12px;
     border-radius: 999px;
-    background: #F1F5F9;
+    background: #E2E8F0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
     overflow: hidden;
     position: relative;
 }
@@ -1390,6 +1615,42 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     height: 100%;
     border-radius: 999px;
     transition: width 0.35s ease;
+}
+
+.pct-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+}
+
+.pct-pill.safe {
+    background: rgba(5, 150, 105, 0.12);
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.25);
+}
+
+.pct-pill.warn {
+    background: rgba(245, 158, 11, 0.14);
+    color: #B45309;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.pct-pill.danger {
+    background: rgba(225, 29, 72, 0.12);
+    color: #BE123C;
+    border: 1px solid rgba(225, 29, 72, 0.28);
+}
+
+.pct-pill.goal {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369A1;
+    border: 1px solid rgba(14, 165, 233, 0.25);
 }
 
 .portfolio-alloc-bar {
@@ -1935,27 +2196,28 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
 .budget-bar-outer {
     width: 100%;
-    height: 8px;
-    background-color: var(--color-obsidian-bg);
-    border-radius: 4px;
+    height: 11px;
+    background-color: #E2E8F0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .budget-bar-inner {
     height: 100%;
-    border-radius: 4px;
-    background-color: var(--color-sage-green);
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10B981, var(--color-sage-green));
     width: 0%;
     transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
 }
 
 .budget-bar-inner.warning {
-    background-color: var(--color-yellow-accent);
+    background: linear-gradient(90deg, #FBBF24, var(--color-yellow-accent));
 }
 
 .budget-bar-inner.danger {
-    background-color: var(--color-alert-red);
+    background: linear-gradient(90deg, #FB7185, var(--color-alert-red));
 }
 
 /* Savings goals cards */
@@ -1993,18 +2255,19 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
 .goal-bar-outer {
     width: 100%;
-    height: 8px;
-    background-color: var(--color-obsidian-bg);
-    border-radius: 4px;
+    height: 11px;
+    background-color: #E2E8F0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
     overflow: hidden;
     margin-bottom: 10px;
 }
 
 .goal-bar-inner {
     height: 100%;
-    background: linear-gradient(90deg, var(--color-gold-secondary), var(--color-gold-primary));
+    background: linear-gradient(90deg, #34D399, var(--color-sage-green));
     width: 0%;
-    border-radius: 4px;
+    border-radius: 999px;
     transition: width 0.5s ease;
 }
 
@@ -2048,7 +2311,7 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 }
 
 .calendar-grid-cell {
-    aspect-ratio: 1.2;
+    min-height: 70px;
     background-color: #F8FAFC;
     border: 1px solid #E2E8F0;
     border-radius: var(--border-radius-sm);
@@ -2056,12 +2319,14 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 6px;
+    padding: 6px 4px;
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-sage-secondary-text);
     position: relative;
+    cursor: pointer;
     transition: all 0.15s ease;
+    user-select: none;
 }
 
 .calendar-grid-cell.active-month {
@@ -2071,7 +2336,8 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
 .calendar-grid-cell:hover {
     background-color: #F1F5F9;
-    border-color: #CBD5E1;
+    border-color: #94A3B8;
+    transform: translateY(-1px);
 }
 
 .calendar-grid-cell.today {
@@ -2079,8 +2345,131 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
     background-color: #ECFDF5;
 }
 
+.calendar-grid-cell.selected {
+    border: 2px solid #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    background-color: #F0FDF4;
+}
+
+.calendar-grid-cell.has-income:not(.selected) {
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(16, 185, 129, 0.09) 100%);
+}
+
+.calendar-grid-cell.has-outflow:not(.has-income):not(.selected) {
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(225, 29, 72, 0.06) 100%);
+}
+
+.calendar-grid-cell.has-bill:not(.selected) {
+    border-color: rgba(245, 158, 11, 0.55);
+}
+
+.calendar-day-num {
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.calendar-cell-amt {
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.2px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .calendar-dots {
-    display: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 6px;
+}
+
+.calendar-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.calendar-stat-pill {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--border-radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calendar-stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-sage-secondary-text);
+}
+
+.calendar-stat-val {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.76rem;
+    color: var(--color-sage-secondary-text);
+    margin-bottom: 12px;
+}
+
+.calendar-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.calendar-day-detail-card {
+    margin-top: 18px;
+    padding: 18px;
+}
+
+.day-tx-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--border-radius-sm);
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+}
+
+.day-tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.calendar-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .calendar-summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .calendar-grid-cell {
+        min-height: 54px;
+        padding: 4px 2px;
+    }
 }
 
 .dot-indicator {
@@ -2895,13 +3284,34 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 </head>
 <body class="light-theme">
 
+    <!-- UNIQUE FINORAAX BRAND LOGO SPRITE (Shield Crest + Monogram F + Rising Wealth Facets) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <defs>
+            <linearGradient id="finoraaxCrestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#F1F5F9"/>
+            </linearGradient>
+            <linearGradient id="finoraaxHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <symbol id="finoraax-logo-symbol" viewBox="0 0 40 40">
+            <path d="M20 2.5 L35 9.2 V21.2 C35 29.4 28.6 35.4 20 38 C11.4 35.4 5 29.4 5 21.2 V9.2 Z" fill="url(#finoraaxCrestGrad)" stroke="#2563EB" stroke-width="1.6"/>
+            <path d="M20 3.6 L33.8 9.9 V19.5 C26.5 14.5 16 14 6.2 18.8 V9.9 Z" fill="url(#finoraaxHighlight)"/>
+            <path d="M11.6 12.0 L23.6 12.0 L21.6 15.8 L16.0 15.8 L16.0 19.2 L21.4 19.2 L19.6 22.8 L16.0 22.8 L16.0 28.8 L11.6 28.8 Z" fill="#1D4ED8"/>
+            <path d="M18.8 28.8 L18.8 25.4 L22.0 23.6 L22.0 28.8 Z" fill="#60A5FA"/>
+            <path d="M24.6 28.8 L24.6 20.2 L28.0 17.6 L28.0 28.8 Z" fill="#2563EB"/>
+            <path d="M26.3 11.4 L28.5 13.7 L26.3 16.0 L24.1 13.7 Z" fill="#0284C7"/>
+        </symbol>
+    </svg>
+
     <!-- SPLASH SCREEN -->
     <div id="splash-screen" class="screen active">
         <div class="splash-content">
             <div class="logo-box animate-pulse">
-                <svg class="icon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <svg class="icon-logo" viewBox="0 0 40 40" aria-label="Finoraax Logo">
+                    <use href="#finoraax-logo-symbol"></use>
                 </svg>
             </div>
             <h1 class="splash-title">Finoraax</h1>
@@ -2959,85 +3369,152 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
     <!-- VAULT LOGIN / REGISTER SCREEN -->
     <div id="auth-screen" class="screen">
-        <!-- Login Card -->
-        <div class="auth-card active" id="auth-card-login">
-            <div class="auth-header">
-                <div class="icon-circle text-green small-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
+        <div class="auth-shell">
+            <!-- Left Showcase Panel -->
+            <div class="auth-showcase">
+                <div class="auth-brand-row">
+                    <div class="auth-brand-pill">
+                        <div class="auth-brand-badge">
+                            <svg viewBox="0 0 40 40" aria-label="Finoraax Emblem">
+                                <use href="#finoraax-logo-symbol"></use>
+                            </svg>
+                        </div>
+                        <span class="brand-text" style="font-size:1.3rem;">Finoraax</span>
+                    </div>
+                    <span class="badge badge-gold">AES-256 VAULT</span>
                 </div>
-                <h2>Decrypt Vault</h2>
-                <p id="vault-status-text">Unlock your encrypted local database</p>
-            </div>
-            <div class="form-group">
-                <label>Email Address</label>
-                <div class="input-with-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <input type="email" id="login-email" placeholder="email@example.com" class="form-input">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Security PIN (4 digits)</label>
-                <div class="input-with-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <input type="password" id="login-pin" maxlength="4" placeholder="••••" class="form-input" inputmode="numeric">
-                </div>
-            </div>
-            <div id="login-error" class="error-msg"></div>
-            <button class="btn btn-primary" id="btn-login-submit">Decrypt Vault</button>
-            <div class="auth-footer">
-                <a href="#" id="link-go-to-register">Don't have a vault? Create Account</a>
-            </div>
-        </div>
 
-        <!-- Register Card -->
-        <div class="auth-card" id="auth-card-register">
-            <div class="auth-header">
-                <h2>Create Local Account</h2>
-                <p>Your details are encrypted on-device</p>
-            </div>
-            <div class="form-group">
-                <label>Display Name</label>
-                <div class="input-with-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                    <input type="text" id="register-name" placeholder="Alex Mercer" class="form-input">
+                <div>
+                    <h1>Wealth Intelligence, Locked to Your Key.</h1>
+                    <p class="auth-showcase-lead margin-top-12">Track cash flow, surface smart spend insights, and get personalized AI guidance without exposing private financial telemetry.</p>
+                </div>
+
+                <div class="auth-feature-stack">
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </div>
+                        <div>
+                            <strong>Visual Cash-Flow &amp; Expense Analytics</strong>
+                            <span>Interactive trend graphs, category breakdowns, and savings tracking</span>
+                        </div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        <div>
+                            <strong>Private AI Financial Coach</strong>
+                            <span>Contextual analysis over your live vault balances</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="form-group">
-                <label>Email Address</label>
-                <div class="input-with-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <input type="email" id="register-email" placeholder="email@example.com" class="form-input">
+
+            <!-- Right Frosted Auth Cards -->
+            <div class="auth-panel-wrap">
+                <div class="auth-mode-switcher">
+                    <button type="button" class="auth-mode-btn active" id="btn-auth-tab-login">Decrypt Vault</button>
+                    <button type="button" class="auth-mode-btn" id="btn-auth-tab-register">Create Account</button>
                 </div>
-            </div>
-            <div class="form-group">
-                <label>Security PIN (4 digits)</label>
-                <div class="input-with-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                    <input type="password" id="register-pin" maxlength="4" placeholder="••••" class="form-input" inputmode="numeric">
+
+                <!-- Login Card -->
+                <div class="auth-card active" id="auth-card-login">
+                    <div class="auth-header">
+                        <div class="icon-circle text-green small-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <h2>Welcome Back</h2>
+                        <p id="vault-status-text">Unlock your encrypted vault workspace</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <input type="email" id="login-email" placeholder="email@example.com" class="form-input" autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Security PIN (4 digits)</label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input type="password" id="login-pin" maxlength="4" placeholder="••••" class="form-input" inputmode="numeric" style="padding-right:64px;">
+                            <button type="button" class="btn-pin-toggle" id="btn-toggle-login-pin">Show</button>
+                        </div>
+                        <div class="pin-dots-bar" id="login-pin-dots">
+                            <div class="pin-dot-slot"></div><div class="pin-dot-slot"></div><div class="pin-dot-slot"></div><div class="pin-dot-slot"></div>
+                        </div>
+                    </div>
+                    <div id="login-error" class="error-msg"></div>
+                    <button class="btn btn-primary width-full" id="btn-login-submit" style="height:48px;font-size:0.95rem;">Decrypt Vault</button>
+                    <div class="auth-footer">
+                        <a href="#" id="link-go-to-register">Don't have a vault? Create Account</a>
+                    </div>
+                    <div class="auth-security-note">End-to-end encrypted vault · 4-digit PIN protected</div>
                 </div>
-            </div>
-            <div id="register-error" class="error-msg"></div>
-            <button class="btn btn-primary" id="btn-register-submit">Register Secure Vault</button>
-            <div class="auth-footer">
-                <a href="#" id="link-go-to-login">Already have a vault? Decrypt here</a>
+
+                <!-- Register Card -->
+                <div class="auth-card" id="auth-card-register">
+                    <div class="auth-header">
+                        <div class="icon-circle text-green small-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h2>Create Vault Account</h2>
+                        <p>Initialize your encrypted profile &amp; cloud key</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Display Name</label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="register-name" placeholder="Alex Mercer" class="form-input" autocomplete="name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <input type="email" id="register-email" placeholder="email@example.com" class="form-input" autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Security PIN (4 digits)</label>
+                        <div class="input-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input type="password" id="register-pin" maxlength="4" placeholder="••••" class="form-input" inputmode="numeric" style="padding-right:64px;">
+                            <button type="button" class="btn-pin-toggle" id="btn-toggle-register-pin">Show</button>
+                        </div>
+                        <div class="pin-dots-bar" id="register-pin-dots">
+                            <div class="pin-dot-slot"></div><div class="pin-dot-slot"></div><div class="pin-dot-slot"></div><div class="pin-dot-slot"></div>
+                        </div>
+                    </div>
+                    <div id="register-error" class="error-msg"></div>
+                    <button class="btn btn-primary width-full" id="btn-register-submit" style="height:48px;font-size:0.95rem;">Register Secure Vault</button>
+                    <div class="auth-footer">
+                        <a href="#" id="link-go-to-login">Already have a vault? Decrypt here</a>
+                    </div>
+                    <div class="auth-security-note">SHA-256 derived local PIN · Zero third-party tracking</div>
+                </div>
             </div>
         </div>
     </div>
@@ -3055,9 +3532,8 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
         <!-- Navigation Sidebar (Desktop) / Navigation Header-Footer (Mobile) -->
         <aside class="sidebar">
             <div class="sidebar-brand">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-brand text-green">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                <svg viewBox="0 0 40 40" class="icon-brand" aria-label="Finoraax">
+                    <use href="#finoraax-logo-symbol"></use>
                 </svg>
                 <span class="brand-text">Finoraax</span>
             </div>
@@ -3079,8 +3555,8 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
                     <span>Calendar</span>
                 </button>
                 <button class="nav-item" data-tab="4">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    <span>Leak Audit</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Insights</span>
                 </button>
                 <button class="nav-item" data-tab="5">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
@@ -3098,9 +3574,8 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
             <!-- HEADER -->
             <header class="app-header">
                 <div class="header-mobile-branding">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-brand text-green">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    <svg viewBox="0 0 40 40" class="icon-brand" aria-label="Finoraax">
+                        <use href="#finoraax-logo-symbol"></use>
                     </svg>
                     <span class="brand-text">Finoraax</span>
                 </div>
@@ -3240,9 +3715,9 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
 
                             <div class="glass-card flex-between-card hover-lift cursor-pointer" id="btn-go-to-leak-detector">
                                 <div class="health-meta">
-                                    <h3 class="card-title text-warm font-bold">Subscription Health</h3>
-                                    <p class="card-subtitle text-muted font-sm" style="margin:4px 0 8px;">Forgotten recurring plans reduce your score.</p>
-                                    <span class="health-status-badge text-green font-bold font-sm" id="health-status-text">Optimal Health</span>
+                                    <h3 class="card-title text-warm font-bold">Spend Efficiency</h3>
+                                    <p class="card-subtitle text-muted font-sm" style="margin:4px 0 8px;">Tap for transaction analysis &amp; tailored tips.</p>
+                                    <span class="health-status-badge text-green font-bold font-sm" id="health-status-text">Healthy Cash Flow</span>
                                 </div>
                                 <div class="circular-progress-wrapper">
                                     <svg class="circular-progress" viewBox="0 0 36 36">
@@ -3416,23 +3891,40 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
                 <!-- TAB 3: CALENDAR -->
                 <div class="tab-panel" id="panel-calendar">
                     <div class="calendar-layout">
-                        <!-- Left Side: Interactive Calendar -->
-                        <div class="glass-card calendar-card">
-                            <div class="calendar-header flex-between">
-                                <button class="btn-icon text-muted" id="btn-prev-month">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                </button>
-                                <h3 class="text-warm font-bold" id="calendar-month-year">June 2026</h3>
-                                <button class="btn-icon text-muted" id="btn-next-month">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                </button>
+                        <!-- Left Side: Interactive Cash-Flow Calendar -->
+                        <div>
+                            <div class="glass-card calendar-card">
+                                <div class="calendar-header flex-between">
+                                    <div class="calendar-nav-group">
+                                        <button class="btn-icon text-muted" id="btn-prev-month" title="Previous Month">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                        </button>
+                                        <h3 class="text-warm font-bold" id="calendar-month-year">December 2026</h3>
+                                        <button class="btn-icon text-muted" id="btn-next-month" title="Next Month">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm" id="btn-calendar-today">Today</button>
+                                </div>
+
+                                <div class="calendar-summary-strip" id="calendar-month-summary"></div>
+
+                                <div class="calendar-legend">
+                                    <span class="calendar-legend-item"><span class="dot-indicator inflow"></span> Income</span>
+                                    <span class="calendar-legend-item"><span class="dot-indicator outflow"></span> Expense</span>
+                                    <span class="calendar-legend-item"><span class="dot-indicator bill"></span> Bill Due</span>
+                                </div>
+                                
+                                <div class="calendar-days-header grid-7">
+                                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                                </div>
+                                <div class="calendar-grid grid-7" id="calendar-grid-cells">
+                                    <!-- Days render dynamically -->
+                                </div>
                             </div>
-                            
-                            <div class="calendar-days-header grid-7">
-                                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-                            </div>
-                            <div class="calendar-grid grid-7" id="calendar-grid-cells">
-                                <!-- Days render dynamically -->
+
+                            <div class="glass-card calendar-day-detail-card" id="calendar-day-detail">
+                                <!-- Selected day cash-flow drilldown -->
                             </div>
                         </div>
 
@@ -3452,14 +3944,13 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
                     </div>
                 </div>
 
-                <!-- TAB 4: LEAK AUDIT -->
+                <!-- TAB 4: TRANSACTION INSIGHTS & RECOMMENDATIONS -->
                 <div class="tab-panel" id="panel-leak">
-                    <!-- Leak Dashboard -->
                     <div class="stats-row">
                         <div class="glass-card leak-score-card">
                             <div class="leak-score-meta">
-                                <h3 class="card-title text-warm font-bold">Active Protection Leak Score</h3>
-                                <p class="card-subtitle text-muted font-sm">Based on active forgotten subscriptions.</p>
+                                <h3 class="card-title text-warm font-bold">Cash-Flow Efficiency Score</h3>
+                                <p class="card-subtitle text-muted font-sm" id="insights-score-subtitle">Calculated live from savings rate &amp; category balance.</p>
                                 <h1 class="score-large text-gold margin-top-12" id="leak-score-value">100</h1>
                             </div>
                             <div class="circular-progress-wrapper large-progress">
@@ -3485,26 +3976,27 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
                         <div class="glass-card analytics-card">
                             <div class="analytics-header">
                                 <div>
-                                    <h3 class="analytics-title">Monthly Burn &amp; Leak Impact</h3>
-                                    <p class="analytics-sub">Essential recurring spend vs forgotten plan drain</p>
+                                    <h3 class="analytics-title">Top Spend Categories</h3>
+                                    <p class="analytics-sub">Ranked expense distribution across ledger activity</p>
                                 </div>
-                                <span class="analytics-pill danger" id="leak-annual-savings-pill">₹0/yr leak</span>
+                                <span class="analytics-pill neutral" id="insights-avg-tx-pill">Avg ₹0/tx</span>
                             </div>
-                            <div id="leak-burn-chart"></div>
+                            <div id="insights-category-chart"></div>
                         </div>
                     </div>
 
-                    <!-- Subscription List -->
                     <div class="leak-workspace margin-top-24">
                         <div class="flex-between margin-bottom-16">
-                            <h3 class="section-title text-warm font-bold">Tracked Autopay Subscriptions</h3>
-                            <button class="btn btn-secondary flex-center" id="btn-add-subscription">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-svg"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                                <span>Add Sub</span>
+                            <div>
+                                <h3 class="section-title text-warm font-bold">Smart Transaction Recommendations</h3>
+                                <p class="text-muted font-sm">Personalized actions derived from your cash-flow behavior and budgets</p>
+                            </div>
+                            <button class="btn btn-secondary flex-center" onclick="document.querySelector('.nav-item[data-tab=&quot;1&quot;]')?.click()">
+                                <span>Inspect Ledger →</span>
                             </button>
                         </div>
 
-                        <div class="subscription-leaks-list" id="subscriptions-list-container">
+                        <div class="subscription-leaks-list" id="insights-recommendations-list">
                             <!-- Rendered dynamically -->
                         </div>
                     </div>
@@ -3595,6 +4087,17 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
                                     <input type="text" id="settings-edit-name-input" class="form-input" placeholder="Display Name">
                                     <button type="button" class="btn btn-primary" id="btn-save-profile-name">Save</button>
                                 </div>
+
+                                <div class="settings-section-label">Change 4-Digit Vault PIN</div>
+                                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">
+                                    <input type="password" id="settings-current-pin" maxlength="4" inputmode="numeric" class="form-input" placeholder="Current PIN">
+                                    <input type="password" id="settings-new-pin" maxlength="4" inputmode="numeric" class="form-input" placeholder="New PIN">
+                                    <input type="password" id="settings-confirm-pin" maxlength="4" inputmode="numeric" class="form-input" placeholder="Confirm">
+                                </div>
+                                <div class="settings-inline-row margin-bottom-12">
+                                    <button type="button" class="btn btn-secondary width-full" id="btn-change-pin">Update Vault PIN</button>
+                                </div>
+                                <div id="settings-pin-feedback" class="settings-feedback" style="margin-top:0;margin-bottom:10px;"></div>
 
                                 <div class="setting-toggle-row">
                                     <div class="setting-toggle-info">
@@ -3778,6 +4281,22 @@ h1, h2, h3, h4, .brand-text, .splash-title, .welcome-title {
             <div class="modal-footer">
                 <button class="btn btn-secondary modal-close-btn">Cancel</button>
                 <button class="btn btn-primary" id="btn-save-bill">Schedule Bill</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Selected Day Transactions Modal -->
+    <div class="modal-overlay" id="modal-calendar-day">
+        <div class="modal-card" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3 id="calendar-day-modal-title">Day Activity</h3>
+                <button class="btn-close modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="calendar-day-modal-body" style="max-height: 65vh; overflow-y: auto;">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary modal-close-btn">Close</button>
+                <button class="btn btn-primary" id="btn-modal-day-quick-add">+ Log on Date</button>
             </div>
         </div>
     </div>
@@ -3986,7 +4505,9 @@ class FinoraaxApplication {
         // Navigation / Onboarding state
         this.currentStep = 0; // Onboarding step
         this.activeTab = 0;   // App navigation tab
-        this.calendarMonth = "2026-06"; // Calendar navigation
+        const _now = new Date();
+        this.calendarMonth = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}`;
+        this.selectedCalendarDate = `${this.calendarMonth}-${String(_now.getDate()).padStart(2, '0')}`;
         
         // Chat UI state
         this.chatHistory = [
@@ -4003,15 +4524,20 @@ class FinoraaxApplication {
         this.apiKey = "";
         this.lastSyncVersion = -1;
         this.isSyncing = false;
+        this.pendingMutations = 0;
+        this._authRefreshPromise = null;
         const savedServer = localStorage.getItem("finoraax_backend_url");
-        this.apiBase = savedServer || (
-            (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
-            ? 'http://' + (window.location.hostname || 'localhost') + ':5000'
-            : 'https://backend-h2ns.onrender.com'
-        );
+        const verifiedLocalRaw = sessionStorage.getItem("finoraax_local_url") || "";
+        const verifiedLocal = verifiedLocalRaw.replace("http://localhost:", "http://127.0.0.1:");
+        if (verifiedLocal && verifiedLocal !== verifiedLocalRaw) {
+            sessionStorage.setItem("finoraax_local_url", verifiedLocal);
+        }
+        const isLocalOrigin = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
+        this.apiBase = savedServer || verifiedLocal || (isLocalOrigin ? 'http://127.0.0.1:5050' : 'https://backend-h2ns.onrender.com');
     }
 
     async init() {
+        this.warmBackend();
         await this.loadDatabase();
         this.bindEvents();
         this.renderAll();
@@ -4019,14 +4545,111 @@ class FinoraaxApplication {
         // Real-Time Data Sync Polling Loop (checks backend version every 1.5s and syncs on changes)
         setInterval(async () => {
             try {
+                if (this.pendingMutations > 0) return;
                 const changed = await this.syncFromBackend(false);
-                if (changed) {
+                if (changed && this.pendingMutations === 0) {
                     this.renderAll();
                 }
             } catch (err) {
                 // Background sync silent handle
             }
         }, 1500);
+    }
+
+    async detectVerifiedLocalBackend() {
+        const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:';
+        if (!isLocalHost || localStorage.getItem("finoraax_backend_url")) return null;
+        // Use explicit 127.0.0.1 IPv4 to avoid Windows IPv6 (::1) 2s DNS/SYN delay
+        for (const port of [5050, 5000]) {
+            const url = `http://127.0.0.1:${port}`;
+            try {
+                const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+                const tid = ctrl ? setTimeout(() => ctrl.abort(), 1500) : null;
+                const res = await fetch(`${url}/api/status`, ctrl ? { signal: ctrl.signal } : undefined);
+                if (tid) clearTimeout(tid);
+                if (res.ok) {
+                    const info = await res.json().catch(() => null);
+                    if (info && info.service === "Finoraax AI Universal Backend") {
+                        sessionStorage.setItem("finoraax_local_url", url);
+                        sessionStorage.removeItem("finoraax_local_down");
+                        this.apiBase = url;
+                        return url;
+                    }
+                }
+            } catch (_) {}
+        }
+        return null;
+    }
+
+    warmBackend() {
+        this.detectVerifiedLocalBackend().then(foundUrl => {
+            if (foundUrl) {
+                this.renderSettings();
+                if (this.user && this.user.sessionToken && !String(this.user.sessionToken).startsWith("token_pending_")) {
+                    this.syncFromBackend(true).then(changed => { if (changed) this.renderAll(); }).catch(() => {});
+                }
+            } else {
+                this.apiCall("/api/status").catch(() => {});
+            }
+        });
+    }
+
+    cacheAuthCredential(userObj, pinHash, androidHash) {
+        if (!userObj || !userObj.email || !pinHash) return;
+        const map = db.get("auth_cache", {});
+        const key = userObj.email.trim().toLowerCase();
+        map[key] = {
+            id: userObj.id,
+            name: userObj.name,
+            email: userObj.email,
+            pinHash,
+            androidHash: androidHash || map[key]?.androidHash || "",
+            sessionToken: userObj.sessionToken || map[key]?.sessionToken || ""
+        };
+        db.set("auth_cache", map);
+    }
+
+    getCachedAuthCredential(email) {
+        const key = String(email || "").trim().toLowerCase();
+        if (!key) return null;
+        const map = db.get("auth_cache", {});
+        if (map[key]) return map[key];
+        if (this.user && this.user.email && this.user.email.trim().toLowerCase() === key && this.user.pinHash) {
+            return {
+                id: this.user.id,
+                name: this.user.name,
+                email: this.user.email,
+                pinHash: this.user.pinHash,
+                androidHash: this.user.androidHash || "",
+                sessionToken: this.user.sessionToken || ""
+            };
+        }
+        return null;
+    }
+
+    removeCachedAuthCredential(email) {
+        const key = String(email || "").trim().toLowerCase();
+        if (!key) return;
+        const map = db.get("auth_cache", {});
+        delete map[key];
+        db.set("auth_cache", map);
+    }
+
+    async runMutation(taskFn) {
+        this.pendingMutations++;
+        try {
+            await taskFn();
+        } catch (err) {
+            console.warn("Background cloud mutation sync warning:", err);
+        } finally {
+            this.pendingMutations = Math.max(0, this.pendingMutations - 1);
+            if (this.pendingMutations === 0) {
+                // Bump lastSyncVersion tracker via lightweight version check when settled
+                this.apiCall("/api/sync/version").then(ver => {
+                    if (ver && typeof ver.version === "number") this.lastSyncVersion = ver.version;
+                }).catch(() => {});
+            }
+        }
     }
 
     async apiCall(endpoint, method = "GET", body = null) {
@@ -4037,19 +4660,34 @@ class FinoraaxApplication {
         headers["Authorization"] = `Bearer ${token}`;
         
         try {
-            const options = { method, headers };
-            if (body) {
-                options.body = JSON.stringify(body);
-            }
+            const isLocal = this.apiBase.includes("localhost") || this.apiBase.includes("127.0.0.1");
             let response;
+            const buildOptions = (signal) => {
+                const opts = { method, headers };
+                if (body) opts.body = JSON.stringify(body);
+                if (signal) opts.signal = signal;
+                return opts;
+            };
             try {
-                response = await fetch(`${this.apiBase}${endpoint}`, options);
+                if (isLocal && typeof AbortController !== "undefined") {
+                    const controller = new AbortController();
+                    const tid = setTimeout(() => controller.abort(), 12000);
+                    try {
+                        response = await fetch(`${this.apiBase}${endpoint}`, buildOptions(controller.signal));
+                    } finally {
+                        clearTimeout(tid);
+                    }
+                } else {
+                    response = await fetch(`${this.apiBase}${endpoint}`, buildOptions(null));
+                }
             } catch (netErr) {
-                // If local backend is unreachable, automatically fall back to live Cloud backend!
-                if (this.apiBase.includes("localhost") || this.apiBase.includes("127.0.0.1")) {
+                // If local backend is unreachable/slow, seamlessly fail over to Cloud backend and remember for this session
+                if (isLocal) {
                     console.warn("Local server unreachable, seamlessly failing over to Finoraax Cloud Backend...");
+                    sessionStorage.removeItem("finoraax_local_url");
+                    sessionStorage.setItem("finoraax_local_down", "1");
                     this.apiBase = "https://backend-h2ns.onrender.com";
-                    response = await fetch(`${this.apiBase}${endpoint}`, options);
+                    response = await fetch(`${this.apiBase}${endpoint}`, buildOptions(null));
                 } else {
                     throw netErr;
                 }
@@ -4070,7 +4708,7 @@ class FinoraaxApplication {
     }
 
     async syncFromBackend(force = true) {
-        if (!this.user || !this.user.sessionToken || this.isSyncing) return false;
+        if (!this.user || !this.user.sessionToken || String(this.user.sessionToken).startsWith("token_pending_") || this.isSyncing || this.pendingMutations > 0) return false;
         this.isSyncing = true;
         try {
             if (!force) {
@@ -4179,8 +4817,13 @@ class FinoraaxApplication {
         
         if (this.user && this.user.sessionToken) {
             this.showScreen("app-container");
-            await this.syncFromBackend();
             this.switchTab(this.activeTab);
+            // Sync live cloud data without blocking initial paint on page refresh
+            this.syncFromBackend(true).then(changed => {
+                if (changed && this.pendingMutations === 0) {
+                    this.renderAll();
+                }
+            }).catch(() => {});
         } else if (this.user || this.currentStep >= 4) {
             if (this.currentStep < 4) this.currentStep = 4;
             this.showScreen("auth-screen");
@@ -4248,6 +4891,12 @@ class FinoraaxApplication {
     toggleAuthCard(cardType) {
         document.querySelectorAll(".auth-card").forEach(c => c.classList.remove("active"));
         document.getElementById(`auth-card-${cardType}`).classList.add("active");
+        const tabLogin = document.getElementById("btn-auth-tab-login");
+        const tabRegister = document.getElementById("btn-auth-tab-register");
+        if (tabLogin && tabRegister) {
+            tabLogin.classList.toggle("active", cardType === "login");
+            tabRegister.classList.toggle("active", cardType === "register");
+        }
         db.set("auth_card", cardType);
     }
 
@@ -4331,20 +4980,24 @@ class FinoraaxApplication {
         document.getElementById("inflow-amount").innerText = `₹${this.formatCurrency(inflow)}`;
         document.getElementById("outflow-amount").innerText = `₹${this.formatCurrency(outflow)}`;
 
-        // Subscription Health Meter
-        const health = this.calculateSubscriptionHealth();
-        document.getElementById("health-percentage-text").innerText = `${health}%`;
+        // Spend Efficiency Score (live transaction savings & balance health)
+        const efficiencyScore = this.calculateSpendEfficiency(inflow, outflow);
+        document.getElementById("health-percentage-text").innerText = `${efficiencyScore}%`;
         
         const healthMeterArc = document.getElementById("health-meter-arc");
-        healthMeterArc.setAttribute("stroke-dasharray", `${health}, 100`);
+        healthMeterArc.setAttribute("stroke-dasharray", `${efficiencyScore}, 100`);
         
         const statusText = document.getElementById("health-status-text");
-        if (health >= 80) {
-            statusText.innerText = "Optimal Health";
+        if (efficiencyScore >= 75) {
+            statusText.innerText = "Healthy Cash Flow";
             statusText.className = "health-status-badge text-green font-bold";
             healthMeterArc.setAttribute("stroke", "var(--color-jade-green)");
+        } else if (efficiencyScore >= 50) {
+            statusText.innerText = "Moderate Spend Pressure";
+            statusText.className = "health-status-badge text-gold font-bold";
+            healthMeterArc.setAttribute("stroke", "var(--color-gold-primary)");
         } else {
-            statusText.innerText = "Leaky Channels Detected";
+            statusText.innerText = "High Outflow Alert";
             statusText.className = "health-status-badge text-red font-bold";
             healthMeterArc.setAttribute("stroke", "var(--color-alert-red)");
         }
@@ -4549,32 +5202,53 @@ class FinoraaxApplication {
         const budgetGrid = document.getElementById("budgets-progress-grid");
         budgetGrid.innerHTML = "";
 
-        const currentBudgets = this.budgets.filter(b => b.monthYear === "2026-06");
+        const currentBudgets = this.budgets
+            .filter(b => b.monthYear === "2026-06")
+            .slice()
+            .sort((a, b) => {
+                const aAll = (a.category || "").toLowerCase() === "all";
+                const bAll = (b.category || "").toLowerCase() === "all";
+                if (aAll !== bAll) return aAll ? -1 : 1;
+                const aPct = a.limitAmount > 0 ? a.spentAmount / a.limitAmount : 0;
+                const bPct = b.limitAmount > 0 ? b.spentAmount / b.limitAmount : 0;
+                return bPct - aPct;
+            });
         
         if (currentBudgets.length === 0) {
             budgetGrid.innerHTML = `<div class="empty-state-msg">No budgets configured for this period.</div>`;
         } else {
             currentBudgets.forEach(b => {
                 const card = document.createElement("div");
+                const isOverall = (b.category || "").toLowerCase() === "all";
                 const pct = b.limitAmount > 0 ? Math.round((b.spentAmount / b.limitAmount) * 100) : 0;
+                const fillPct = pct <= 0 ? 0 : Math.min(100, Math.max(3, pct));
                 const overspent = b.spentAmount > b.limitAmount;
                 card.className = `budget-progress-card ${overspent ? 'overspent' : ''}`;
                 
                 let barClass = "";
-                if (pct >= 100) barClass = "danger";
-                else if (pct >= 85) barClass = "warning";
+                let pillClass = "safe";
+                if (pct >= 100) { barClass = "danger"; pillClass = "danger"; }
+                else if (pct >= 85) { barClass = "warning"; pillClass = "warn"; }
+
+                const remaining = b.limitAmount - b.spentAmount;
+                const statusLabel = overspent
+                    ? `Over by ₹${this.formatCurrency(Math.abs(remaining))}`
+                    : `₹${this.formatCurrency(remaining)} left`;
 
                 card.innerHTML = `
                     <div class="budget-card-header">
-                        <span class="budget-cat-title">${b.category}</span>
-                        <span class="budget-limit-spent font-bold text-warm">₹${b.spentAmount.toFixed(0)} / ₹${b.limitAmount.toFixed(0)}</span>
+                        <span class="budget-cat-title">${isOverall ? 'All (Monthly Cap)' : this.escapeHtml(b.category)}</span>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span class="budget-limit-spent font-bold text-warm">₹${this.formatCurrency(b.spentAmount)} / ₹${this.formatCurrency(b.limitAmount)}</span>
+                            <span class="pct-pill ${pillClass}">${pct}%</span>
+                        </div>
                     </div>
-                    <div class="budget-bar-outer">
-                        <div class="budget-bar-inner ${barClass}" style="width: ${Math.min(100, pct)}%"></div>
+                    <div class="budget-bar-outer" role="progressbar" aria-valuenow="${Math.min(100, pct)}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="budget-bar-inner ${barClass}" style="width: ${fillPct}%"></div>
                     </div>
                     <div class="flex-between font-sm">
                         <span class="text-muted">${pct}% utilized</span>
-                        <span class="${overspent ? 'text-red' : 'text-muted'} font-bold">${overspent ? 'Limit Exceeded' : 'Safe Capacity'}</span>
+                        <span class="${overspent ? 'text-red' : 'text-muted'} font-bold">${statusLabel}</span>
                     </div>
                 `;
                 budgetGrid.appendChild(card);
@@ -4592,20 +5266,22 @@ class FinoraaxApplication {
                 const card = document.createElement("div");
                 card.className = "goal-card";
                 const pct = g.targetAmount > 0 ? Math.round((g.currentAmount / g.targetAmount) * 100) : 0;
+                const fillPct = pct <= 0 ? 0 : Math.min(100, Math.max(3, pct));
+                const pillClass = pct >= 80 ? "safe" : "goal";
 
                 card.innerHTML = `
                     <div class="goal-card-header">
                         <div class="goal-title-box">
-                            <h4>${g.name} ${g.isEmergencyFund ? '<span class="badge badge-gold">Emergency Fund</span>' : ''}</h4>
-                            <p class="text-muted font-sm">Target Date: ${g.targetDate}</p>
+                            <h4 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${this.escapeHtml(g.name)} <span class="pct-pill ${pillClass}">${pct}%</span> ${g.isEmergencyFund ? '<span class="badge badge-gold">Emergency Fund</span>' : ''}</h4>
+                            <p class="text-muted font-sm">Target Date: ${this.escapeHtml(g.targetDate)}</p>
                         </div>
                         <div class="goal-card-actions">
                             <button class="btn btn-secondary btn-sm btn-update-goal" data-id="${g.id}">Update</button>
                             <button class="btn btn-secondary btn-sm btn-delete-goal" data-id="${g.id}">Remove</button>
                         </div>
                     </div>
-                    <div class="goal-bar-outer">
-                        <div class="goal-bar-inner" style="width: ${Math.min(100, pct)}%"></div>
+                    <div class="goal-bar-outer" role="progressbar" aria-valuenow="${Math.min(100, pct)}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="goal-bar-inner" style="width: ${fillPct}%"></div>
                     </div>
                     <div class="goal-stats font-bold font-sm">
                         <span class="text-warm">₹${this.formatCurrency(g.currentAmount)} saved</span>
@@ -4622,7 +5298,76 @@ class FinoraaxApplication {
     renderCalendar() {
         const [year, monthVal] = this.calendarMonth.split("-").map(Number);
         const monthsNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const monthPrefix = this.calendarMonth;
         document.getElementById("calendar-month-year").innerText = `${monthsNames[monthVal - 1]} ${year}`;
+
+        if (!this.selectedCalendarDate || !this.selectedCalendarDate.startsWith(monthPrefix)) {
+            const now = new Date();
+            const todayStrNow = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            if (todayStrNow.startsWith(monthPrefix)) {
+                this.selectedCalendarDate = todayStrNow;
+            } else {
+                const firstEvent = [...this.transactions, ...this.bills.map(b => ({ date: b.dueDate }))]
+                    .map(x => x.date)
+                    .filter(d => d && d.startsWith(monthPrefix))
+                    .sort()[0];
+                this.selectedCalendarDate = firstEvent || `${monthPrefix}-01`;
+            }
+        }
+
+        // Index transactions & bills by YYYY-MM-DD for fast cell lookup
+        const dayMap = {};
+        let monthInflow = 0;
+        let monthOutflow = 0;
+        let monthDueBills = 0;
+
+        this.transactions.forEach(tx => {
+            const dKey = String(tx.date || "").trim().substring(0, 10);
+            if (!dKey) return;
+            if (!dayMap[dKey]) dayMap[dKey] = { txs: [], bills: [], inflow: 0, outflow: 0 };
+            dayMap[dKey].txs.push(tx);
+            const amt = Number(tx.amount || 0);
+            if (tx.type === "INCOME") {
+                dayMap[dKey].inflow += amt;
+                if (dKey.startsWith(monthPrefix)) monthInflow += amt;
+            } else {
+                dayMap[dKey].outflow += amt;
+                if (dKey.startsWith(monthPrefix)) monthOutflow += amt;
+            }
+        });
+
+        this.bills.forEach(bill => {
+            const dKey = String(bill.dueDate || "").trim().substring(0, 10);
+            if (!dKey) return;
+            if (!dayMap[dKey]) dayMap[dKey] = { txs: [], bills: [], inflow: 0, outflow: 0 };
+            dayMap[dKey].bills.push(bill);
+            if (!bill.isPaid && dKey.startsWith(monthPrefix)) {
+                monthDueBills += Number(bill.amount || 0);
+            }
+        });
+
+        const summaryEl = document.getElementById("calendar-month-summary");
+        if (summaryEl) {
+            const net = monthInflow - monthOutflow;
+            summaryEl.innerHTML = `
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Inflow</span>
+                    <span class="calendar-stat-val text-green">+₹${this.formatCurrency(monthInflow)}</span>
+                </div>
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Outflow</span>
+                    <span class="calendar-stat-val text-red">-₹${this.formatCurrency(monthOutflow)}</span>
+                </div>
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Net Flow</span>
+                    <span class="calendar-stat-val ${net >= 0 ? 'text-green' : 'text-red'}">${net >= 0 ? '+' : '-'}₹${this.formatCurrency(Math.abs(net))}</span>
+                </div>
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Bills Due</span>
+                    <span class="calendar-stat-val text-gold">₹${this.formatCurrency(monthDueBills)}</span>
+                </div>
+            `;
+        }
 
         const firstDayIndex = new Date(year, monthVal - 1, 1).getDay();
         const lastDayDate = new Date(year, monthVal, 0).getDate();
@@ -4640,13 +5385,13 @@ class FinoraaxApplication {
             const prevYear = monthVal === 1 ? year - 1 : year;
             const dateStr = `${prevYear}-${String(prevMonth).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
             
-            const cell = this.createCalendarCell(dateNum, dateStr, false, todayStr);
+            const cell = this.createCalendarCell(dateNum, dateStr, false, todayStr, dayMap[dateStr]);
             gridCells.appendChild(cell);
         }
 
         for (let dateNum = 1; dateNum <= lastDayDate; dateNum++) {
             const dateStr = `${year}-${String(monthVal).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
-            const cell = this.createCalendarCell(dateNum, dateStr, true, todayStr);
+            const cell = this.createCalendarCell(dateNum, dateStr, true, todayStr, dayMap[dateStr]);
             gridCells.appendChild(cell);
         }
 
@@ -4657,11 +5402,13 @@ class FinoraaxApplication {
             const nextYear = monthVal === 12 ? year + 1 : year;
             const dateStr = `${nextYear}-${String(nextMonth).padStart(2, '0')}-${String(dateNum).padStart(2, '0')}`;
             
-            const cell = this.createCalendarCell(dateNum, dateStr, false, todayStr);
+            const cell = this.createCalendarCell(dateNum, dateStr, false, todayStr, dayMap[dateStr]);
             gridCells.appendChild(cell);
         }
 
-        // Render Bills
+        this.renderCalendarDayDetail(dayMap[this.selectedCalendarDate]);
+
+        // Render Bills Sidebar (clicking a bill jumps calendar to its due date)
         const billsList = document.getElementById("upcoming-bills-list");
         billsList.innerHTML = "";
 
@@ -4672,76 +5419,425 @@ class FinoraaxApplication {
             sortedBills.forEach(bill => {
                 const card = document.createElement("div");
                 card.className = `bill-item-card ${bill.isPaid ? 'paid' : 'unpaid'}`;
+                const billTitle = (bill.name && bill.name !== "null") ? bill.name : (bill.category || "Scheduled Bill");
                 
                 card.innerHTML = `
-                    <div class="bill-details">
-                        <h4>${bill.name}</h4>
-                        <p>Due: ${bill.dueDate} • Category: ${bill.category}</p>
+                    <div class="bill-details" style="cursor:pointer;" title="Jump to due date on calendar">
+                        <h4>${this.escapeHtml(billTitle)}</h4>
+                        <p>Due: ${this.escapeHtml(bill.dueDate)} • Category: ${this.escapeHtml(bill.category || 'Utilities')}</p>
                     </div>
                     <div class="bill-action-col">
-                        <span class="bill-amount font-bold">₹${bill.amount.toFixed(2)}</span>
+                        <span class="bill-amount font-bold">₹${Number(bill.amount || 0).toFixed(2)}</span>
                         ${!bill.isPaid ? `<button class="btn btn-primary btn-sm btn-pay-bill" data-id="${bill.id}">Pay Bill</button>` : `<span class="badge badge-gold">Paid</span>`}
                     </div>
                 `;
+                card.querySelector(".bill-details").onclick = () => {
+                    if (bill.dueDate && bill.dueDate.length >= 7) {
+                        const normalized = String(bill.dueDate).trim().substring(0, 10);
+                        this.calendarMonth = normalized.substring(0, 7);
+                        this.selectedCalendarDate = normalized;
+                        this.renderCalendar();
+                        this.openCalendarDayModal(normalized);
+                    }
+                };
                 billsList.appendChild(card);
             });
         }
     }
 
-    createCalendarCell(dayNum, dateStr, isActiveMonth, todayStr) {
+    createCalendarCell(dayNum, dateStr, isActiveMonth, todayStr, dayData) {
         const cell = document.createElement("div");
-        cell.className = `calendar-grid-cell ${isActiveMonth ? 'active-month' : ''} ${dateStr === todayStr ? 'today' : ''}`;
-        cell.innerHTML = `<span>${dayNum}</span>`;
+        const hasIncome = dayData && dayData.inflow > 0;
+        const hasOutflow = dayData && dayData.outflow > 0;
+        const hasBill = dayData && dayData.bills.length > 0;
+        const isSelected = dateStr === this.selectedCalendarDate;
+
+        cell.className = [
+            "calendar-grid-cell",
+            isActiveMonth ? "active-month" : "",
+            dateStr === todayStr ? "today" : "",
+            isSelected ? "selected" : "",
+            hasIncome ? "has-income" : "",
+            hasOutflow ? "has-outflow" : "",
+            hasBill ? "has-bill" : ""
+        ].filter(Boolean).join(" ");
+
+        let amtHtml = "";
+        if (hasIncome && !hasOutflow) {
+            amtHtml = `<span class="calendar-cell-amt text-green">+₹${this.formatCompactCurrency(dayData.inflow)}</span>`;
+        } else if (hasOutflow && !hasIncome) {
+            amtHtml = `<span class="calendar-cell-amt text-red">-₹${this.formatCompactCurrency(dayData.outflow)}</span>`;
+        } else if (hasIncome && hasOutflow) {
+            const net = dayData.inflow - dayData.outflow;
+            amtHtml = `<span class="calendar-cell-amt ${net >= 0 ? 'text-green' : 'text-red'}">${net >= 0 ? '+' : '-'}₹${this.formatCompactCurrency(Math.abs(net))}</span>`;
+        } else if (hasBill) {
+            const billAmt = dayData.bills.reduce((s, b) => s + Number(b.amount || 0), 0);
+            amtHtml = `<span class="calendar-cell-amt text-gold">Bill ₹${this.formatCompactCurrency(billAmt)}</span>`;
+        }
+
+        const dotsHtml = [
+            hasIncome ? '<span class="dot-indicator inflow" title="Income"></span>' : '',
+            hasOutflow ? '<span class="dot-indicator outflow" title="Expense"></span>' : '',
+            hasBill ? '<span class="dot-indicator bill" title="Bill Due"></span>' : ''
+        ].join("");
+
+        cell.innerHTML = `
+            <span class="calendar-day-num">${dayNum}</span>
+            ${amtHtml}
+            <div class="calendar-dots">${dotsHtml}</div>
+        `;
+
+        cell.onclick = () => {
+            this.selectedCalendarDate = dateStr;
+            if (!isActiveMonth) {
+                this.calendarMonth = dateStr.substring(0, 7);
+            }
+            this.renderCalendar();
+            this.openCalendarDayModal(dateStr);
+        };
         return cell;
     }
 
+    formatCompactCurrency(val) {
+        const n = Number(val || 0);
+        if (n >= 100000) return `${(n / 100000).toFixed(1)}L`;
+        if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+        return Math.round(n).toString();
+    }
+
+    getCalendarDayData(dateStr) {
+        const target = String(dateStr || "").trim().substring(0, 10);
+        const txs = this.transactions.filter(tx => String(tx.date || "").trim().substring(0, 10) === target);
+        const bills = this.bills.filter(b => String(b.dueDate || "").trim().substring(0, 10) === target);
+        const inflow = txs.filter(t => t.type === "INCOME").reduce((s, t) => s + Number(t.amount || 0), 0);
+        const outflow = txs.filter(t => t.type !== "INCOME").reduce((s, t) => s + Number(t.amount || 0), 0);
+        return { txs, bills, inflow, outflow };
+    }
+
+    formatReadableCalendarDate(dateStr) {
+        const parsed = new Date(`${dateStr}T00:00:00`);
+        return isNaN(parsed.getTime())
+            ? dateStr
+            : parsed.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+
+    buildDayActivityListHtml(dayData) {
+        const txs = dayData ? dayData.txs : [];
+        const bills = dayData ? dayData.bills : [];
+
+        if (txs.length === 0 && bills.length === 0) {
+            return `<div class="empty-state-msg font-sm">No transactions or bills scheduled on this day.</div>`;
+        }
+
+        const billsHtml = bills.map(b => {
+            const billTitle = (b.name && b.name !== "null") ? b.name : (b.category || "Scheduled Bill");
+            return `
+                <div class="day-tx-row" style="border-left:3px solid var(--color-gold-primary);">
+                    <div>
+                        <strong class="text-warm">${this.escapeHtml(billTitle)} (Bill Due)</strong>
+                        <div class="font-sm text-muted">Category: ${this.escapeHtml(b.category || "Utilities")}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <span class="font-bold text-gold">₹${this.formatCurrency(b.amount)}</span>
+                        ${!b.isPaid
+                            ? `<button class="btn btn-primary btn-sm btn-day-pay-bill" data-id="${b.id}">Pay</button>`
+                            : `<span class="badge badge-gold">Paid</span>`}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        const txHtml = txs.map(tx => {
+            const cat = this.resolveTransactionCategory(tx.note, tx.category);
+            const isIncome = tx.type === "INCOME";
+            return `
+                <div class="day-tx-row">
+                    <div>
+                        <strong class="text-warm">${this.escapeHtml(tx.note || cat)}</strong>
+                        <div class="font-sm text-muted">${this.escapeHtml(cat)} • ${isIncome ? "Income" : "Expense"}</div>
+                    </div>
+                    <span class="font-bold ${isIncome ? 'text-green' : 'text-red'}">${isIncome ? '+' : '-'}₹${this.formatCurrency(tx.amount)}</span>
+                </div>
+            `;
+        }).join("");
+
+        return `${billsHtml}${txHtml}`;
+    }
+
+    bindDayPayHandlers(containerEl, onPaidCallback) {
+        containerEl.querySelectorAll(".btn-day-pay-bill").forEach(btn => {
+            btn.onclick = () => {
+                const billId = btn.getAttribute("data-id");
+                if (confirm("Confirm payment of this bill?")) {
+                    this.payBill(billId);
+                    if (onPaidCallback) onPaidCallback();
+                }
+            };
+        });
+    }
+
+    openCalendarDayModal(dateStr) {
+        const modal = document.getElementById("modal-calendar-day");
+        const titleEl = document.getElementById("calendar-day-modal-title");
+        const bodyEl = document.getElementById("calendar-day-modal-body");
+        const quickAddBtn = document.getElementById("btn-modal-day-quick-add");
+        if (!modal || !titleEl || !bodyEl) return;
+
+        const dayData = this.getCalendarDayData(dateStr);
+        const net = dayData.inflow - dayData.outflow;
+        titleEl.innerText = `Transactions • ${this.formatReadableCalendarDate(dateStr)}`;
+
+        bodyEl.innerHTML = `
+            <div class="calendar-summary-strip" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Inflow</span>
+                    <span class="calendar-stat-val text-green">+₹${this.formatCurrency(dayData.inflow)}</span>
+                </div>
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Outflow</span>
+                    <span class="calendar-stat-val text-red">-₹${this.formatCurrency(dayData.outflow)}</span>
+                </div>
+                <div class="calendar-stat-pill">
+                    <span class="calendar-stat-label">Net</span>
+                    <span class="calendar-stat-val ${net >= 0 ? 'text-green' : 'text-red'}">${net >= 0 ? '+' : '-'}₹${this.formatCurrency(Math.abs(net))}</span>
+                </div>
+            </div>
+            <div class="day-tx-list">${this.buildDayActivityListHtml(dayData)}</div>
+        `;
+
+        this.bindDayPayHandlers(bodyEl, () => this.openCalendarDayModal(dateStr));
+
+        if (quickAddBtn) {
+            quickAddBtn.onclick = () => {
+                modal.classList.remove("active");
+                const addBtn = document.getElementById("btn-quick-add-tx");
+                if (addBtn) addBtn.click();
+                const dateInput = document.getElementById("tx-date");
+                if (dateInput) dateInput.value = dateStr;
+            };
+        }
+
+        modal.onclick = (e) => {
+            if (e.target === modal) modal.classList.remove("active");
+        };
+        modal.classList.add("active");
+    }
+
+    renderCalendarDayDetail(dayData) {
+        const box = document.getElementById("calendar-day-detail");
+        if (!box) return;
+
+        const dateStr = this.selectedCalendarDate || `${this.calendarMonth}-01`;
+        const readableDate = this.formatReadableCalendarDate(dateStr);
+
+        const inflow = dayData ? dayData.inflow : 0;
+        const outflow = dayData ? dayData.outflow : 0;
+        const txs = dayData ? dayData.txs : [];
+        const bills = dayData ? dayData.bills : [];
+
+        box.innerHTML = `
+            <div class="flex-between" style="flex-wrap:wrap;gap:10px;">
+                <div>
+                    <h4 class="text-warm font-bold">Cash Flow for ${this.escapeHtml(readableDate)}</h4>
+                    <p class="font-sm text-muted">
+                        In: <strong class="text-green">+₹${this.formatCurrency(inflow)}</strong> •
+                        Out: <strong class="text-red">-₹${this.formatCurrency(outflow)}</strong> •
+                        ${txs.length} tx, ${bills.length} bill(s)
+                    </p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btn-day-quick-add">+ Log on Date</button>
+            </div>
+            <div class="day-tx-list">${this.buildDayActivityListHtml(dayData)}</div>
+        `;
+
+        const quickAddBtn = document.getElementById("btn-day-quick-add");
+        if (quickAddBtn) {
+            quickAddBtn.onclick = () => {
+                const addBtn = document.getElementById("btn-quick-add-tx");
+                if (addBtn) addBtn.click();
+                const dateInput = document.getElementById("tx-date");
+                if (dateInput) dateInput.value = dateStr;
+            };
+        }
+
+        this.bindDayPayHandlers(box);
+    }
+
+    calculateSpendEfficiency(inflow, outflow) {
+        if (inflow <= 0 && outflow <= 0) return 100;
+        if (inflow <= 0) return 30;
+        const savingsRatio = (inflow - outflow) / inflow;
+        return Math.max(15, Math.min(100, Math.round(50 + savingsRatio * 50)));
+    }
+
     renderLeakDetector() {
-        const health = this.calculateSubscriptionHealth();
-        document.getElementById("leak-score-value").innerText = health;
-        document.getElementById("leak-score-percentage").innerText = `${health}%`;
-        document.getElementById("leak-score-meter-arc").setAttribute("stroke-dasharray", `${health}, 100`);
+        const inflow = this.transactions.filter(t => t.type === "INCOME").reduce((s, t) => s + Number(t.amount || 0), 0);
+        const expenses = this.transactions.filter(t => t.type === "EXPENSE");
+        const outflow = expenses.reduce((s, t) => s + Number(t.amount || 0), 0);
+        const score = this.calculateSpendEfficiency(inflow, outflow);
 
-        const listContainer = document.getElementById("subscriptions-list-container");
-        listContainer.innerHTML = "";
+        const valEl = document.getElementById("leak-score-value");
+        const pctEl = document.getElementById("leak-score-percentage");
+        const arcEl = document.getElementById("leak-score-meter-arc");
+        const subEl = document.getElementById("insights-score-subtitle");
+        const avgPill = document.getElementById("insights-avg-tx-pill");
 
-        if (this.subscriptions.length === 0) {
-            listContainer.innerHTML = `<div class="empty-state-msg">No registered subscriptions found.</div>`;
-        } else {
-            this.subscriptions.forEach(sub => {
-                const card = document.createElement("div");
-                const isLeaking = sub.status === "Active" && sub.isForgotten;
-                const isCancelled = sub.status === "Cancelled";
-                
-                card.className = `sub-card ${isLeaking ? 'leaking' : ''} ${isCancelled ? 'cancelled' : ''}`;
-                
-                card.innerHTML = `
-                    <div class="sub-info-col">
-                        <div class="sub-title-row">
-                            <h4>${sub.name}</h4>
-                            ${isLeaking ? '<span class="leak-badge">Forgotten Leak</span>' : ''}
-                            ${isCancelled ? '<span class="badge">Decommissioned</span>' : ''}
-                        </div>
-                        <p class="leak-meta-desc">Cycle: ${sub.billingCycle} Renewal • Next renewal: ${sub.nextRenewalDate}</p>
-                        ${isLeaking ? `<p class="leak-meta-desc text-red font-bold">Risk Warning: ${sub.leakReason}</p>` : ''}
-                        <div class="leak-suggestion-box">
-                            💡 Optimization suggestion: ${sub.optimizationSuggestion}
-                        </div>
-                    </div>
-                    <div class="sub-action-col">
-                        <span class="sub-cost-text">₹${sub.cost.toFixed(2)}</span>
-                        ${sub.status === "Active" ? `
-                            <div class="sub-buttons-row">
-                                ${sub.isForgotten ? `<button class="btn btn-secondary btn-sm btn-keep-sub" data-id="${sub.id}">Keep Plan</button>` : ''}
-                                <button class="btn btn-primary btn-sm btn-cancel-sub" data-id="${sub.id}">Cancel Plan</button>
+        if (valEl) valEl.innerText = score;
+        if (pctEl) pctEl.innerText = `${score}%`;
+        if (arcEl) {
+            arcEl.setAttribute("stroke-dasharray", `${score}, 100`);
+            arcEl.setAttribute("stroke", score >= 75 ? "var(--color-jade-green)" : (score >= 50 ? "#F59E0B" : "var(--color-alert-red)"));
+        }
+        const savingsRate = inflow > 0 ? Math.round(((inflow - outflow) / inflow) * 100) : 0;
+        if (subEl) {
+            subEl.innerText = inflow > 0
+                ? `Savings Rate: ${savingsRate}% • Net Cash Flow: ₹${this.formatCurrency(inflow - outflow)}`
+                : "Log income & expense transactions to compute live cash-flow health.";
+        }
+        const avgExpense = expenses.length > 0 ? (outflow / expenses.length) : 0;
+        if (avgPill) avgPill.innerText = `Avg ₹${avgExpense.toFixed(0)}/tx`;
+
+        // Category concentration chart
+        const catBox = document.getElementById("insights-category-chart");
+        const catTotals = {};
+        const catCounts = {};
+        expenses.forEach(t => {
+            const cat = this.resolveTransactionCategory(t.note, t.category);
+            catTotals[cat] = (catTotals[cat] || 0) + Number(t.amount || 0);
+            catCounts[cat] = (catCounts[cat] || 0) + 1;
+        });
+        const ranked = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+        if (catBox) {
+            if (ranked.length === 0 || outflow <= 0) {
+                catBox.innerHTML = `<div class="empty-state-msg font-sm">Add expense records to unlock category insights.</div>`;
+            } else {
+                const maxCat = Math.max(1, ranked[0][1]);
+                const rows = ranked.slice(0, 5).map(([cat, amt]) => {
+                    const share = Math.round((amt / outflow) * 100);
+                    const w = Math.round((amt / maxCat) * 100);
+                    const meta = this.getCategoryMeta(cat);
+                    return `
+                        <div class="bar-compare-row">
+                            <div class="bar-compare-meta">
+                                <span class="text-warm font-bold">${this.escapeHtml(cat)} <small class="text-muted">(${catCounts[cat]} tx)</small></span>
+                                <span class="chart-legend-right">₹${amt.toFixed(0)} (${share}%)</span>
                             </div>
-                        ` : ''}
-                    </div>
-                `;
-                listContainer.appendChild(card);
+                            <div class="bar-compare-track">
+                                <div class="bar-compare-fill" style="width:${w}%;background:${meta.color};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+                catBox.innerHTML = `<div class="bar-compare-list">${rows}</div>`;
+            }
+        }
+
+        // Personalized Recommendations derived from live transactions & budgets
+        const recContainer = document.getElementById("insights-recommendations-list");
+        if (!recContainer) return;
+        recContainer.innerHTML = "";
+
+        const recs = [];
+        if (this.transactions.length === 0) {
+            recs.push({
+                title: "Start Tracking Your Cash Flow",
+                tag: "Getting Started",
+                tagClass: "badge badge-gold",
+                detail: "Log a salary inflow or paste statement rows in Ledger so Finoraax can generate personalized spending recommendations.",
+                impact: "Unlock Insights"
+            });
+        } else {
+            if (inflow > 0 && savingsRate >= 25) {
+                const boostAmt = Math.max(500, Math.round((inflow - outflow) * 0.2));
+                recs.push({
+                    title: "Strong Surplus Detected — Automate Goal Transfer",
+                    tag: "Opportunity",
+                    tagClass: "badge badge-gold",
+                    detail: `You saved ${savingsRate}% of income (₹${this.formatCurrency(inflow - outflow)}). Routing ₹${this.formatCurrency(boostAmt)} into your Emergency Reserve or SIP accelerates wealth compounding.`,
+                    impact: `+₹${boostAmt}/mo to Savings`
+                });
+            } else if (inflow > 0 && savingsRate < 20) {
+                const targetCut = Math.max(100, Math.round(inflow * 0.20 - (inflow - outflow)));
+                recs.push({
+                    title: "Savings Rate Below 20% Benchmark",
+                    tag: "Priority Action",
+                    tagClass: "leak-badge",
+                    detail: `Your current savings rate is ${savingsRate}%. Trimming discretionary outflows by ₹${this.formatCurrency(targetCut)} brings you back to a healthy 20% cushion.`,
+                    impact: `Target -₹${targetCut}/mo`
+                });
+            }
+
+            if (ranked.length > 0 && outflow > 0) {
+                const [topCat, topAmt] = ranked[0];
+                const topShare = Math.round((topAmt / outflow) * 100);
+                if (topShare >= 30) {
+                    const trim15 = Math.round(topAmt * 0.15);
+                    recs.push({
+                        title: `High Spend Concentration in ${topCat} (${topShare}%)`,
+                        tag: "Optimization",
+                        tagClass: "leak-badge",
+                        detail: `${topCat} leads your spending at ₹${this.formatCurrency(topAmt)}. Reducing ${topCat} by 15% frees ₹${this.formatCurrency(trim15)} per cycle (₹${this.formatCurrency(trim15 * 12)}/yr).`,
+                        impact: `Save ₹${trim15 * 12}/yr`
+                    });
+                }
+            }
+
+            // Detect frequent category bursts (>= 3 transactions in same category)
+            const burstCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+            if (burstCat && burstCat[1] >= 3) {
+                const bName = burstCat[0];
+                const bAmt = catTotals[bName] || 0;
+                recs.push({
+                    title: `Frequent ${bName} Activity (${burstCat[1]} transactions)`,
+                    tag: "Pattern",
+                    tagClass: "analytics-pill neutral",
+                    detail: `Multiple smaller ${bName} charges totaled ₹${this.formatCurrency(bAmt)}. Setting a weekly cap for ${bName} keeps cumulative drift predictable.`,
+                    impact: `${burstCat[1]} charges tracked`
+                });
+            }
+
+            // Budget risk recommendation
+            const riskyBudgets = (this.budgets || []).filter(b => b.category !== "All" && b.limitAmount > 0 && (b.spentAmount / b.limitAmount) >= 0.85);
+            riskyBudgets.forEach(b => {
+                const usedPct = Math.round((b.spentAmount / b.limitAmount) * 100);
+                recs.push({
+                    title: `${b.category} Budget at ${usedPct}% Capacity`,
+                    tag: b.spentAmount > b.limitAmount ? "Overspent" : "Near Cap",
+                    tagClass: "leak-badge",
+                    detail: `Spent ₹${this.formatCurrency(b.spentAmount)} of ₹${this.formatCurrency(b.limitAmount)} limit. Pause non-essential ${b.category} purchases until next cycle.`,
+                    impact: `${usedPct}% utilized`
+                });
             });
         }
 
-        this.renderLeakBurnChart();
+        if (recs.length === 0) {
+            recs.push({
+                title: "Balanced Transaction Allocation",
+                tag: "Healthy",
+                tagClass: "badge badge-gold",
+                detail: "Your expense categories and budget caps are well distributed across recent transactions.",
+                impact: "On Track"
+            });
+        }
+
+        recs.forEach(rec => {
+            const card = document.createElement("div");
+            card.className = "sub-card";
+            card.innerHTML = `
+                <div class="sub-info-col">
+                    <div class="sub-title-row">
+                        <h4>${this.escapeHtml(rec.title)}</h4>
+                        <span class="${rec.tagClass}">${this.escapeHtml(rec.tag)}</span>
+                    </div>
+                    <p class="leak-meta-desc" style="margin-top:6px;">${this.escapeHtml(rec.detail)}</p>
+                </div>
+                <div class="sub-action-col">
+                    <span class="sub-cost-text" style="color:var(--color-emerald-accent);font-size:0.95rem;">${this.escapeHtml(rec.impact)}</span>
+                </div>
+            `;
+            recContainer.appendChild(card);
+        });
     }
 
     renderAdvisor() {
@@ -4849,8 +5945,7 @@ class FinoraaxApplication {
     // --- INTERACTIVE OPERATIONS ---
     async registerProfile(name, email, pin) {
         try {
-            const hash = await hashPin(pin);
-            const androidHash = await hashPinAndroid(pin);
+            const [hash, androidHash] = await Promise.all([hashPin(pin), hashPinAndroid(pin)]);
             const resp = await this.apiCall("/api/auth/register", "POST", {
                 name,
                 email,
@@ -4862,6 +5957,7 @@ class FinoraaxApplication {
                 name: resp.name,
                 email: resp.email,
                 pinHash: hash,
+                androidHash,
                 biometricEnabled: true,
                 privacyOnboarded: true,
                 leakDetectorOnboarded: true,
@@ -4869,24 +5965,81 @@ class FinoraaxApplication {
                 sessionToken: resp.sessionToken,
                 lastLoginTimestamp: Date.now()
             };
+            this.cacheAuthCredential(this.user, hash, androidHash);
             db.set("user", this.user);
             this.showScreen("app-container");
             this.switchTab(0);
             this.renderAll();
 
             // Background sync
-            this.seedDefaultsToBackend().then(() => this.syncFromBackend()).then(() => this.renderAll()).catch(() => {});
+            this.seedDefaultsToBackend().then(() => this.syncFromBackend(true)).then(() => this.renderAll()).catch(() => {});
         } catch (e) {
             document.getElementById("register-error").innerText = e.message || "Registration failed.";
         }
     }
 
     async loginVault(email, pin) {
-        const hash = await hashPin(pin);
-        const androidHash = await hashPinAndroid(pin);
+        const trimmedEmail = String(email || "").trim();
+        const [hash, androidHash] = await Promise.all([hashPin(pin), hashPinAndroid(pin)]);
+        const cached = this.getCachedAuthCredential(trimmedEmail);
+
+        // Instant sub-10ms local unlock for verified returning vault accounts on this browser
+        if (cached && (cached.pinHash === hash || (cached.androidHash && cached.androidHash === androidHash))) {
+            this.failedAttempts = 0;
+            this.user = {
+                id: cached.id,
+                name: cached.name,
+                email: cached.email,
+                pinHash: hash,
+                androidHash,
+                biometricEnabled: true,
+                privacyOnboarded: true,
+                leakDetectorOnboarded: true,
+                advisorOnboarded: true,
+                sessionToken: cached.sessionToken || ("token_pending_" + Date.now()),
+                lastLoginTimestamp: Date.now()
+            };
+            db.set("user", this.user);
+            this.showScreen("app-container");
+            this.switchTab(0);
+            this.renderAll();
+
+            // Background token refresh & cloud sync without blocking login UI
+            this._authRefreshPromise = this.apiCall("/api/auth/login", "POST", {
+                email: trimmedEmail,
+                pinHash: hash,
+                altPinHashes: [androidHash, pin]
+            }).then(resp => {
+                if (resp && resp.sessionToken && this.user) {
+                    this.user.id = resp.id;
+                    this.user.name = resp.name;
+                    this.user.email = resp.email;
+                    this.user.sessionToken = resp.sessionToken;
+                    this.cacheAuthCredential(this.user, hash, androidHash);
+                    db.set("user", this.user);
+                    return this.syncFromBackend(true);
+                }
+                return false;
+            }).then(changed => {
+                if (changed && this.pendingMutations === 0) this.renderAll();
+            }).catch(err => {
+                const msg = String(err && err.message ? err.message : "");
+                if (msg.includes("Unauthorized") || msg.includes("Invalid email or PIN") || msg.includes("401")) {
+                    this.removeCachedAuthCredential(trimmedEmail);
+                    this.logout();
+                    const errDiv = document.getElementById("login-error");
+                    if (errDiv) errDiv.innerText = "Credentials changed on another device. Please sign in again.";
+                }
+            }).finally(() => {
+                this._authRefreshPromise = null;
+            });
+            return "";
+        }
+
+        // First-time cold login against backend (already pre-warmed via warmBackend())
         try {
             const resp = await this.apiCall("/api/auth/login", "POST", {
-                email,
+                email: trimmedEmail,
                 pinHash: hash,
                 altPinHashes: [androidHash, pin]
             });
@@ -4896,6 +6049,7 @@ class FinoraaxApplication {
                 name: resp.name,
                 email: resp.email,
                 pinHash: hash,
+                androidHash,
                 biometricEnabled: true,
                 privacyOnboarded: true,
                 leakDetectorOnboarded: true,
@@ -4903,26 +6057,16 @@ class FinoraaxApplication {
                 sessionToken: resp.sessionToken,
                 lastLoginTimestamp: Date.now()
             };
+            this.cacheAuthCredential(this.user, hash, androidHash);
             db.set("user", this.user);
             this.showScreen("app-container");
             this.switchTab(0);
             this.renderAll();
             
             // Asynchronously sync models in background
-            this.syncFromBackend().then(() => this.renderAll()).catch(() => {});
+            this.syncFromBackend(true).then(changed => { if (changed) this.renderAll(); }).catch(() => {});
             return "";
         } catch (e) {
-            if (this.user && email.trim().toLowerCase() === this.user.email.trim().toLowerCase()) {
-                if (hash === this.user.pinHash) {
-                    this.failedAttempts = 0;
-                    this.user.sessionToken = "token_" + Date.now();
-                    db.set("user", this.user);
-                    this.renderAll();
-                    this.showScreen("app-container");
-                    this.switchTab(0);
-                    return "";
-                }
-            }
             this.failedAttempts++;
             this.checkLockout();
             const attemptsLeft = 5 - this.failedAttempts;
@@ -4969,16 +6113,19 @@ class FinoraaxApplication {
     }
 
     async addTransaction(type, category, amount, date, note) {
-        const tx = { type, category, amount, date, note, isRecurring: false, isSmartCategorized: true };
-        try {
-            const resp = await this.apiCall("/api/transactions", "POST", tx);
-            tx.id = resp.id;
-        } catch (err) {
-            console.error("Backend error adding transaction, fallback to local id", err);
-            tx.id = Date.now();
-        }
+        const tx = { id: Date.now(), type, category, amount, date, note, isRecurring: false, isSmartCategorized: true };
         this.transactions.push(tx);
         this.saveModel("transactions");
+
+        const syncCalls = [
+            this.apiCall("/api/transactions", "POST", { type, category, amount, date, note, isRecurring: false, isSmartCategorized: true })
+                .then(resp => {
+                    if (resp && resp.id) {
+                        tx.id = resp.id;
+                        this.saveModel("transactions");
+                    }
+                })
+        ];
 
         const budgetPeriod = date.substring(0, 7);
         if (type === "EXPENSE") {
@@ -4988,13 +6135,9 @@ class FinoraaxApplication {
 
             if (specific) {
                 specific.spentAmount += amount;
-                try {
-                    await this.apiCall(`/api/budgets/${specific.id}`, "PUT", { spentAmount: specific.spentAmount });
-                } catch (err) {
-                    console.error("Failed to update budget on server", err);
-                }
+                syncCalls.push(this.apiCall(`/api/budgets/${specific.id}`, "PUT", { spentAmount: specific.spentAmount }));
                 if (localStorage.getItem("finoraax_alerts_enabled") !== "false" && specific.spentAmount > specific.limitAmount) {
-                    await this.addNotification(
+                    this.addNotification(
                         "Budget Overspend Limit!",
                         `${category} is overspent! Limit: ₹${specific.limitAmount}, Spent: ₹${specific.spentAmount}`,
                         "BUDGET_ALERT"
@@ -5003,13 +6146,9 @@ class FinoraaxApplication {
             }
             if (total) {
                 total.spentAmount += amount;
-                try {
-                    await this.apiCall(`/api/budgets/${total.id}`, "PUT", { spentAmount: total.spentAmount });
-                } catch (err) {
-                    console.error("Failed to update budget on server", err);
-                }
+                syncCalls.push(this.apiCall(`/api/budgets/${total.id}`, "PUT", { spentAmount: total.spentAmount }));
                 if (localStorage.getItem("finoraax_alerts_enabled") !== "false" && total.spentAmount > total.limitAmount) {
-                    await this.addNotification(
+                    this.addNotification(
                         "Total Budget Cap Exceeded!",
                         `Your total expenditures for ${budgetPeriod} have exceeded the primary budget cap.`,
                         "BUDGET_ALERT"
@@ -5019,7 +6158,7 @@ class FinoraaxApplication {
             this.saveModel("budgets");
         } else {
             if (localStorage.getItem("finoraax_alerts_enabled") !== "false" && amount > 1000) {
-                await this.addNotification(
+                this.addNotification(
                     "High Cash Flow Peak!",
                     `Captured surplus income of ₹${amount}. Finoraax Advisor recommends routing 15% directly into your custom emergency goal.`,
                     "FRAUD_ALERT"
@@ -5027,47 +6166,41 @@ class FinoraaxApplication {
             }
         }
 
+        // Instant optimistic UI render
         this.renderAll();
+
+        // Sync transaction & budget writes concurrently in background
+        this.runMutation(() => Promise.all(syncCalls));
     }
 
     async deleteTransaction(id) {
         const idx = this.transactions.findIndex(t => t.id == id);
-        if (idx !== -1) {
-            const tx = this.transactions[idx];
-            try {
-                await this.apiCall(`/api/transactions/${id}`, "DELETE");
-            } catch (err) {
-                console.error("Failed to delete transaction on server", err);
-            }
-            this.transactions.splice(idx, 1);
-            this.saveModel("transactions");
+        if (idx === -1) return;
+        const tx = this.transactions[idx];
+        this.transactions.splice(idx, 1);
+        this.saveModel("transactions");
 
-            const budgetPeriod = tx.date.substring(0, 7);
-            if (tx.type === "EXPENSE") {
-                const budgets = this.budgets.filter(b => b.monthYear === budgetPeriod);
-                const specific = budgets.find(b => b.category.toLowerCase() === tx.category.toLowerCase());
-                const total = budgets.find(b => b.category === "All");
+        const syncCalls = [this.apiCall(`/api/transactions/${id}`, "DELETE")];
 
-                if (specific) {
-                    specific.spentAmount = Math.max(0, specific.spentAmount - tx.amount);
-                    try {
-                        await this.apiCall(`/api/budgets/${specific.id}`, "PUT", { spentAmount: specific.spentAmount });
-                    } catch (err) {
-                        console.error("Failed to update budget on server", err);
-                    }
-                }
-                if (total) {
-                    total.spentAmount = Math.max(0, total.spentAmount - tx.amount);
-                    try {
-                        await this.apiCall(`/api/budgets/${total.id}`, "PUT", { spentAmount: total.spentAmount });
-                    } catch (err) {
-                        console.error("Failed to update budget on server", err);
-                    }
-                }
-                this.saveModel("budgets");
+        const budgetPeriod = String(tx.date || "").substring(0, 7);
+        if (tx.type === "EXPENSE") {
+            const budgets = this.budgets.filter(b => b.monthYear === budgetPeriod);
+            const specific = budgets.find(b => b.category.toLowerCase() === (tx.category || "").toLowerCase());
+            const total = budgets.find(b => b.category === "All");
+
+            if (specific) {
+                specific.spentAmount = Math.max(0, specific.spentAmount - tx.amount);
+                syncCalls.push(this.apiCall(`/api/budgets/${specific.id}`, "PUT", { spentAmount: specific.spentAmount }));
             }
-            this.renderAll();
+            if (total) {
+                total.spentAmount = Math.max(0, total.spentAmount - tx.amount);
+                syncCalls.push(this.apiCall(`/api/budgets/${total.id}`, "PUT", { spentAmount: total.spentAmount }));
+            }
+            this.saveModel("budgets");
         }
+
+        this.renderAll();
+        this.runMutation(() => Promise.all(syncCalls));
     }
 
     async addSavingsGoal(name, targetAmount, currentAmount, targetDate, isEmergencyFund) {
@@ -5076,207 +6209,177 @@ class FinoraaxApplication {
                 if (g.isEmergencyFund) g.isEmergencyFund = false;
             });
         }
-        const tempId = Date.now();
-        const goal = { id: tempId, name, targetAmount, currentAmount, targetDate, isEmergencyFund: Boolean(isEmergencyFund) };
+        const goal = { id: Date.now(), name, targetAmount, currentAmount, targetDate, isEmergencyFund: Boolean(isEmergencyFund) };
         this.savingsGoals.push(goal);
         this.saveModel("goals");
         this.renderAll();
 
-        try {
+        this.runMutation(async () => {
             const payload = { name, targetAmount, currentAmount, targetDate, isEmergencyFund: isEmergencyFund ? 1 : 0 };
             const resp = await this.apiCall("/api/savings-goals", "POST", payload);
-            goal.id = resp.id;
-        } catch (err) {
-            console.error("Failed to add savings goal on server", err);
-        }
+            if (resp && resp.id) {
+                goal.id = resp.id;
+                this.saveModel("goals");
+            }
+        });
     }
 
     async updateSavingsGoal(id, currentAmount) {
         const goal = this.savingsGoals.find(g => g.id == id);
-        if (goal) {
-            try {
-                await this.apiCall(`/api/savings-goals/${id}`, "PUT", { currentAmount });
-            } catch (err) {
-                console.error("Failed to update savings goal on server", err);
-            }
-            goal.currentAmount = currentAmount;
-            this.saveModel("goals");
-            this.renderAll();
-        }
+        if (!goal) return;
+        goal.currentAmount = currentAmount;
+        this.saveModel("goals");
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/savings-goals/${id}`, "PUT", { currentAmount }));
     }
 
     async deleteSavingsGoal(id) {
         const idx = this.savingsGoals.findIndex(g => g.id == id);
-        if (idx !== -1) {
-            try {
-                await this.apiCall(`/api/savings-goals/${id}`, "DELETE");
-            } catch (err) {
-                console.error("Failed to delete savings goal on server", err);
-            }
-            this.savingsGoals.splice(idx, 1);
-            this.saveModel("goals");
-            this.renderAll();
-        }
+        if (idx === -1) return;
+        this.savingsGoals.splice(idx, 1);
+        this.saveModel("goals");
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/savings-goals/${id}`, "DELETE"));
     }
 
     async addBill(name, amount, dueDate, category) {
-        const bill = { name, amount, dueDate, isPaid: 0, category };
-        try {
-            const resp = await this.apiCall("/api/bills", "POST", bill);
-            bill.id = resp.id;
-        } catch (err) {
-            console.error("Failed to add bill on server", err);
-            bill.id = Date.now();
-        }
-        bill.isPaid = false;
+        const bill = { id: Date.now(), name, amount, dueDate, isPaid: false, category };
         this.bills.push(bill);
         this.saveModel("bills");
         this.renderAll();
+
+        this.runMutation(async () => {
+            const resp = await this.apiCall("/api/bills", "POST", { name, amount, dueDate, isPaid: 0, category });
+            if (resp && resp.id) {
+                bill.id = resp.id;
+                this.saveModel("bills");
+            }
+        });
     }
 
     async payBill(id) {
         const bill = this.bills.find(b => b.id == id);
-        if (bill) {
-            try {
-                await this.apiCall(`/api/bills/${id}`, "PUT", { isPaid: 1 });
-            } catch (err) {
-                console.error("Failed to update bill on server", err);
-            }
-            bill.isPaid = true;
-            this.saveModel("bills");
-            
-            const todayStr = new Date().toISOString().substring(0, 10);
-            await this.addTransaction("EXPENSE", bill.category, bill.amount, todayStr, `Paid bill: ${bill.name}`);
-        }
+        if (!bill) return;
+        bill.isPaid = true;
+        this.saveModel("bills");
+
+        const billTitle = (bill.name && bill.name !== "null") ? bill.name : (bill.category || "Bill");
+        const todayStr = new Date().toISOString().substring(0, 10);
+        this.runMutation(() => this.apiCall(`/api/bills/${id}`, "PUT", { isPaid: 1 }));
+        this.addTransaction("EXPENSE", bill.category || "Utilities", bill.amount, todayStr, `Paid bill: ${billTitle}`);
     }
 
     async cancelSubscription(id) {
         const sub = this.subscriptions.find(s => s.id == id);
-        if (sub) {
-            try {
-                await this.apiCall(`/api/subscriptions/${id}`, "PUT", { isForgotten: 0, status: "Cancelled" });
-            } catch (err) {
-                console.error("Failed to update subscription on server", err);
-            }
-            sub.isForgotten = false;
-            sub.status = "Cancelled";
-            this.saveModel("subscriptions");
-            
-            await this.addNotification(
-                "Subscription Decommissioned",
-                `Successfully cancelled ${sub.name}. Saving ₹${sub.cost} per month.`,
-                "LEAK_ALERT"
-            );
-            this.renderAll();
-        }
+        if (!sub) return;
+        sub.isForgotten = false;
+        sub.status = "Cancelled";
+        this.saveModel("subscriptions");
+        this.addNotification(
+            "Subscription Decommissioned",
+            `Successfully cancelled ${sub.name}. Saving ₹${sub.cost} per month.`,
+            "LEAK_ALERT"
+        );
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/subscriptions/${id}`, "PUT", { isForgotten: 0, status: "Cancelled" }));
     }
 
     async keepSubscription(id) {
         const sub = this.subscriptions.find(s => s.id == id);
-        if (sub) {
-            try {
-                await this.apiCall(`/api/subscriptions/${id}`, "PUT", { isForgotten: 0, status: "Active" });
-            } catch (err) {
-                console.error("Failed to update subscription on server", err);
-            }
-            sub.isForgotten = false;
-            sub.status = "Active";
-            this.saveModel("subscriptions");
-            this.renderAll();
-        }
+        if (!sub) return;
+        sub.isForgotten = false;
+        sub.status = "Active";
+        this.saveModel("subscriptions");
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/subscriptions/${id}`, "PUT", { isForgotten: 0, status: "Active" }));
     }
 
     async addSubscription(name, cost, billingCycle, nextRenewalDate, isForgotten, leakReason) {
         const scoreImpact = isForgotten ? 20 : 0;
         const sub = {
+            id: Date.now(),
             name,
             cost,
             billingCycle,
             nextRenewalDate,
-            isForgotten: isForgotten ? 1 : 0,
+            isForgotten: Boolean(isForgotten),
             status: "Active",
             leakReason,
             scoreImpact,
             optimizationSuggestion: "Cancel immediately if not utilized."
         };
-        try {
-            const resp = await this.apiCall("/api/subscriptions", "POST", sub);
-            sub.id = resp.id;
-        } catch (err) {
-            console.error("Failed to add subscription on server", err);
-            sub.id = Date.now();
-        }
-        sub.isForgotten = Boolean(sub.isForgotten);
         this.subscriptions.push(sub);
         this.saveModel("subscriptions");
         this.renderAll();
+
+        this.runMutation(async () => {
+            const resp = await this.apiCall("/api/subscriptions", "POST", {
+                name, cost, billingCycle, nextRenewalDate,
+                isForgotten: isForgotten ? 1 : 0, status: "Active",
+                leakReason, scoreImpact, optimizationSuggestion: sub.optimizationSuggestion
+            });
+            if (resp && resp.id) {
+                sub.id = resp.id;
+                this.saveModel("subscriptions");
+            }
+        });
     }
 
     async addInvestment(name, type, initialAmount, currentAmount, units) {
         const purchaseDate = new Date().toISOString().substring(0, 10);
-        const item = { name, type, initialAmount, currentAmount, units, purchaseDate };
-        try {
-            const resp = await this.apiCall("/api/investments", "POST", item);
-            item.id = resp.id;
-        } catch (err) {
-            console.error("Failed to add investment on server", err);
-            item.id = Date.now();
-        }
+        const item = { id: Date.now(), name, type, initialAmount, currentAmount, units, purchaseDate };
         this.investments.push(item);
         this.saveModel("investments");
         this.renderAll();
+
+        this.runMutation(async () => {
+            const resp = await this.apiCall("/api/investments", "POST", { name, type, initialAmount, currentAmount, units, purchaseDate });
+            if (resp && resp.id) {
+                item.id = resp.id;
+                this.saveModel("investments");
+            }
+        });
     }
 
     async updateInvestmentValue(id, currentAmount) {
         const item = this.investments.find(i => i.id == id);
-        if (item) {
-            try {
-                await this.apiCall(`/api/investments/${id}`, "PUT", { currentAmount });
-            } catch (err) {
-                console.error("Failed to update investment on server", err);
-            }
-            item.currentAmount = currentAmount;
-            this.saveModel("investments");
-            this.renderAll();
-        }
+        if (!item) return;
+        item.currentAmount = currentAmount;
+        this.saveModel("investments");
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/investments/${id}`, "PUT", { currentAmount }));
     }
 
     async deleteInvestment(id) {
         const idx = this.investments.findIndex(i => i.id == id);
-        if (idx !== -1) {
-            try {
-                await this.apiCall(`/api/investments/${id}`, "DELETE");
-            } catch (err) {
-                console.error("Failed to delete investment on server", err);
-            }
-            this.investments.splice(idx, 1);
-            this.saveModel("investments");
-            this.renderAll();
-        }
+        if (idx === -1) return;
+        this.investments.splice(idx, 1);
+        this.saveModel("investments");
+        this.renderAll();
+
+        this.runMutation(() => this.apiCall(`/api/investments/${id}`, "DELETE"));
     }
 
     async addNotification(title, message, type) {
-        const notification = { title, message, type, timestamp: Date.now(), isRead: false };
-        try {
-            await this.apiCall("/api/notifications", "POST", notification);
-        } catch (err) {
-            console.error("Failed to add notification on server", err);
-        }
-        notification.id = Date.now();
+        const notification = { id: Date.now(), title, message, type, timestamp: Date.now(), isRead: false };
         this.notifications.unshift(notification);
         this.saveModel("notifications");
         this.renderTopBar();
+
+        this.runMutation(() => this.apiCall("/api/notifications", "POST", notification));
     }
 
     async clearNotifications() {
-        try {
-            await this.apiCall("/api/notifications", "DELETE");
-        } catch (err) {
-            console.error("Failed to clear notifications on server", err);
-        }
         this.notifications = [];
         this.saveModel("notifications");
         this.renderTopBar();
+
+        this.runMutation(() => this.apiCall("/api/notifications", "DELETE"));
     }
 
     // --- BANK STATEMENT CSV PARSER ---
@@ -5648,29 +6751,50 @@ class FinoraaxApplication {
             return;
         }
 
-        const totalLimit = currentBudgets.reduce((s, b) => s + Number(b.limitAmount || 0), 0);
-        const totalSpent = currentBudgets.reduce((s, b) => s + Number(b.spentAmount || 0), 0);
+        const allSummary = currentBudgets.find(b => (b.category || "").toLowerCase() === "all");
+        const categoryBudgets = currentBudgets.filter(b => (b.category || "").toLowerCase() !== "all");
+        const sourceForTotal = allSummary && Number(allSummary.limitAmount || 0) > 0
+            ? [allSummary]
+            : (categoryBudgets.length > 0 ? categoryBudgets : currentBudgets);
+
+        const totalLimit = sourceForTotal.reduce((s, b) => s + Number(b.limitAmount || 0), 0);
+        const totalSpent = sourceForTotal.reduce((s, b) => s + Number(b.spentAmount || 0), 0);
         const overallPct = totalLimit > 0 ? Math.round((totalSpent / totalLimit) * 100) : 0;
         if (pill) {
             pill.innerText = `${overallPct}% Used`;
-            pill.className = `analytics-pill ${overallPct >= 100 ? "danger" : overallPct >= 80 ? "neutral" : ""}`;
+            pill.className = `analytics-pill ${overallPct >= 100 ? "danger" : overallPct >= 85 ? "neutral" : ""}`;
         }
 
-        const maxScale = Math.max(1, ...currentBudgets.map(b => Math.max(b.limitAmount, b.spentAmount)));
-        const rows = currentBudgets.map(b => {
-            const pctCap = Math.min(100, Math.round((b.limitAmount / maxScale) * 100));
-            const pctSpent = b.limitAmount > 0 ? Math.round((b.spentAmount / b.limitAmount) * 100) : 0;
-            const fillScale = Math.min(100, Math.round((b.spentAmount / maxScale) * 100));
-            const color = pctSpent >= 100 ? "#E11D48" : pctSpent >= 85 ? "#F59E0B" : "#059669";
+        const chartItems = (categoryBudgets.length > 0 ? categoryBudgets : currentBudgets)
+            .slice()
+            .sort((a, b) => {
+                const aPct = a.limitAmount > 0 ? a.spentAmount / a.limitAmount : 0;
+                const bPct = b.limitAmount > 0 ? b.spentAmount / b.limitAmount : 0;
+                return bPct - aPct;
+            });
+
+        const rows = chartItems.map(b => {
+            const limit = Number(b.limitAmount || 0);
+            const spent = Number(b.spentAmount || 0);
+            const pctSpent = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+            const fillPct = pctSpent <= 0 ? 0 : Math.min(100, Math.max(3, pctSpent));
+            const color = pctSpent >= 100
+                ? "linear-gradient(90deg, #FB7185, #E11D48)"
+                : pctSpent >= 85
+                    ? "linear-gradient(90deg, #FBBF24, #D97706)"
+                    : "linear-gradient(90deg, #10B981, #059669)";
+            const pillClass = pctSpent >= 100 ? "danger" : pctSpent >= 85 ? "warn" : "safe";
             return `
                 <div class="bar-compare-row">
                     <div class="bar-compare-meta">
                         <strong class="text-warm">${this.escapeHtml(b.category)}</strong>
-                        <span class="chart-legend-right">₹${b.spentAmount.toFixed(0)} / ₹${b.limitAmount.toFixed(0)} (${pctSpent}%)</span>
+                        <span class="chart-legend-right" style="display:inline-flex;align-items:center;gap:6px;">
+                            <span>₹${this.formatCurrency(spent)} / ₹${this.formatCurrency(limit)}</span>
+                            <span class="pct-pill ${pillClass}">${pctSpent}%</span>
+                        </span>
                     </div>
-                    <div class="bar-compare-track" title="Allocated scale: ${pctCap}%">
-                        <div style="position:absolute;inset:0;width:${pctCap}%;background:rgba(148,163,184,0.22);border-radius:999px;"></div>
-                        <div class="bar-compare-fill" style="position:relative;width:${fillScale}%;background:${color};"></div>
+                    <div class="bar-compare-track" title="${this.escapeHtml(b.category)}: ${pctSpent}% used">
+                        <div class="bar-compare-fill" style="width:${fillPct}%;background:${color};"></div>
                     </div>
                 </div>
             `;
@@ -5838,6 +6962,46 @@ class FinoraaxApplication {
             this.toggleAuthCard("login");
         };
 
+        const tabLoginBtn = document.getElementById("btn-auth-tab-login");
+        const tabRegBtn = document.getElementById("btn-auth-tab-register");
+        if (tabLoginBtn) tabLoginBtn.onclick = () => {
+            this.setCurrentStep(4);
+            this.toggleAuthCard("login");
+        };
+        if (tabRegBtn) tabRegBtn.onclick = () => {
+            this.setCurrentStep(5);
+            this.toggleAuthCard("register");
+        };
+
+        const bindPinEnhancements = (inputId, toggleId, dotsId, submitBtnId) => {
+            const inp = document.getElementById(inputId);
+            const btn = document.getElementById(toggleId);
+            const dots = document.getElementById(dotsId);
+            if (inp && dots) {
+                inp.addEventListener("input", () => {
+                    const len = inp.value.length;
+                    dots.querySelectorAll(".pin-dot-slot").forEach((el, idx) => {
+                        el.classList.toggle("filled", idx < len);
+                    });
+                });
+                inp.addEventListener("keydown", (ev) => {
+                    if (ev.key === "Enter") {
+                        ev.preventDefault();
+                        document.getElementById(submitBtnId)?.click();
+                    }
+                });
+            }
+            if (inp && btn) {
+                btn.onclick = () => {
+                    const isHidden = inp.type === "password";
+                    inp.type = isHidden ? "text" : "password";
+                    btn.innerText = isHidden ? "Hide" : "Show";
+                };
+            }
+        };
+        bindPinEnhancements("login-pin", "btn-toggle-login-pin", "login-pin-dots", "btn-login-submit");
+        bindPinEnhancements("register-pin", "btn-toggle-register-pin", "register-pin-dots", "btn-register-submit");
+
         // Submit registration
         document.getElementById("btn-register-submit").onclick = async () => {
             const name = document.getElementById("register-name").value;
@@ -5858,15 +7022,28 @@ class FinoraaxApplication {
             const email = document.getElementById("login-email").value;
             const pin = document.getElementById("login-pin").value;
             const errDiv = document.getElementById("login-error");
+            const btn = document.getElementById("btn-login-submit");
 
             if (!email || pin.length !== 4) {
                 errDiv.innerText = "Complete both fields. PIN must be 4 digits.";
                 return;
             }
             errDiv.innerText = "";
-            const err = await this.loginVault(email, pin);
-            if (err) {
-                errDiv.innerText = err;
+            const origText = btn ? btn.innerText : "Decrypt Vault";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = "Unlocking...";
+            }
+            try {
+                const err = await this.loginVault(email, pin);
+                if (err) {
+                    errDiv.innerText = err;
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = origText;
+                }
             }
         };
 
@@ -6083,7 +7260,7 @@ class FinoraaxApplication {
             document.getElementById("modal-update-goal").classList.remove("active");
         };
 
-        // Calendar Prev / Next Months triggers
+        // Calendar Prev / Next / Today triggers
         document.getElementById("btn-prev-month").onclick = () => {
             let [y, m] = this.calendarMonth.split("-").map(Number);
             m--;
@@ -6099,6 +7276,16 @@ class FinoraaxApplication {
             this.calendarMonth = `${y}-${String(m).padStart(2, '0')}`;
             this.renderCalendar();
         };
+
+        const todayCalBtn = document.getElementById("btn-calendar-today");
+        if (todayCalBtn) {
+            todayCalBtn.onclick = () => {
+                const now = new Date();
+                this.calendarMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+                this.selectedCalendarDate = `${this.calendarMonth}-${String(now.getDate()).padStart(2, '0')}`;
+                this.renderCalendar();
+            };
+        }
 
         // Add bill modal triggers
         document.getElementById("btn-add-bill").onclick = () => {
@@ -6135,8 +7322,9 @@ class FinoraaxApplication {
             }
         };
 
-        // Subscriptions buttons triggers
-        document.getElementById("btn-add-subscription").onclick = () => {
+        // Safe guards for legacy subscription controls if present
+        const addSubBtn = document.getElementById("btn-add-subscription");
+        if (addSubBtn) addSubBtn.onclick = () => {
             document.getElementById("sub-name").value = "";
             document.getElementById("sub-cost").value = "";
             document.getElementById("sub-renewal").value = new Date().toISOString().substring(0, 10);
@@ -6147,11 +7335,13 @@ class FinoraaxApplication {
             document.getElementById("modal-add-sub").classList.add("active");
         };
 
-        document.getElementById("sub-is-forgotten").onchange = (e) => {
+        const subForgottenChk = document.getElementById("sub-is-forgotten");
+        if (subForgottenChk) subForgottenChk.onchange = (e) => {
             document.getElementById("sub-leak-reason-group").style.display = e.target.checked ? "block" : "none";
         };
 
-        document.getElementById("btn-save-subscription").onclick = () => {
+        const saveSubBtn = document.getElementById("btn-save-subscription");
+        if (saveSubBtn) saveSubBtn.onclick = () => {
             const name = document.getElementById("sub-name").value;
             const cost = parseFloat(document.getElementById("sub-cost").value);
             const cycle = document.getElementById("sub-cycle").value;
@@ -6169,8 +7359,9 @@ class FinoraaxApplication {
             document.getElementById("modal-add-sub").classList.remove("active");
         };
 
-        // Cancel / Keep plan bindings
-        document.getElementById("subscriptions-list-container").onclick = (e) => {
+        // Cancel / Keep plan bindings (safe guarded)
+        const subListEl = document.getElementById("subscriptions-list-container");
+        if (subListEl) subListEl.onclick = (e) => {
             const id = e.target.getAttribute("data-id");
             if (e.target.classList.contains("btn-cancel-sub")) {
                 if (confirm("Decommission this autopay subscription plan?")) {
@@ -6270,8 +7461,102 @@ class FinoraaxApplication {
         };
 
         const feedbackEl = document.getElementById("settings-feedback-msg");
-        const setSettingsFeedback = (msg) => {
-            if (feedbackEl) feedbackEl.innerText = msg;
+        const setSettingsFeedback = (msg, isError = false) => {
+            if (feedbackEl) {
+                feedbackEl.innerText = msg;
+                feedbackEl.style.color = isError ? "var(--color-alert-red)" : "var(--color-emerald-accent)";
+            }
+        };
+
+        const pinFeedbackEl = document.getElementById("settings-pin-feedback");
+        const setPinFeedback = (msg, isError = false) => {
+            if (pinFeedbackEl) {
+                pinFeedbackEl.innerText = msg;
+                pinFeedbackEl.style.color = isError ? "var(--color-alert-red)" : "var(--color-emerald-accent)";
+            }
+        };
+
+        const changePinBtn = document.getElementById("btn-change-pin");
+        if (changePinBtn) changePinBtn.onclick = async () => {
+            const curEl = document.getElementById("settings-current-pin");
+            const newEl = document.getElementById("settings-new-pin");
+            const confEl = document.getElementById("settings-confirm-pin");
+            const curPin = (curEl ? curEl.value : "").trim();
+            const newPin = (newEl ? newEl.value : "").trim();
+            const confPin = (confEl ? confEl.value : "").trim();
+
+            if (!/^\d{4}$/.test(curPin) || !/^\d{4}$/.test(newPin)) {
+                setPinFeedback("Enter a valid 4-digit current and new PIN.", true);
+                return;
+            }
+            if (newPin !== confPin) {
+                setPinFeedback("New PIN and Confirm PIN do not match.", true);
+                return;
+            }
+            if (newPin === curPin) {
+                setPinFeedback("New PIN must differ from current PIN.", true);
+                return;
+            }
+
+            const origLabel = changePinBtn.innerText;
+            changePinBtn.disabled = true;
+            changePinBtn.innerText = "Updating PIN...";
+            setPinFeedback("");
+            try {
+                if (this._authRefreshPromise) {
+                    await this._authRefreshPromise.catch(() => {});
+                }
+                const [curHash, curAndroidHash, nextHash, nextAndroidHash] = await Promise.all([
+                    hashPin(curPin),
+                    hashPinAndroid(curPin),
+                    hashPin(newPin),
+                    hashPinAndroid(newPin)
+                ]);
+                const payload = {
+                    currentPinHash: curHash,
+                    altCurrentPinHashes: [curAndroidHash, curPin],
+                    newPinHash: nextHash
+                };
+                try {
+                    await this.apiCall("/api/auth/change-pin", "POST", payload);
+                } catch (apiErr) {
+                    const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                    const errStr = String(apiErr && apiErr.message ? apiErr.message : "");
+                    if (isLocalHost && errStr.includes("404") && !this.apiBase.includes("localhost")) {
+                        const localUrl = await this.detectVerifiedLocalBackend();
+                        if (localUrl) {
+                            await this.apiCall("/api/auth/change-pin", "POST", payload);
+                        } else {
+                            throw apiErr;
+                        }
+                    } else {
+                        throw apiErr;
+                    }
+                }
+                if (this.user) {
+                    this.user.pinHash = nextHash;
+                    this.user.androidHash = nextAndroidHash;
+                    this.cacheAuthCredential(this.user, nextHash, nextAndroidHash);
+                    db.set("user", this.user);
+                }
+                if (curEl) curEl.value = "";
+                if (newEl) newEl.value = "";
+                if (confEl) confEl.value = "";
+                setPinFeedback("Vault PIN updated & synced across devices.", false);
+                setSettingsFeedback("Vault PIN updated & synced.", false);
+            } catch (err) {
+                const msg = String(err && err.message ? err.message : "");
+                if (msg.includes("404")) {
+                    setPinFeedback("Backend update pending on cloud server (/api/auth/change-pin). Start local server or deploy backend.", true);
+                } else if (msg.includes("Unauthorized") || msg.includes("incorrect") || msg.includes("401")) {
+                    setPinFeedback("Current PIN is incorrect.", true);
+                } else {
+                    setPinFeedback(msg || "Could not update PIN. Verify connection and current PIN.", true);
+                }
+            } finally {
+                changePinBtn.disabled = false;
+                changePinBtn.innerText = origLabel;
+            }
         };
 
         const saveNameBtn = document.getElementById("btn-save-profile-name");

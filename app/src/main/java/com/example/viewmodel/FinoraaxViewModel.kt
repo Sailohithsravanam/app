@@ -141,6 +141,35 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
         }
     }
 
+    fun changeVaultPin(
+        currentPin: String,
+        newPin: String,
+        confirmPin: String,
+        onComplete: (Boolean, String) -> Unit
+    ) {
+        val pinRegex = Regex("^\\d{4}$")
+        if (!pinRegex.matches(currentPin) || !pinRegex.matches(newPin)) {
+            onComplete(false, "Current and new PIN must be 4 numeric digits.")
+            return
+        }
+        if (newPin != confirmPin) {
+            onComplete(false, "New PIN and Confirm PIN do not match.")
+            return
+        }
+        if (newPin == currentPin) {
+            onComplete(false, "Choose a new PIN different from the current PIN.")
+            return
+        }
+        viewModelScope.launch {
+            val res = repository.changeVaultPin(currentPin, newPin)
+            if (res.isSuccess) {
+                onComplete(true, res.getOrDefault("Vault PIN updated & synced"))
+            } else {
+                onComplete(false, res.exceptionOrNull()?.message ?: "Unable to update PIN.")
+            }
+        }
+    }
+
     fun setBiometricLockEnabled(enabled: Boolean) {
         viewModelScope.launch {
             repository.updateProfileSettings(biometricEnabled = enabled)
@@ -258,9 +287,9 @@ class FinoraaxViewModel(application: Application, private val repository: Finora
 
             val remoteResult = repository.loginRemote(trimmedEmail, pin)
             if (remoteResult.isSuccess) {
+                onSuccess()
                 loadChatHistory()
                 loadChatSuggestions()
-                onSuccess()
             } else {
                 val msg = if (localUser == null) {
                     "Unable to sign in. Check your email, PIN, or network connection."

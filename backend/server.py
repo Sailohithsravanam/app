@@ -1058,16 +1058,27 @@ def verify_pin_candidates(stored_hash, salt, candidates):
 
 def create_user_session(cursor, user_id, session_token):
     now_sec = int(time.time())
-    cursor.execute(
-        """INSERT INTO user_sessions (token, user_id, created_at)
-           VALUES (?, ?, ?)
-           ON CONFLICT(token) DO NOTHING""",
-        (session_token, user_id, now_sec)
-    )
-    cursor.execute(
-        "UPDATE users SET session_token = ?, last_login_timestamp = ? WHERE id = ?",
-        (session_token, now_sec, user_id)
-    )
+    if IS_POSTGRES:
+        cursor.execute(
+            """WITH s AS (
+                   INSERT INTO user_sessions (token, user_id, created_at)
+                   VALUES (?, ?, ?)
+                   ON CONFLICT(token) DO NOTHING
+               )
+               UPDATE users SET session_token = ?, last_login_timestamp = ? WHERE id = ?""",
+            (session_token, user_id, now_sec, session_token, now_sec, user_id)
+        )
+    else:
+        cursor.execute(
+            """INSERT INTO user_sessions (token, user_id, created_at)
+               VALUES (?, ?, ?)
+               ON CONFLICT(token) DO NOTHING""",
+            (session_token, user_id, now_sec)
+        )
+        cursor.execute(
+            "UPDATE users SET session_token = ?, last_login_timestamp = ? WHERE id = ?",
+            (session_token, now_sec, user_id)
+        )
 
 @app.route("/api/auth/register", methods=["POST"])
 @rate_limit(limit=5, window=60)
@@ -1145,7 +1156,7 @@ def login():
     db = get_db()
     try:
         cursor = db.cursor()
-        cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+        cursor.execute("SELECT id, name, email, pin_hash, salt FROM users WHERE LOWER(email) = LOWER(?)", (email.strip(),))
         user = cursor.fetchone()
         
         if not user:
@@ -1164,6 +1175,42 @@ def login():
             "email": user["email"],
             "sessionToken": session_token
         })
+    finally:
+        db.close()
+
+@app.route("/api/auth/change-pin", methods=["POST"])
+@auth_required
+@rate_limit(limit=10, window=60)
+def change_pin():
+    data = request.get_json() or {}
+    current_hash = data.get("currentPinHash")
+    alt_current = data.get("altCurrentPinHashes") or []
+    new_pin_hash = data.get("newPinHash")
+    if not isinstance(alt_current, list):
+        alt_current = []
+
+    if not current_hash or not new_pin_hash:
+        return jsonify({"error": "Missing currentPinHash or newPinHash"}), 400
+
+    db = get_db()
+    try:
+        cursor = db.cursor()
+        cursor.execute("SELECT id, pin_hash, salt FROM users WHERE id = ?", (g.user_id,))
+        user = cursor.fetchone()
+        if not user:
+            return jsonify({"error": "User not found"}), 404
+
+        if not verify_pin_candidates(user["pin_hash"], user["salt"], [current_hash] + alt_current):
+            return jsonify({"error": "Current PIN is incorrect"}), 400
+
+        new_hashed_pin, new_salt = hash_pin_with_salt(new_pin_hash)
+        cursor.execute(
+            "UPDATE users SET pin_hash = ?, salt = ? WHERE id = ?",
+            (new_hashed_pin, new_salt, g.user_id)
+        )
+        bump_sync_version(cursor, g.user_id)
+        db.commit()
+        return jsonify({"status": "success"})
     finally:
         db.close()
 
